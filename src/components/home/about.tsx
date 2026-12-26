@@ -141,22 +141,6 @@ export function About() {
           <span style={{ color: "#5C6270" }}>2020 to 2021</span>
         </li>
       </ol>
-      <h3 style={{ margin: "80px 0 16px", fontSize: 28, lineHeight: 1.2, fontWeight: 600, letterSpacing: "-0.015em" }}>
-        What I build with
-      </h3>
-      <p
-        style={{
-          margin: 0,
-          fontSize: "clamp(1.35rem, 2.2vw, 2rem)",
-          lineHeight: 1.4,
-          letterSpacing: "-0.015em",
-          textWrap: "pretty",
-        }}
-      >
-        <span style={{ color: "#1C43CC" }}>Python, FastAPI, PostgreSQL, React, Next.js, Docker and RAG</span>. Also
-        Flask, SQLAlchemy, pgvector, FAISS, Pandas, NumPy, Scikit-learn, TensorFlow, MySQL, Supabase, Firebase, Nginx,
-        GitHub Actions, GCP, AWS, Tailwind CSS and Flutter.
-      </p>
     </section>
   );
 }

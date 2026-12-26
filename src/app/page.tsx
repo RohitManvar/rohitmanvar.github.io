@@ -7,6 +7,7 @@ import { Hero } from "@/components/home/hero";
 import { LatestPosts } from "@/components/home/latest-posts";
 import { PhilosophyCard } from "@/components/home/philosophy-card";
 import { Projects } from "@/components/home/projects";
+import { Skills } from "@/components/home/skills";
 import { Work } from "@/components/home/work";
 import { SiteHeader } from "@/components/site/site-header";
 import { getPostSummaries } from "@/data/posts";
@@ -20,6 +21,7 @@ export default async function Page() {
       <main>
         <Hero />
         <Work />
+        <Skills />
         <Projects />
         <About />
         <GitHubActivity />

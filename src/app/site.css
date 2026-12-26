@@ -406,3 +406,183 @@ a:where(.site *:hover) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
+
+/* Skills: rows that open. Browsers with ::details-content animate the height; others just open. */
+.skills {
+  border-bottom: 1px solid #d5d9e2;
+  interpolate-size: allow-keywords;
+}
+.skill {
+  border-top: 1px solid #d5d9e2;
+}
+.skill summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) 20px;
+  align-items: center;
+  gap: 4px 32px;
+  padding: 26px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.skill summary::-webkit-details-marker {
+  display: none;
+}
+.skill summary:focus-visible {
+  outline: 3px solid #15171c;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.skill h3 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.skill-proof {
+  color: #a83009;
+  font-weight: 600;
+}
+.skill-sign {
+  fill: none;
+  stroke: #15171c;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s ease;
+}
+.skill[open] .skill-sign {
+  transform: rotate(180deg);
+}
+.skill::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    content-visibility 0.4s allow-discrete;
+}
+.skill[open]::details-content {
+  block-size: auto;
+}
+.skill-body {
+  margin-bottom: 32px;
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 36px;
+  background: #f3f5f9;
+}
+.skill-problem {
+  margin: 0;
+  max-width: 24em;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+/* The steps sit along one line, like stops on a route. */
+.skill-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 44px 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-steps li {
+  position: relative;
+  padding: 28px 28px 0 0;
+  border-top: 2px solid #15171c;
+  text-wrap: pretty;
+}
+.skill-steps li::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #15171c;
+}
+.skill-steps li:last-child {
+  border-top-color: transparent;
+}
+.skill-steps li:last-child::before {
+  background: #c23a10;
+}
+.skill-body strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.skill-end {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 24px 40px;
+}
+.skill-end p {
+  margin: 0;
+  align-self: start;
+  text-wrap: pretty;
+}
+.skill-end .skill-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-self: end;
+}
+.skill-links a {
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (max-width: 1024px) {
+  .skill-end {
+    grid-template-columns: 1fr 1fr;
+  }
+  .skill-end .skill-links {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 699px) {
+  .skill summary {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    padding: 22px 0;
+  }
+  .skill-proof {
+    grid-row: 2;
+  }
+  .skill-sign {
+    grid-area: 1 / 2 / 3;
+  }
+  .skill-body {
+    border-radius: 28px;
+  }
+  .skill-steps {
+    grid-template-columns: 1fr;
+    margin: 32px 0 32px 7px;
+  }
+  .skill-steps li {
+    padding: 0 0 24px 28px;
+    border-top: 0;
+    border-left: 2px solid #15171c;
+  }
+  .skill-steps li::before {
+    top: 5px;
+    left: -9px;
+  }
+  .skill-steps li:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+  }
+  .skill-end {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill::details-content,
+  .skill-sign {
+    transition: none;
+  }
+}

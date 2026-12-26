@@ -93,8 +93,8 @@ export const QUESTIONS = [
   {
     text: "What do you build with?",
     answer: "Mostly Python, FastAPI, PostgreSQL, React, Next.js, Docker and RAG.",
-    go: "View my GitHub",
-    href: "https://github.com/RohitManvar",
+    go: "See my skills",
+    href: "#skills",
   },
   {
     text: "What do you read?",

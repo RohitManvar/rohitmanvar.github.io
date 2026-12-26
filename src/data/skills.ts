@@ -1,0 +1,110 @@
+export type Skill = {
+  name: string;
+  /** The one-line result shown before the row is opened. */
+  proof: string;
+  where: string;
+  href?: string;
+  problem: string;
+  /** How it was built, in order. */
+  steps: { title: string; text: string }[];
+  result: string;
+  tools: string[];
+  code?: string;
+};
+
+/** Every claim here comes from the résumé data, the case studies or the project's own code. */
+export const SKILLS: Skill[] = [
+  {
+    name: "RAG and LLM features",
+    proof: "Reports made 3x faster",
+    where: "LFD Cloud",
+    href: "https://lfdcloud.faberinfinite.com",
+    problem: "Consultants were writing reports by hand, from knowledge in one place and production numbers in another.",
+    steps: [
+      { title: "Retrieve", text: "A knowledge layer finds the material that matters for the question." },
+      { title: "Add live data", text: "Real-time production metrics from PostgreSQL go in beside it." },
+      { title: "Generate", text: "The language model answers from that context, not from memory." },
+    ],
+    result: "Report generation is 3x faster, with less manual reporting for client teams.",
+    tools: ["RAG", "LLM integration", "FastAPI", "PostgreSQL", "React", "Docker"],
+  },
+  {
+    name: "Semantic search",
+    proof: "685 creators, searched by meaning",
+    where: "Vibe2Value",
+    href: "/projects/vibe2value/",
+    problem:
+      "Brands describe a creator as “calm” or “minimal”. Keyword search finds nothing, because nobody writes that.",
+    steps: [
+      {
+        title: "Embed",
+        text: "A small model, MiniLM, turns every profile and search into 384 numbers. It runs locally.",
+      },
+      { title: "Find", text: "pgvector with an HNSW index pulls the closest matches from PostgreSQL." },
+      { title: "Re-rank", text: "The score is 40% meaning and 60% expected sales. Creators with no sales drop down." },
+    ],
+    result: "One search balances fit and sales, shows the score behind each result, and pays for no AI API.",
+    tools: ["Embeddings", "pgvector", "PostgreSQL", "Transformers.js", "TypeScript", "Express"],
+    code: "https://github.com/RohitManvar/Vibe2Value",
+  },
+  {
+    name: "Backend and databases",
+    proof: "40% less manual data entry",
+    where: "iVSM",
+    href: "https://ivsm.faberinfinite.com",
+    problem: "Lean teams drew value stream maps by hand and typed the same process data again and again.",
+    steps: [
+      { title: "Model", text: "A PostgreSQL schema holds the process data once, for every screen that needs it." },
+      { title: "Calculate", text: "Analytics logic works out the production metrics on the server." },
+      { title: "Serve", text: "FastAPI endpoints feed the React app that draws the map." },
+    ],
+    result: "Manual data entry fell by 40% for manufacturing clients.",
+    tools: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "REST APIs"],
+  },
+  {
+    name: "Data pipelines",
+    proof: "Refreshes itself every two days",
+    where: "Enlyghten",
+    href: "/projects/enlyghten/",
+    problem: "Wikipedia pages on philosophers are all shaped differently, and they keep changing.",
+    steps: [
+      { title: "Extract", text: "Python reads 25 Wikipedia categories. One broken page is skipped, not fatal." },
+      { title: "Transform", text: "Text is cleaned, eras are normalized, and duplicates are removed." },
+      { title: "Load", text: "PostgreSQL updates existing rows, so running it again never doubles the data." },
+    ],
+    result: "GitHub Actions runs it every two days without me. A FastAPI service and a website read from it.",
+    tools: ["Python", "BeautifulSoup", "PostgreSQL", "GitHub Actions", "FastAPI", "Docker"],
+    code: "https://github.com/RohitManvar/Philo-data-pipeline",
+  },
+  {
+    name: "Machine learning",
+    proof: "Recommendations from 4,800+ films",
+    where: "PopcornS",
+    href: "/projects/popcorns/",
+    problem: "“What should I watch next?” needs films that are truly similar, not only popular.",
+    steps: [
+      { title: "Describe", text: "Plot, genres, keywords, cast and crew become one set of tags per film." },
+      { title: "Compare", text: "Scikit-learn counts 5,000 words and measures cosine similarity between films." },
+      { title: "Serve", text: "The scores are worked out ahead of time, so FastAPI only has to look them up." },
+    ],
+    result: "A model people can use, with search, filters, trailers and a watchlist around it.",
+    tools: ["Python", "Scikit-learn", "Pandas", "FastAPI", "Next.js", "React Query"],
+    code: "https://github.com/RohitManvar/Movie-Recommender-System",
+  },
+  {
+    name: "Deployment",
+    proof: "Three systems live with clients",
+    where: "Faber Infinite",
+    href: "#work",
+    problem: "Software only helps a factory when it is running, and stays running after each update.",
+    steps: [
+      { title: "Package", text: "Each app is containerized with Docker, so it runs the same everywhere." },
+      { title: "Route", text: "Nginx sits in front, on Linux servers I look after." },
+      { title: "Release", text: "CI/CD pipelines ship each update." },
+    ],
+    result: "I take features the whole way: requirements, build, testing, release.",
+    tools: ["Docker", "Nginx", "GitHub Actions", "Linux VPS", "GCP", "AWS"],
+  },
+];
+
+export const MORE_TOOLS = "FAISS, NumPy, TensorFlow, Flask, MySQL, Supabase, Firebase, Tailwind CSS and Flutter";

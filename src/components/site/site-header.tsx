@@ -11,6 +11,7 @@ type Item = { label: string; href: string };
 
 const HOME_ITEMS: Item[] = [
   { label: "Work", href: "#work" },
+  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#story" },
   { label: "Books", href: "#books" },
