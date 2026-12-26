@@ -2,7 +2,7 @@ import { getBlogPosts, getPost } from "@/data/blog";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { DATA } from "@/data/resume";
-import { formatDate } from "@/lib/utils";
+import { shortDate } from "@/lib/typography";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -90,7 +90,7 @@ export default async function Blog({
         <h1 className="text-4xl font-medium leading-tight tracking-tight sm:text-5xl">{post.metadata.title}</h1>
         <div className="flex justify-between items-center mb-10 mt-4">
           <Suspense fallback={<p className="h-5" />}>
-            <p className="text-base text-muted-foreground">{formatDate(post.metadata.publishedAt)}</p>
+            <p className="text-base text-muted-foreground">{shortDate(String(post.metadata.publishedAt))}</p>
           </Suspense>
         </div>
         <article className="prose prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: post.source }}></article>

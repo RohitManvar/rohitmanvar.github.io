@@ -12,7 +12,6 @@ const HOME_ITEMS: Item[] = [
   { label: "Work", href: "#work" },
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#story" },
-  { label: "Philosophy", href: "#philosophy" },
   { label: "Books", href: "#books" },
   { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
@@ -20,7 +19,6 @@ const HOME_ITEMS: Item[] = [
 
 const PAGE_ITEMS: Item[] = [
   { label: "Home", href: "/" },
-  { label: "Philosophy", href: "/philosophy/" },
   { label: "Books", href: "/books/" },
   { label: "Blog", href: "/blog/" },
   { label: "Contact", href: DATA.contact.social.email.url },

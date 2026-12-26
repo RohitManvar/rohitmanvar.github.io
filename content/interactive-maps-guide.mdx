@@ -5,17 +5,13 @@ summary: "Learn how to create engaging interactive maps for your personal websit
 tags: ["Maps", "React", "Web Development", "Interactive", "Tutorial"]
 ---
 
-# How to Add Interactive Maps to Your Personal Website
+Static lists of places you've been can be dull. Interactive maps, on the other hand, offer a dynamic and visually engaging way to tell your story. This guide covers two kinds: a world map that highlights countries, and a detailed local map with your own markers.
 
-Static lists of places you've been can be dull. Interactive maps, on the other hand, offer a dynamic and visually engaging way to tell your story. On my personal website, I've included two distinct maps: a world map to showcase the countries I've visited, and a detailed map of Hong Kong highlighting my favorite local spots.
-
-This guide will walk you through the technical implementation of both maps, providing a step-by-step tutorial for you to integrate similar features into your own projects.
+The local example uses Junagadh in Gujarat. Swap in your own places as you go.
 
 ## Part 1: The World Map with react-simple-maps
 
 For a clean, stylized, and lightweight world map, react-simple-maps is an excellent choice. It's a React library that makes it easy to create projections, add interactivity, and customize your map's appearance.
-
-The implementation for this map can be found in `src/components/world-map.tsx`.
 
 ### Step 1: Get Your Map Data and Set Up the Component
 
@@ -24,16 +20,16 @@ First, you'll need geographic data for the world's countries, typically in TopoJ
 The `ComposableMap` component acts as a container for your map. Inside, the `Geographies` component fetches and parses your JSON data.
 
 ```javascript
-// src/components/world-map.tsx
+// world-map.tsx
 import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import geoData from "../../public/world-countries.json"; // Your map data
 
 const WorldMap = () => (
   <ComposableMap
     projection="geoMercator"
-    projectionConfig={% raw %}{{
+    projectionConfig={{
       scale: 150, // Adjust the scale to zoom in/out
-    }}{% endraw %}
+    }}
   >
     <Geographies geography={geoData}>
       {({ geographies }) =>
@@ -51,10 +47,10 @@ const WorldMap = () => (
 To make the map your own, you can highlight the countries you've visited. Create an array of the countries' ISO 3166-1 alpha-3 codes and use it to conditionally style each `Geography` component.
 
 ```javascript
-// src/components/world-map.tsx
+// world-map.tsx
 
 const visitedCountries = [
-  "USA", "CHN", "JPN", "FRA", // and so on...
+  "IND", // add the countries you have visited
 ];
 
 // Inside the component...
@@ -64,7 +60,7 @@ return (
   <Geography
     key={geo.rsmKey}
     geography={geo}
-    style={% raw %}{{
+    style={{
       default: {
         fill: isVisited ? "#5AC8FA" : "#E5E7EB", // Visited color vs. default
         outline: "none",
@@ -73,7 +69,7 @@ return (
         fill: "#007AFF", // Hover color
         outline: "none",
       },
-    }}{% endraw %}
+    }}
   />
 );
 ```
@@ -85,7 +81,7 @@ This code checks if a country's ID (its ISO code) is present in the `visitedCoun
 A simple tooltip that shows the country's name on hover adds a great layer of interactivity. This can be managed with a React state hook.
 
 ```javascript
-// src/components/world-map.tsx
+// world-map.tsx
 const [hoveredCountry, setHoveredCountry] = useState<string | null>(null);
 
 //...
@@ -109,19 +105,17 @@ The `onMouseEnter` and `onMouseLeave` events update the state, which in turn sho
 
 When you need a more detailed, zoomable map with custom markers, react-leaflet is the perfect tool. It provides a React wrapper around the popular Leaflet.js library.
 
-The implementation for this map is in `src/components/hong-kong-map.tsx`.
-
 ### Step 1: Set Up the Leaflet Map Container
 
 The `MapContainer` component from react-leaflet creates the map. You'll also need a `TileLayer`, which fetches map tiles from a service like OpenStreetMap.
 
 ```javascript
-// src/components/hong-kong-map.tsx
+// local-map.tsx
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css"; // Don't forget to import the CSS
 
-const HongKongMap = () => (
-  <MapContainer center={[22.35, 114.15]} zoom={10} style={% raw %}{{ height: '400px', width: '100%' }}{% endraw %}>
+const LocalMap = () => (
+  <MapContainer center={[21.52, 70.46]} zoom={12} style={{ height: '400px', width: '100%' }}>
     <TileLayer
       url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       attribution='&copy; OpenStreetMap contributors'
@@ -136,7 +130,7 @@ const HongKongMap = () => (
 To highlight specific spots, you'll need their coordinates. You can store this data in an object. For a more personalized touch, you can create custom icons for your markers.
 
 ```javascript
-// src/components/hong-kong-map.tsx
+// local-map.tsx
 import L from "leaflet";
 
 // Define custom icons
@@ -148,9 +142,10 @@ const natureIcon = new L.Icon({
 
 // Define your locations
 const locations = {
-  "Tai Mo Shan": {
-    name: "Tai Mo Shan (大帽山)",
-    coordinates: [22.4197, 114.1175],
+  "Girnar": {
+    name: "Girnar",
+    description: "The mountain beside Junagadh",
+    coordinates: [21.495, 70.505],
     type: "nature"
   },
   // ... more locations
@@ -167,7 +162,7 @@ Finally, map over your locations data to render a `Marker` for each spot. Use th
   <Marker
     key={key}
     position={location.coordinates as [number, number]}
-    icon={location.type === 'nature' ? natureIcon : urbanIcon}
+    icon={natureIcon}
   >
     <Popup>
       <span className="font-semibold">{location.name}</span>
@@ -191,4 +186,4 @@ The key benefits of this approach include:
 - **Customization**: You can tailor colors, icons, and interactions to match your website's design
 - **Performance**: Lightweight libraries ensure fast loading times
 
-Whether you're showcasing your global travels or highlighting local favorites, interactive maps can transform your personal website into a more engaging and memorable experience for your visitors. 
+Whether you're showcasing your global travels or highlighting local favorites, interactive maps can transform your personal website into a more engaging and memorable experience for your visitors.

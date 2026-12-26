@@ -5,7 +5,7 @@ import { Contact } from "@/components/home/contact";
 import { GitHubActivity } from "@/components/home/github-activity";
 import { Hero } from "@/components/home/hero";
 import { LatestPosts } from "@/components/home/latest-posts";
-import { PhilosophyPreview } from "@/components/home/philosophy-preview";
+import { PhilosophyCard } from "@/components/home/philosophy-card";
 import { Projects } from "@/components/home/projects";
 import { Work } from "@/components/home/work";
 import { SiteHeader } from "@/components/site/site-header";
@@ -23,7 +23,7 @@ export default async function Page() {
         <Projects />
         <About />
         <GitHubActivity />
-        <PhilosophyPreview />
+        <PhilosophyCard />
         <Bookshelf />
         <LatestPosts posts={posts} />
         <Ask />

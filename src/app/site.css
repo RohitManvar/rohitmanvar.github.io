@@ -301,3 +301,31 @@ a:where(.site *:hover) {
     font-size: 22px;
   }
 }
+
+/* Tailwind Typography prints literal backticks around inline code. */
+.site .prose code::before,
+.site .prose code::after {
+  content: none;
+}
+
+/* Philosophy card on the home page: the whole card is the link. */
+.site .philosophy-card,
+.site .philosophy-card:hover {
+  display: grid;
+  gap: 40px clamp(32px, 5vw, 80px);
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: 36px;
+  background: #10131c;
+  color: #ffffff;
+}
+.philosophy-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 760px) {
+  .site .philosophy-card,
+  .site .philosophy-card:hover {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

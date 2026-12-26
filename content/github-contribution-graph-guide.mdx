@@ -1,40 +1,37 @@
 ---
-title: "A Guide to Display Your GitHub Contribution Graph on Your Personal Website"
-publishedAt: "2025-07-07"
-summary: "Learn how to create a responsive GitHub contribution graph for your personal website using the GitHub GraphQL API, with full-width desktop display and mobile-friendly horizontal scrolling."
+title: "How to Show Your GitHub Contribution Graph on a Static Site"
+publishedAt: "2026-12-26"
+summary: "Fetch your GitHub activity while the site builds, draw it as an SVG, and keep your token away from visitors. Includes two mistakes that left this site's graph empty."
 tags: ["GitHub", "Web Development", "API", "React", "Tutorial"]
 ---
 
-# A Guide to Display Your GitHub Contribution Graph on Your Personal Website
+The home page of this site shows a year of GitHub activity, one square per day. The site is static, so there is no server to ask GitHub for that data when someone visits. This post explains how the graph works, and two mistakes that left it empty.
 
-This blog post will walk you through how to create a responsive GitHub contribution graph on your website, inspired by the implementation on this portfolio.
+## The idea: fetch once, while the site builds
 
-We'll cover how to achieve two key layout goals:
+GitHub's GraphQL API needs a token. If the browser made the request, the token would have to be sent to every visitor, and anyone could copy it.
 
-- A full-width, immersive view on desktop screens.
-- A contained, horizontally scrollable view on mobile devices to maintain a clean layout.
+So the request happens during the build instead:
 
-You can see the final implementation in the `src/components/github-contributions.tsx` file of this project.
+1. GitHub Actions starts a build.
+2. A small script asks GitHub for the past year of contributions.
+3. It saves the answer as a JSON file.
+4. The page reads that file like any other data.
 
-## Step 1: Fetching Your Contribution Data with the GitHub GraphQL API
+Visitors only ever receive the finished squares.
 
-The first step is to get your contribution data from GitHub. While you could scrape your profile page, a much more robust and reliable method is to use the GitHub GraphQL API. This provides a structured way to query for the exact data you need.
-
-In `src/components/github-contributions.tsx`, we use an async function to send a POST request to `https://api.github.com/graphql`. The query is structured to fetch the contribution calendar for the past year.
-
-Here's the GraphQL query used in the component:
+## Step 1: Ask GitHub for the data
 
 ```graphql
-query {
-  user(login: "${username}") {
-    contributionsCollection {
+query ($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         totalContributions
         weeks {
           contributionDays {
             date
             contributionCount
-            color
           }
         }
       }
@@ -43,106 +40,76 @@ query {
 }
 ```
 
-To authenticate your request, you'll need a Personal Access Token (PAT) from GitHub with the `read:user` scope. This token is then included in the Authorization header of your request.
+The script sends this query, flattens the weeks into one list of days, and writes `src/data/contributions.json`. If the request fails, it writes an empty list so the rest of the site can still be built.
 
-**Important**: Never expose your PAT on the client-side. In this project, it's stored as an environment variable (`NEXT_PUBLIC_GITHUB_TOKEN`) and used during the build process to fetch the data.
+## Step 2: Pass a token to the build
 
-The fetched data provides an array of weeks, with each week containing an array of `contributionDays`. Each day object includes the date, `contributionCount`, and the color that GitHub uses for that day's activity level.
+GitHub Actions creates a temporary token for every run. That is enough to read public contributions, and there is nothing to renew.
 
-## Step 2: Rendering the Contribution Graph
-
-Once you have the contribution data, you can render it as a grid. In the `renderContributionGraph` function within the component, the data is processed to create a grid of colored squares, with each square representing a day.
-
-```javascript
-const renderContributionGraph = () => {
-  const days = contributions.slice(-365); // Last 365 days
-  const weeks = [];
-  
-  for (let i = 0; i < days.length; i += 7) {
-    weeks.push(days.slice(i, i + 7));
-  }
-
-  return (
-    <div className="flex gap-1">
-      {weeks.map((week, weekIndex) => (
-        <div key={weekIndex} className="flex flex-col gap-1">
-          {week.map((day, dayIndex) => (
-            <div
-              key={dayIndex}
-              className="w-3 h-3 rounded-sm"
-              style={% raw %}{{
-                backgroundColor: day.color,
-              }}{% endraw %}
-              title={`${day.date}: ${day.contributionCount} contributions`}
-            />
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-};
+```yaml
+- name: Build
+  run: pnpm build
+  env:
+    GITHUB_TOKEN: ${{ github.token }}
+    GITHUB_USERNAME: your-username
 ```
 
-This function organizes the days into weeks and then maps over them to create a grid of div elements. Each div is styled with the background color provided by the GitHub API, and a title attribute is added to show the date and contribution count on hover.
+Don't use a name that starts with `NEXT_PUBLIC_`. When browser code reads a variable with that prefix, Next.js puts its value into the JavaScript that every visitor downloads.
 
-## Step 3: Implementing a Responsive Layout
+## Step 3: Draw the squares
 
-This is where we address the two key layout goals. The component uses a responsive design approach to provide an optimal viewing experience on both desktop and mobile.
+Each day becomes one `rect` in an SVG. The column is the week and the row is the day of the week.
 
-### Full-Width on Desktop
+```tsx
+const STEP = 24;
+const offset = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
 
-On larger screens, we want the contribution graph to be fully visible. The component uses Tailwind CSS's responsive prefixes (`md:`) to apply different styles for desktop.
+const cells = days.map((day, i) => {
+  const slot = i + offset;
+  return {
+    x: Math.floor(slot / 7) * STEP,
+    y: (slot % 7) * STEP,
+    level: day.contributionCount === 0 ? 0 : Math.ceil((day.contributionCount / max) * 4),
+  };
+});
+```
 
-```javascript
-// In src/components/github-contributions.tsx
+The `offset` matters. Without it, the first day always lands in the top row, even when the year starts on a Friday. `max` is the busiest day, so the colours adjust to your own activity.
 
-{/* Desktop: Full width with left-aligned graph */}
-<div className="hidden md:block bg-card border rounded-lg p-6">
-  {/* ... legend ... */}
-  <div className="flex justify-start">
-    {renderContributionGraph()}
-  </div>
+## Step 4: Keep it readable on a phone
+
+A year is 53 columns wide. Squeezed onto a phone, the squares become dots. The graph keeps a minimum width and scrolls sideways inside its own box, so the rest of the page stays still.
+
+```tsx
+<div tabIndex={0} role="group" aria-label="Contribution graph" style={{ overflowX: "auto" }}>
+  <svg viewBox={`0 0 ${width} 190`} style={{ width: "100%", minWidth: 860 }}>
+    {/* squares */}
+  </svg>
 </div>
 ```
 
-The `hidden md:block` class ensures that this container is only visible on medium-sized screens and up. Inside, the graph is simply rendered within a flex container, allowing it to expand to its natural width.
+The `tabIndex` lets people who use a keyboard scroll it too.
 
-### Scrollable on Mobile
+## Two mistakes that left the graph empty
 
-On smaller screens, a full-width graph would overflow and break the layout. To solve this, we wrap the graph in a container with `overflow-x-auto`.
+**The script never ran.** It was set up as a `prebuild` script in `package.json`. npm runs those automatically, but pnpm 8 doesn't unless you turn that on. The build passed and the graph was blank. The fix was to make the script part of the build command:
 
-```javascript
-// In src/components/github-contributions.tsx
-
-{/* Mobile: Fixed width container with scrollable graph */}
-<div className="md:hidden w-full max-w-4xl">
-  <div className="bg-card border rounded-lg p-4">
-    {/* ... legend ... */}
-    <div className="overflow-x-auto">
-      <div className="flex justify-center min-w-[600px]">
-        {renderContributionGraph()}
-      </div>
-    </div>
-  </div>
-</div>
+```json
+"build": "node scripts/fetch-contributions.mjs && next build"
 ```
 
-Here's a breakdown of the mobile layout:
+**The token was rejected.** Once the script ran, GitHub answered with `401 Unauthorized`, because the saved personal token no longer worked. Switching to the built-in `github.token` fixed it.
 
-- `md:hidden`: This ensures the container is only visible on screens smaller than the `md` breakpoint.
-- `overflow-x-auto`: This is the key. It tells the browser to create a horizontal scrollbar if the content inside (`renderContributionGraph`) is wider than the container.
-- `min-w-[600px]`: We set a minimum width on the inner container to ensure that the graph doesn't get squished, even on very narrow screens. This forces the `overflow-x-auto` to activate and create the scrollbar.
+Both problems were easy to miss because the script was designed not to break the build. That is still the right choice for a small part of a page, but it means you should read the build log after the first deploy instead of trusting the green tick.
 
-This approach provides a clean and user-friendly experience on all devices, presenting the full graph on desktop while keeping it neatly contained on mobile.
+## Keep it up to date
 
-## Conclusion
+The data is only as fresh as the last build, so a schedule in the workflow rebuilds the site every day:
 
-By following these steps, you can create a dynamic and visually appealing GitHub contribution graph for your own personal website, showcasing your dedication and passion for coding. The responsive design ensures that your contribution graph looks great and functions well on any device, from mobile phones to large desktop monitors.
+```yaml
+on:
+  schedule:
+    - cron: "0 3 * * *"
+```
 
-The key takeaways are:
-1. Use the GitHub GraphQL API for reliable data fetching
-2. Implement responsive design with different layouts for desktop and mobile
-3. Use horizontal scrolling on mobile to maintain the full graph visibility
-4. Always keep your API tokens secure and never expose them on the client-side
-
-This implementation provides a professional way to showcase your GitHub activity and coding consistency to visitors of your personal website. 
+One warning: GitHub can switch off scheduled workflows in a public repository after 60 days without activity. If your graph stops updating, look at the Actions tab first.

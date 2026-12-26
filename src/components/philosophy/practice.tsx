@@ -42,16 +42,17 @@ export function Practice() {
             <h3
               style={{
                 margin: 0,
-                fontSize: "clamp(3.2rem, 7vw, 6.5rem)",
+                fontSize: "clamp(2.8rem, 5.6vw, 5.25rem)",
                 lineHeight: 1,
                 fontWeight: 500,
-                letterSpacing: "-0.05em",
+                letterSpacing: "-0.045em",
+                textWrap: "balance",
               }}
             >
-              I run.
+              I run for peace.
             </h3>
             <p style={{ margin: "14px 0 0", fontSize: 24, lineHeight: 1.35, letterSpacing: "-0.01em" }}>
-              I’ve run a 10K.
+              The road is quiet, and so is my mind.
             </p>
           </div>
           <svg
@@ -99,16 +100,17 @@ export function Practice() {
             <h3
               style={{
                 margin: 0,
-                fontSize: "clamp(3.2rem, 7vw, 6.5rem)",
+                fontSize: "clamp(2.8rem, 5.6vw, 5.25rem)",
                 lineHeight: 1,
                 fontWeight: 500,
-                letterSpacing: "-0.05em",
+                letterSpacing: "-0.045em",
+                textWrap: "balance",
               }}
             >
-              I sketch.
+              I sketch to slow down.
             </h3>
             <p style={{ margin: "14px 0 0", fontSize: 24, lineHeight: 1.35, letterSpacing: "-0.01em" }}>
-              I like to draw.
+              One line at a time.
             </p>
           </div>
           <svg

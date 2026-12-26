@@ -8,8 +8,7 @@ export function Bookshelf() {
     <section id="books" style={sectionPad}>
       <h2 style={{ ...h2, marginBottom: 14 }}>Commonplace Book</h2>
       <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
-        A personal collection of readings and ideas that shape my worldview. The orange ones shaped the philosophy
-        above.
+        A personal collection of readings and ideas that shape my worldview. The orange ones shaped my philosophy.
       </p>
       <p style={{ margin: "14px 0 32px" }}>
         <Link href="/books/" style={{ fontWeight: 600 }}>
@@ -41,7 +40,7 @@ export function Bookshelf() {
               borderRadius: "8px 8px 0 0",
             };
             return linked ? (
-              <Link key={book.title} className="spine plain" href="#philosophy" style={spine}>
+              <Link key={book.title} className="spine plain" href="/philosophy/" style={spine}>
                 {book.title}
               </Link>
             ) : (
