@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DATA } from "@/data/resume";
 import { LogoMark } from "./logo";
+import { MenuIcon } from "./menu-icon";
 import { wrap } from "./styles";
 
 type Item = { label: string; href: string };
@@ -89,8 +90,8 @@ export function SiteHeader({ home = false, current }: { home?: boolean; current?
         aria-controls="main-menu"
         onClick={() => setOpen(!open)}
       >
-        {open ? "Close" : "Menu"}
-        <span className="menu-icon" aria-hidden="true" />
+        <span className="menu-label">{open ? "Close" : "Menu"}</span>
+        <MenuIcon />
       </button>
       <nav id="main-menu" aria-label="Main" className="menu" data-open={open}>
         {(home ? HOME_ITEMS : PAGE_ITEMS).map(({ label, href }, i) => {
