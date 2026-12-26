@@ -279,18 +279,30 @@ a:where(.site *:hover) {
   display: block;
   overflow: visible;
 }
-.mi-book,
-.mi-cover {
-  transition: transform 0.5s cubic-bezier(0.5, 0, 0.2, 1);
-}
 .mi-book {
   transform: translateX(-18px);
+  transition: transform 0.4s cubic-bezier(0.5, 0, 0.2, 1) 0.25s;
+}
+/* A leaf turns in two halves: the right side folds up to the spine, then the left side unfolds. */
+.mi-right {
+  transform: scaleX(1) skewY(0deg);
+  transition: transform 0.14s ease-out calc(var(--m) * 0.1s + 0.14s);
+}
+.mi-left {
+  transform: scaleX(0) skewY(-13deg);
+  transition: transform 0.14s ease-in calc(var(--m) * 0.1s);
 }
 .menu-button[aria-expanded="true"] .mi-book {
   transform: none;
+  transition-delay: 0s;
 }
-.menu-button[aria-expanded="true"] .mi-cover {
-  transform: scaleX(-1);
+.menu-button[aria-expanded="true"] .mi-right {
+  transform: scaleX(0) skewY(-13deg);
+  transition: transform 0.14s ease-in calc(var(--n) * 0.1s);
+}
+.menu-button[aria-expanded="true"] .mi-left {
+  transform: scaleX(-1) skewY(0deg);
+  transition: transform 0.14s ease-out calc(var(--n) * 0.1s + 0.14s);
 }
 @media (max-width: 1024px) {
   .menu-button {
@@ -345,9 +357,8 @@ a:where(.site *:hover) {
   .menu[data-open="true"],
   .menu a,
   .menu[data-open="true"] a,
-  .mi-book,
-  .mi-cover {
-    transition: none;
+  .menu-button .menu-icon * {
+    transition: none !important;
   }
 }
 
