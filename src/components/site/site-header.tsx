@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DATA } from "@/data/resume";
 import { LogoMark } from "./logo";
 import { wrap } from "./styles";
@@ -26,9 +26,31 @@ const PAGE_ITEMS: Item[] = [
 
 export function SiteHeader({ home = false, current }: { home?: boolean; current?: string }) {
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  // Escape or a tap outside closes the menu.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
 
   return (
     <header
+      ref={header}
       style={{
         ...wrap,
         position: "relative",
@@ -60,6 +82,7 @@ export function SiteHeader({ home = false, current }: { home?: boolean; current?
         Rohyt
       </Link>
       <button
+        ref={button}
         type="button"
         className="menu-button"
         aria-expanded={open}
@@ -67,9 +90,10 @@ export function SiteHeader({ home = false, current }: { home?: boolean; current?
         onClick={() => setOpen(!open)}
       >
         {open ? "Close" : "Menu"}
+        <span className="menu-icon" aria-hidden="true" />
       </button>
       <nav id="main-menu" aria-label="Main" className="menu" data-open={open}>
-        {(home ? HOME_ITEMS : PAGE_ITEMS).map(({ label, href }) => {
+        {(home ? HOME_ITEMS : PAGE_ITEMS).map(({ label, href }, i) => {
           const active = label === current;
           return (
             <Link
@@ -78,7 +102,7 @@ export function SiteHeader({ home = false, current }: { home?: boolean; current?
               onClick={() => setOpen(false)}
               className={active ? undefined : "plain"}
               aria-current={active ? "page" : undefined}
-              style={{ padding: "10px 0", fontWeight: active ? 700 : 400 }}
+              style={{ padding: "10px 0", fontWeight: active ? 700 : 400, "--i": i } as CSSProperties}
             >
               {label}
             </Link>
