@@ -279,18 +279,47 @@ a:where(.site *:hover) {
   display: block;
   overflow: visible;
 }
-.mi-book,
-.mi-cover {
-  transition: transform 0.5s cubic-bezier(0.5, 0, 0.2, 1);
+/* --d is when a stroke starts. Opacity hides the round cap of a stroke with no length. */
+.menu-icon > * {
+  stroke-dasharray: 1 1;
+  transition:
+    stroke-dashoffset 0.2s ease-in-out var(--d),
+    opacity 0.01s linear var(--o);
 }
-.mi-book {
-  transform: translateX(-18px);
+.mi-wave {
+  --d: 0.24s;
+  --o: 0.24s;
+  stroke-dashoffset: 0;
 }
-.menu-button[aria-expanded="true"] .mi-book {
-  transform: none;
+.mi-stem {
+  --d: 0.1s;
+  --o: 0.29s;
+  stroke-dashoffset: 1;
+  opacity: 0;
 }
-.menu-button[aria-expanded="true"] .mi-cover {
-  transform: scaleX(-1);
+.mi-head {
+  --d: 0s;
+  --o: 0.19s;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.menu-button[aria-expanded="true"] .mi-wave {
+  --d: 0s;
+  --o: 0.19s;
+  stroke-dashoffset: -1;
+  opacity: 0;
+}
+.menu-button[aria-expanded="true"] .mi-stem {
+  --d: 0.18s;
+  --o: 0.18s;
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.menu-button[aria-expanded="true"] .mi-head {
+  --d: 0.34s;
+  --o: 0.34s;
+  stroke-dashoffset: 0;
+  opacity: 1;
 }
 @media (max-width: 1024px) {
   .menu-button {
@@ -345,8 +374,7 @@ a:where(.site *:hover) {
   .menu[data-open="true"],
   .menu a,
   .menu[data-open="true"] a,
-  .mi-book,
-  .mi-cover {
+  .menu-icon > * {
     transition: none;
   }
 }
