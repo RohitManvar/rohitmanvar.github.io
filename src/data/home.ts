@@ -4,11 +4,11 @@
 export const FACES = [
   {
     name: "builder",
-    bg: "#2450E6",
-    fg: "#FFFFFF",
-    dim: "#A9BBF7",
-    pillBg: "#FFFFFF",
-    pillFg: "#15171C",
+    bg: "#F3F5F9",
+    fg: "#15171C",
+    dim: "#858C9C",
+    pillBg: "#15171C",
+    pillFg: "#FFFFFF",
     text: "I’m a software developer at Faber Infinite in Vadodara, India. I build AI features, backends and data pipelines for manufacturing teams.",
     go: "Email me",
     href: "mailto:rohitmanvar.dev@gmail.com",
