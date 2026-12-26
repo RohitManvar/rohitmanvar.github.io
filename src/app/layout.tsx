@@ -1,14 +1,9 @@
-import Navbar from "@/components/navbar";
-import { ClientLayout } from "@/components/client-layout";
-
-import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
-
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import { Figtree as FontSans } from "next/font/google";
 import "./globals.css";
+import "./site.css";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -101,14 +96,7 @@ const personJsonLd = {
   sameAs: Object.values(DATA.contact.social)
     .filter((s) => s.navbar)
     .map((s) => s.url),
-  knowsAbout: [
-    "AI Engineering",
-    "Data Engineering",
-    "FastAPI",
-    "PostgreSQL",
-    "RAG",
-    "SaaS Development",
-  ],
+  knowsAbout: ["AI Engineering", "Data Engineering", "FastAPI", "PostgreSQL", "RAG", "SaaS Development"],
 };
 
 export default function RootLayout({
@@ -117,26 +105,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable
-        )}
-      >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <TooltipProvider delayDuration={0}>
-            <div className="max-w-2xl mx-auto px-container-padding">
-              <ClientLayout>{children}</ClientLayout>
-            </div>
-
-            <Navbar />
-          </TooltipProvider>
-        </ThemeProvider>
+    <html lang="en">
+      <body className={cn("min-h-screen bg-background font-sans antialiased", fontSans.variable)}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <div className="site">{children}</div>
       </body>
     </html>
   );

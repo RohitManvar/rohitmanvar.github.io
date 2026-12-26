@@ -35,7 +35,7 @@
       /* Single brand accent — electric blue. Used sparingly: link hovers,
          active nav state, one highlight per page. Not shadcn's --accent
          (that stays neutral, used throughout the UI kit for hover states). */
-      --brand: 217 91% 60%;
+      --brand: 226 79% 52%;
       --brand-foreground: 0 0% 100%;
 
       --radius: 0.5rem;
@@ -149,14 +149,6 @@
   code[data-theme*=" "] span {
     color: var(--shiki-light);
     background-color: var(--shiki-light-bg);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    code[data-theme*=" "],
-    code[data-theme*=" "] span {
-      color: var(--shiki-dark);
-      background-color: var(--shiki-dark-bg);
-    }
   }
 
   code[data-line-numbers] {

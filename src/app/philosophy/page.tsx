@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { Practice } from "@/components/philosophy/practice";
+import { THINKER_ART } from "@/components/philosophy/thinker-art";
+import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/site-header";
+import { h1, pill, wrap } from "@/components/site/styles";
 import { DATA } from "@/data/resume";
-import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
+import { curly } from "@/lib/typography";
 
-const BLUR_FADE_DELAY = 0.04;
-
-const description =
-  "The thinkers and ideas that changed how I see things — notes on Stoicism, Nietzsche, and Osho.";
+const description = "The thinkers and ideas that changed how I see things — notes on Stoicism, Nietzsche, and Osho.";
 
 export const metadata: Metadata = {
   title: "Philosophy",
@@ -39,72 +39,135 @@ export const metadata: Metadata = {
   },
 };
 
-type Philosopher = {
-  name: string;
-  era: string;
-  work: string;
-  coreIdea: string;
-  perspective: string;
-};
+const jump = { ...pill, padding: "12px 22px" };
 
 export default function PhilosophyPage() {
-  const philosophers = DATA.philosophers as unknown as readonly Philosopher[];
+  const thinkers = DATA.philosophers.map((p) => ({
+    ...p,
+    ...(THINKER_ART[p.name] ?? { id: p.name.toLowerCase().replace(/\s+/g, "-"), bg: "#F3F5F9", art: null }),
+  }));
 
   return (
-    <main className="flex flex-col min-h-[100dvh] py-section-md space-y-12">
-      <BlurFade delay={BLUR_FADE_DELAY}>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-brand transition-colors"
-        >
-          <ArrowLeft className="size-4" />
-          Back to Home
-        </Link>
-      </BlurFade>
+    <>
+      <SiteHeader current="Philosophy" />
+      <main>
+        <section style={{ ...wrap, paddingTop: "clamp(56px, 7vw, 104px)", paddingBottom: "clamp(32px, 4vw, 56px)" }}>
+          <h1 style={h1}>Philosophy</h1>
+          <p style={{ margin: "0 0 40px", fontSize: 21, maxWidth: "34em", textWrap: "pretty" }}>
+            Thinkers and ideas that changed my perspective.
+          </p>
+          <nav aria-label="Thinkers" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            {thinkers.map((t) => (
+              <a key={t.id} className="pill" href={`#${t.id}`} style={jump}>
+                {t.name}
+              </a>
+            ))}
+            <a className="pill" href="#practice" style={jump}>
+              Running and sketching
+            </a>
+          </nav>
+        </section>
 
-      <section id="hero">
-        <div className="w-full space-y-4">
-          <BlurFadeText
-            as="h1"
-            delay={BLUR_FADE_DELAY * 2}
-            className="text-3xl font-bold tracking-tighter sm:text-5xl"
-            yOffset={8}
-            text="Philosophy."
-          />
-          <BlurFadeText
-            className="max-w-[600px] text-muted-foreground md:text-xl"
-            delay={BLUR_FADE_DELAY * 3}
-            text="Thinkers and ideas that changed my perspective."
-          />
-        </div>
-      </section>
-
-      <section id="thinkers" className="space-y-8">
-        {philosophers.map((p, id) => (
-          <BlurFade key={p.name} delay={BLUR_FADE_DELAY * (4 + id)}>
-            <article className="rounded-xl border border-border/60 bg-card p-6 sm:p-7 space-y-4">
-              <header className="space-y-1">
-                <h2 className="text-xl font-bold tracking-tight">{p.name}</h2>
-                <p className="text-xs text-muted-foreground">{p.era}</p>
-              </header>
-
-              <blockquote className="border-l-2 border-brand pl-4 text-sm sm:text-base font-medium leading-relaxed">
-                {p.coreIdea}
-              </blockquote>
-
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {p.perspective}
-              </p>
-
-              <footer className="pt-1">
-                <p className="text-xs text-muted-foreground">
-                  <span className="font-medium text-foreground">Read:</span> {p.work}
+        <section aria-label="Thinkers and ideas" style={{ ...wrap, display: "flex", flexDirection: "column", gap: 20 }}>
+          {thinkers.map((t) => (
+            <article
+              key={t.id}
+              id={t.id}
+              style={{
+                background: t.bg,
+                color: t.bg === "#10131C" ? "#FFFFFF" : "#15171C",
+                borderRadius: 36,
+                padding: "clamp(28px, 4vw, 56px)",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "40px clamp(40px, 6vw, 96px)",
+              }}
+            >
+              <div
+                style={{
+                  flex: "1 1 340px",
+                  minWidth: "min(100%, 240px)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: 40,
+                }}
+              >
+                <div>
+                  <h2 style={{ margin: 0, fontSize: 30, lineHeight: 1.2, fontWeight: 600, letterSpacing: "-0.02em" }}>
+                    {t.name}
+                  </h2>
+                  <p style={{ margin: "6px 0 0" }}>{t.era}</p>
+                </div>
+                {t.art}
+              </div>
+              <div
+                style={{
+                  flex: "1.5 1 460px",
+                  minWidth: "min(100%, 240px)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 32,
+                }}
+              >
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: "clamp(1.8rem, 3.5vw, 3.1rem)",
+                    lineHeight: 1.12,
+                    fontWeight: 500,
+                    letterSpacing: "-0.03em",
+                    textWrap: "balance",
+                  }}
+                >
+                  {curly(t.coreIdea)}
                 </p>
-              </footer>
+                <p style={{ margin: 0, fontSize: 19, lineHeight: 1.6, maxWidth: "36em", textWrap: "pretty" }}>
+                  {curly(t.perspective)}
+                </p>
+                <p style={{ margin: "auto 0 0", fontWeight: 600 }}>Read: {t.work}</p>
+              </div>
             </article>
-          </BlurFade>
-        ))}
-      </section>
-    </main>
+          ))}
+        </section>
+
+        <Practice />
+
+        <section
+          style={{
+            ...wrap,
+            paddingTop: "clamp(72px, 9vw, 136px)",
+            paddingBottom: "clamp(72px, 9vw, 136px)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 32,
+            textAlign: "center",
+          }}
+        >
+          <p
+            style={{
+              margin: 0,
+              maxWidth: "16em",
+              fontSize: "clamp(2rem, 4.6vw, 4.2rem)",
+              lineHeight: 1.08,
+              fontWeight: 500,
+              letterSpacing: "-0.035em",
+              textWrap: "balance",
+            }}
+          >
+            “I’m exerting myself to escape the same mind that traps me.”
+          </p>
+          <Link
+            className="pill ink"
+            href="/books/"
+            style={{ background: "#15171C", padding: "14px 26px", borderRadius: 999, fontWeight: 600 }}
+          >
+            See my books
+          </Link>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

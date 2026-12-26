@@ -1,0 +1,196 @@
+/* Styles for the redesigned site: hover, focus and motion. Layout lives with each component. */
+.site {
+  background: #ffffff;
+  color: #15171c;
+  font-size: 18px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+a:where(.site *) {
+  color: #15171c;
+  text-underline-offset: 0.22em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+a:where(.site *:hover) {
+  color: #2450e6;
+}
+.site a:focus-visible,
+.site button:focus-visible,
+.site [tabindex]:focus-visible {
+  outline: 3px solid #2450e6;
+  outline-offset: 4px;
+}
+.pill {
+  transition: transform 0.25s ease;
+}
+.pill:hover {
+  transform: translateY(-3px);
+}
+.site .pill.ink,
+.site .pill.ink:hover,
+.site a.spine,
+.site a.spine:hover {
+  color: #ffffff;
+}
+.site .night a,
+.site .night a:hover {
+  color: #ffffff;
+}
+.site .night a.pill,
+.site .night a.pill:hover {
+  color: #15171c;
+}
+.lift {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+article:hover .lift {
+  transform: translateY(-14px);
+}
+.spine {
+  transition: transform 0.25s ease;
+}
+.spine:hover {
+  transform: translateY(-10px);
+}
+.visit-dot,
+.visit-dot svg {
+  transition: transform 0.25s ease;
+}
+.visit:hover .visit-dot {
+  transform: scale(1.12);
+}
+.visit:hover svg {
+  transform: translate(2px, -2px);
+}
+.token {
+  animation: ride 7s linear infinite;
+}
+@keyframes ride {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(486px);
+  }
+}
+.word {
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+.swap {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+.swap:hover {
+  text-decoration-thickness: 0.1em;
+}
+.stage button:focus-visible {
+  outline-color: currentColor;
+}
+.dial {
+  accent-color: #2450e6;
+  cursor: pointer;
+}
+.dial:focus-visible {
+  outline: 3px solid #2450e6;
+  outline-offset: 8px;
+}
+.site a.plain,
+.site .post,
+.site .visit,
+.site .brand,
+.site .pill {
+  text-decoration: none;
+}
+.field::placeholder {
+  color: #5c6270;
+}
+.field:focus {
+  outline: 3px solid #2450e6;
+  outline-offset: 2px;
+}
+.cover {
+  transition: transform 0.25s ease;
+}
+article:hover .cover {
+  transform: translateY(-8px) rotate(-1deg);
+}
+.site .post-title:hover {
+  color: #2450e6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transition: none;
+  }
+  .word {
+    transition: none;
+  }
+  .token {
+    animation: none;
+  }
+  .pill,
+  .lift,
+  .spine,
+  .visit-dot,
+  .visit-dot svg {
+    transition: none;
+  }
+}
+.m-bar,
+.m-bowl,
+.m-leg {
+  transform-box: fill-box;
+  transition: transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.m-bar {
+  transform-origin: 50% 100%;
+  animation: m-bar 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.m-bowl {
+  transform-origin: 0 50%;
+  animation: m-bowl 0.5s 0.3s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+}
+.m-leg {
+  transform-origin: 50% 50%;
+  animation: m-leg 0.65s 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+}
+@keyframes m-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes m-bowl {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes m-leg {
+  from {
+    transform: translateX(70px) rotate(270deg);
+    opacity: 0;
+  }
+}
+.brand:hover .m-leg {
+  transform: rotate(360deg);
+}
+.brand:hover .m-bowl {
+  transform: translateX(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-bar,
+  .m-bowl,
+  .m-leg {
+    animation: none !important;
+    transition: none;
+  }
+}
+
+/* Blog code blocks use the light syntax theme, so they need a light panel. */
+.site .prose pre {
+  background: #f3f5f9;
+  color: #15171c;
+  border-radius: 20px;
+}

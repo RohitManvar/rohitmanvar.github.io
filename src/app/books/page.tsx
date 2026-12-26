@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DATA } from "@/data/resume";
-import BooksClient from "./books-client";
+import { BooksBrowser } from "@/components/books/books-browser";
+import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/site-header";
 
 type BookEntry = { title: string; author: string; genre: string };
 type ThemeGroup = { theme: string; books: readonly BookEntry[] };
@@ -40,5 +42,11 @@ export const metadata: Metadata = {
 };
 
 export default function BooksPage() {
-  return <BooksClient />;
+  return (
+    <>
+      <SiteHeader current="Books" />
+      <BooksBrowser />
+      <SiteFooter />
+    </>
+  );
 }
