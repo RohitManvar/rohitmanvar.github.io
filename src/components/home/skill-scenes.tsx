@@ -366,17 +366,27 @@ const SCENES: Record<string, [ReactNode, ReactNode, ReactNode]> = {
       ))}
     </>,
   ],
-  Deployment: [
+  "Linux servers and deployment": [
     <>
-      {[HOT, INK, INK].map((fill, i) => (
-        <In key={i} t={0.2 + i * 0.35} y={-46}>
-          <rect x={99 + i * 42} y="54" width="36" height="36" rx="6" fill={fill} />
-        </In>
+      <rect x="6" y="12" width="142" height="96" rx="12" fill={INK} />
+      <path d="M22 34l9 8l-9 8" fill="none" stroke="#FFFFFF" strokeWidth="4" />
+      {[78, 100, 60].map((w, i) => (
+        <Grow key={w} t={0.1 + i * 0.45}>
+          <rect x={i === 0 ? 42 : 22} y={38 + i * 20} width={w} height="7" rx="3.5" fill={i === 0 ? "#FFFFFF" : MID} />
+        </Grow>
       ))}
-      <path d="M84 34v68h152V34" fill="none" stroke={INK} strokeWidth="3" />
-      <In t={1.4} y={-24}>
-        <path d="M76 30h168" stroke={INK} strokeWidth="6" />
-      </In>
+      {[8, 45, 82].map((y, i) => (
+        <g key={y}>
+          <rect x="186" y={y} width="118" height="30" rx="7" fill="#FFFFFF" stroke={INK} strokeWidth="2" />
+          <path d={`M202 ${y + 15}h46`} stroke={MID} strokeWidth="5" />
+          <circle cx="270" cy={y + 15} r="5" fill={MID} />
+          <circle cx="287" cy={y + 15} r="5" fill={MID} />
+          <In t={0.7 + i * 0.35} s={0.3}>
+            <circle cx="270" cy={y + 15} r="6" fill={HOT} />
+            <circle cx="287" cy={y + 15} r="6" fill={HOT} />
+          </In>
+        </g>
+      ))}
     </>,
     <>
       <path d="M20 60h112M160 60L244 22M160 60h84M160 60l84 38" stroke={MID} strokeWidth="2" />

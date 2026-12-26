@@ -106,20 +106,20 @@ export const SKILLS: Skill[] = [
     code: "https://github.com/RohitManvar/Movie-Recommender-System",
   },
   {
-    name: "Deployment",
+    name: "Linux servers and deployment",
     color: "#A05A00",
     tint: "#FFF1CF",
-    proof: "Three systems live with clients",
+    proof: "I’m the server admin",
     where: "Faber Infinite",
     href: "#work",
     problem: "Software only helps a factory when it is running, and stays running after each update.",
     steps: [
-      { title: "Package", text: "Each app is containerized with Docker, so it runs the same everywhere." },
-      { title: "Route", text: "Nginx sits in front, on Linux servers I look after." },
-      { title: "Release", text: "CI/CD pipelines ship each update." },
+      { title: "Manage", text: "As admin, I look after the Linux servers and the infrastructure the apps run on." },
+      { title: "Host", text: "Docker packages each app, and Nginx sends every visitor to the right one." },
+      { title: "Release", text: "CI/CD pipelines ship each update to the servers." },
     ],
-    result: "I take features the whole way: requirements, build, testing, release.",
-    tools: ["Docker", "Nginx", "GitHub Actions", "Linux VPS", "GCP", "AWS"],
+    result: "Three systems run live for clients, and I handle them from requirements to servers.",
+    tools: ["Linux", "VPS", "Docker", "Nginx", "CI/CD", "GitHub Actions", "GCP", "AWS"],
   },
 ];
 
