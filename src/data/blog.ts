@@ -66,6 +66,8 @@ async function getAllPosts(dir: string) {
   );
 }
 
+/** Every published post. Add `draft: true` to a post's front matter to hide it. */
 export async function getBlogPosts() {
-  return getAllPosts(path.join(process.cwd(), "content"));
+  const posts = await getAllPosts(path.join(process.cwd(), "content"));
+  return posts.filter((post) => !post.metadata.draft);
 }
