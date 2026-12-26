@@ -132,13 +132,21 @@ export function NameDots({ name }: { name: string }) {
     resize.observe(el);
     view.observe(el);
     motion.addEventListener("change", onMotion);
+    // A lifted finger sends no more moves, so let the dots settle.
+    const onLift = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") mouse = null;
+    };
     window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onLift);
+    window.addEventListener("pointercancel", onLift);
     return () => {
       cancelAnimationFrame(raf);
       resize.disconnect();
       view.disconnect();
       motion.removeEventListener("change", onMotion);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onLift);
+      window.removeEventListener("pointercancel", onLift);
     };
   }, [name]);
 

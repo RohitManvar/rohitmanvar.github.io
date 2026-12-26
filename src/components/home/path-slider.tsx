@@ -74,7 +74,7 @@ export function PathSlider() {
           value={trip.at}
           onChange={trip.move}
           aria-valuetext={trip.year}
-          style={{ display: "block", width: "100%", height: 28, margin: 0 }}
+          style={{ display: "block", width: "100%", height: 44, margin: 0 }}
         />
         <div aria-hidden="true" style={{ display: "flex", justifyContent: "space-between", color: "#5C6270" }}>
           <span>2021</span>

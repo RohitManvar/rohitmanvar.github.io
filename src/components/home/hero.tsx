@@ -20,23 +20,20 @@ export function Hero() {
   return (
     <section id="top" style={{ padding: "8px clamp(12px, 1.6vw, 24px) 24px" }}>
       <div
-        className="stage"
+        className="stage hero-grid"
         style={{
           background: side.bg,
           color: side.fg,
           transition: "background .5s ease",
           borderRadius: 36,
           padding: "clamp(28px, 4vw, 56px)",
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "36px 64px",
-          alignItems: "stretch",
+          maxWidth: 1680,
+          margin: "0 auto",
         }}
       >
         <div
           style={{
-            flex: "1 1 560px",
-            minWidth: "min(100%, 270px)",
+            minWidth: 0,
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -87,8 +84,7 @@ export function Hero() {
         </div>
         <div
           style={{
-            flex: "1 1 340px",
-            minWidth: "min(100%, 270px)",
+            minWidth: 0,
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -96,12 +92,12 @@ export function Hero() {
           }}
         >
           <img
+            className="hero-photo"
             src="/me-square.jpg"
             alt="Rohit Manvar"
             style={{
               display: "block",
               width: "100%",
-              height: "clamp(280px, 27vw, 390px)",
               objectFit: "cover",
               objectPosition: "50% 25%",
               borderRadius: 24,
@@ -118,7 +114,15 @@ export function Hero() {
               gap: 20,
             }}
           >
-            <p style={{ margin: 0, fontSize: 24, lineHeight: 1.32, letterSpacing: "-0.01em", textWrap: "pretty" }}>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "clamp(1.25rem, 1.9vw, 1.5rem)",
+                lineHeight: 1.32,
+                letterSpacing: "-0.01em",
+                textWrap: "pretty",
+              }}
+            >
               {side.text}
             </p>
             <Link

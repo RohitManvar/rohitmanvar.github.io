@@ -30,7 +30,7 @@ export function Contact() {
       <a
         className="pill ink"
         href={DATA.contact.social.email.url}
-        style={{ background: "#15171C", padding: "16px 28px", borderRadius: 999, fontWeight: 600 }}
+        style={{ background: "#15171C", padding: "16px clamp(16px, 5vw, 28px)", borderRadius: 999, fontWeight: 600 }}
       >
         {DATA.contact.email}
       </a>

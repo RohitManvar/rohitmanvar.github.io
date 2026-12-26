@@ -41,7 +41,15 @@ export function Projects() {
               gap: 16,
             }}
           >
-            <h3 style={{ margin: 0, fontSize: 44, lineHeight: 1.1, fontWeight: 600, letterSpacing: "-0.025em" }}>
+            <h3
+              style={{
+                margin: 0,
+                fontSize: "clamp(2.1rem, 11vw, 2.75rem)",
+                lineHeight: 1.1,
+                fontWeight: 600,
+                letterSpacing: "-0.025em",
+              }}
+            >
               Enlyghten
             </h3>
             <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
@@ -114,7 +122,15 @@ export function Projects() {
               gap: 16,
             }}
           >
-            <h3 style={{ margin: 0, fontSize: 44, lineHeight: 1.1, fontWeight: 600, letterSpacing: "-0.025em" }}>
+            <h3
+              style={{
+                margin: 0,
+                fontSize: "clamp(2.1rem, 11vw, 2.75rem)",
+                lineHeight: 1.1,
+                fontWeight: 600,
+                letterSpacing: "-0.025em",
+              }}
+            >
               Vibe2Value
             </h3>
             <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
@@ -183,7 +199,15 @@ export function Projects() {
               gap: 16,
             }}
           >
-            <h3 style={{ margin: 0, fontSize: 44, lineHeight: 1.1, fontWeight: 600, letterSpacing: "-0.025em" }}>
+            <h3
+              style={{
+                margin: 0,
+                fontSize: "clamp(2.1rem, 11vw, 2.75rem)",
+                lineHeight: 1.1,
+                fontWeight: 600,
+                letterSpacing: "-0.025em",
+              }}
+            >
               PopcornS
             </h3>
             <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>

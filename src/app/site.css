@@ -24,8 +24,11 @@ a:where(.site *:hover) {
 .pill {
   transition: transform 0.25s ease;
 }
-.pill:hover {
-  transform: translateY(-3px);
+/* Touch screens keep :hover after a tap, so movement is for real pointers only. */
+@media (hover: hover) {
+  .pill:hover {
+    transform: translateY(-3px);
+  }
 }
 .site .pill.ink,
 .site .pill.ink:hover,
@@ -44,24 +47,32 @@ a:where(.site *:hover) {
 .lift {
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-article:hover .lift {
-  transform: translateY(-14px);
+@media (hover: hover) {
+  article:hover .lift {
+    transform: translateY(-14px);
+  }
 }
 .spine {
   transition: transform 0.25s ease;
 }
-.spine:hover {
-  transform: translateY(-10px);
+@media (hover: hover) {
+  .spine:hover {
+    transform: translateY(-10px);
+  }
 }
 .visit-dot,
 .visit-dot svg {
   transition: transform 0.25s ease;
 }
-.visit:hover .visit-dot {
-  transform: scale(1.12);
+@media (hover: hover) {
+  .visit:hover .visit-dot {
+    transform: scale(1.12);
+  }
 }
-.visit:hover svg {
-  transform: translate(2px, -2px);
+@media (hover: hover) {
+  .visit:hover svg {
+    transform: translate(2px, -2px);
+  }
 }
 .token {
   animation: ride 7s linear infinite;
@@ -91,8 +102,34 @@ article:hover .lift {
   outline-color: currentColor;
 }
 .dial {
-  accent-color: #2450e6;
+  appearance: none;
+  background: transparent;
   cursor: pointer;
+}
+.dial::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 8px;
+  background: #d5d9e2;
+}
+.dial::-moz-range-track {
+  height: 8px;
+  border-radius: 8px;
+  background: #d5d9e2;
+}
+.dial::-webkit-slider-thumb {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: #2450e6;
+}
+.dial::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #2450e6;
 }
 .dial:focus-visible {
   outline: 3px solid #2450e6;
@@ -115,8 +152,10 @@ article:hover .lift {
 .cover {
   transition: transform 0.25s ease;
 }
-article:hover .cover {
-  transform: translateY(-8px) rotate(-1deg);
+@media (hover: hover) {
+  article:hover .cover {
+    transform: translateY(-8px) rotate(-1deg);
+  }
 }
 .site .post-title:hover {
   color: #2450e6;
@@ -173,11 +212,15 @@ article:hover .cover {
     opacity: 0;
   }
 }
-.brand:hover .m-leg {
-  transform: rotate(360deg);
+@media (hover: hover) {
+  .brand:hover .m-leg {
+    transform: rotate(360deg);
+  }
 }
-.brand:hover .m-bowl {
-  transform: translateX(4px);
+@media (hover: hover) {
+  .brand:hover .m-bowl {
+    transform: translateX(4px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .m-bar,
@@ -193,4 +236,68 @@ article:hover .cover {
   background: #f3f5f9;
   color: #15171c;
   border-radius: 20px;
+}
+
+/* Hero: words above the photo on phones, beside it from small tablets up. */
+.hero-grid {
+  display: grid;
+  gap: 32px;
+}
+.hero-photo {
+  aspect-ratio: 1;
+}
+@media (min-width: 640px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 36px clamp(32px, 4.5vw, 64px);
+  }
+  .hero-photo {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+/* Main menu: a row on larger screens, behind a button on phones. */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+}
+.menu-button {
+  display: none;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #eceef3;
+  color: #15171c;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (max-width: 699px) {
+  .menu-button {
+    display: block;
+  }
+  .menu {
+    display: none;
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: 0 20px 20px;
+    background: #ffffff;
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 24px 40px rgb(21 23 28 / 0.16);
+  }
+  .menu[data-open="true"] {
+    display: flex;
+  }
+  .menu a {
+    border-top: 1px solid #d5d9e2;
+    font-size: 22px;
+  }
 }

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { DATA } from "@/data/resume";
 import { LogoMark } from "./logo";
 import { wrap } from "./styles";
@@ -24,10 +27,13 @@ const PAGE_ITEMS: Item[] = [
 ];
 
 export function SiteHeader({ home = false, current }: { home?: boolean; current?: string }) {
+  const [open, setOpen] = useState(false);
+
   return (
     <header
       style={{
         ...wrap,
+        position: "relative",
         paddingTop: 18,
         paddingBottom: 18,
         display: "flex",
@@ -55,13 +61,23 @@ export function SiteHeader({ home = false, current }: { home?: boolean; current?
         <LogoMark />
         Rohyt
       </Link>
-      <nav aria-label="Main" style={{ display: "flex", flexWrap: "wrap", gap: "0 28px", alignItems: "center" }}>
+      <button
+        type="button"
+        className="menu-button"
+        aria-expanded={open}
+        aria-controls="main-menu"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "Close" : "Menu"}
+      </button>
+      <nav id="main-menu" aria-label="Main" className="menu" data-open={open}>
         {(home ? HOME_ITEMS : PAGE_ITEMS).map(({ label, href }) => {
           const active = label === current;
           return (
             <Link
               key={label}
               href={href}
+              onClick={() => setOpen(false)}
               className={active ? undefined : "plain"}
               aria-current={active ? "page" : undefined}
               style={{ padding: "10px 0", fontWeight: active ? 700 : 400 }}

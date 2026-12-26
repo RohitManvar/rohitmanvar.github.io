@@ -42,7 +42,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
       <main className="mx-auto min-h-[100dvh] max-w-4xl px-5 pb-32 pt-14">
         <Link
           href="/#projects"
-          className="inline-flex no-underline items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-brand"
+          className="inline-flex no-underline items-center gap-1.5 py-3 text-base text-muted-foreground transition-colors hover:text-brand"
         >
           <ArrowLeft className="size-4" />
           Back to projects
@@ -90,11 +90,11 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
           <dl className="grid grid-cols-1 gap-6 border-y border-border/60 py-6 sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Role</dt>
+              <dt className="text-sm font-medium text-muted-foreground">Role</dt>
               <dd className="mt-1 text-sm font-medium">{study.role}</dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Timeline</dt>
+              <dt className="text-sm font-medium text-muted-foreground">Timeline</dt>
               <dd className="mt-1 text-sm font-medium">{study.timeline}</dd>
             </div>
           </dl>
@@ -124,7 +124,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             <h2 className="text-2xl font-bold tracking-tight">Technologies</h2>
             <div className="flex flex-wrap gap-2">
               {study.technologies.map((technology) => (
-                <Badge key={technology} variant="secondary" className="font-normal">
+                <Badge key={technology} variant="secondary" className="text-sm font-normal">
                   {technology}
                 </Badge>
               ))}
