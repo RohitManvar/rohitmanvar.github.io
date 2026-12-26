@@ -47,10 +47,10 @@ jobs:
       - name: Build
         run: pnpm build
         env:
-          # Not NEXT_PUBLIC_*: this token is used only by the prebuild script
+          # Not NEXT_PUBLIC_*: this token is used only by the build step
           # that bakes contribution data into the page. Prefixing it would
           # inline it into the client bundle and publish it to every visitor.
-          GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           GITHUB_USERNAME: RohitManvar
 
       - name: Setup Pages
