@@ -63,7 +63,7 @@ export default function PhilosophyPage() {
               </a>
             ))}
             <a className="pill" href="#practice" style={jump}>
-              Running and sketching
+              Away from the screen
             </a>
           </nav>
         </section>

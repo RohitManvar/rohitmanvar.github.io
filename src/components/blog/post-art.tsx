@@ -209,7 +209,7 @@ const ART: Record<string, ReactNode> = {
     <svg
       viewBox="0 0 320 320"
       aria-hidden="true"
-      style={{ display: "block", width: "100%", height: "auto", borderRadius: 28, background: "#2450E6" }}
+      style={{ display: "block", width: "100%", height: "auto", borderRadius: 28, background: "#10131C" }}
     >
       <text x="32" y="178" fill="#FFFFFF" fontSize="82" fontWeight="600" letterSpacing="-3">
         Hello.
@@ -226,7 +226,7 @@ export function PostArt({ slug, title }: { slug: string; title: string }) {
       <svg
         viewBox="0 0 320 320"
         aria-hidden="true"
-        style={{ display: "block", width: "100%", height: "auto", borderRadius: 28, background: "#2450E6" }}
+        style={{ display: "block", width: "100%", height: "auto", borderRadius: 28, background: "#10131C" }}
       >
         <text x="32" y="280" fill="#FFFFFF" fontSize="200" fontWeight="600">
           {title.charAt(0)}

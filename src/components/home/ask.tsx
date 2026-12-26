@@ -80,7 +80,7 @@ export function Ask() {
           minWidth: "min(100%, 280px)",
           minHeight: 420,
           boxSizing: "border-box",
-          background: "#2450E6",
+          background: "#10131C",
           color: "#FFFFFF",
           borderRadius: 36,
           padding: "clamp(28px, 4vw, 52px)",

@@ -57,7 +57,7 @@ export const STOPS = [
     year: "2026",
     line: "I build the software that manufacturing teams work with.",
     place: "Faber Infinite, Vadodara",
-    bg: "#2450E6",
+    bg: "#10131C",
     fg: "#FFFFFF",
   },
 ];
