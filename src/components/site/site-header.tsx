@@ -84,13 +84,13 @@ export function SiteHeader({ home = false, current }: { home?: boolean; current?
       </Link>
       <button
         ref={button}
+        aria-label={open ? "Close menu" : "Open menu"}
         type="button"
         className="menu-button"
         aria-expanded={open}
         aria-controls="main-menu"
         onClick={() => setOpen(!open)}
       >
-        <span className="menu-label">{open ? "Close" : "Menu"}</span>
         <MenuIcon />
       </button>
       <nav id="main-menu" aria-label="Main" className="menu" data-open={open}>

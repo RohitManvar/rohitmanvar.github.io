@@ -1,13 +1,22 @@
-/**
- * The three logo shapes as a menu icon. Closed, the R lies on its side; open, the
- * pieces spin into a cross. Positions and motion are in site.css (.menu-icon).
- */
+/** A small book: the cover swings open with the menu. Motion is in site.css (.menu-icon). */
 export function MenuIcon() {
   return (
-    <svg className="menu-icon" width={30} height={30} viewBox="-50 -50 100 100" aria-hidden="true">
-      <rect className="mi-bar" x="-10.5" y="-39" width="21" height="78" rx="1" fill="#15171C" />
-      <path className="mi-bowl" d="M-11.5 -23A23 23 0 0 1 -11.5 23Z" fill="#15171C" />
-      <path className="mi-leg" d="M-12.5 -12.5A25 25 0 0 1 12.5 12.5H-12.5Z" fill="#C23A10" />
+    <svg
+      className="menu-icon"
+      width={36}
+      height={36}
+      viewBox="-45 -45 90 90"
+      aria-hidden="true"
+      stroke="#15171C"
+      strokeWidth="5.5"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <g className="mi-book">
+        <path d="M0 -25H36V25H0Z" fill="#FFFFFF" />
+        <path d="M11 -11H25M11 1H25" />
+        <path className="mi-cover" d="M0 -25H36V25H0Z" fill="#C23A10" />
+      </g>
     </svg>
   );
 }
