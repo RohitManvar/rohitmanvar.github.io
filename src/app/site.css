@@ -479,6 +479,169 @@ a:where(.site *:hover) {
   letter-spacing: -0.02em;
   text-wrap: pretty;
 }
+/*
+ * Step drawings. One round lasts 9s; each step starts 2.5s after the one before, so the
+ * eye follows the work from left to right. --t is a part's own delay inside its step.
+ */
+.skill-scene {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin-bottom: 20px;
+  overflow: visible;
+}
+.skill-steps li:nth-child(2) {
+  --step: 2.5s;
+}
+.skill-steps li:nth-child(3) {
+  --step: 5s;
+}
+.sc {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: 9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--step, 0s) + var(--t)) infinite both;
+}
+.sc-in {
+  animation-name: sc-in;
+}
+.sc-shift {
+  animation-name: sc-shift;
+}
+.sc-fade {
+  animation-name: sc-fade;
+}
+.sc-draw {
+  stroke-dasharray: 1 1;
+  animation-name: sc-draw;
+}
+.sc-write {
+  transform-origin: left center;
+  animation-name: sc-write;
+}
+.sc-up {
+  transform-origin: center bottom;
+  animation-name: sc-up;
+}
+.sc-swing {
+  transform-box: view-box;
+  transform-origin: 70px 112px;
+  animation-name: sc-swing;
+}
+@keyframes sc-in {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(var(--s));
+  }
+  8%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes sc-shift {
+  0%,
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  }
+  10%,
+  92% {
+    transform: none;
+  }
+}
+@keyframes sc-fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  8%,
+  92% {
+    opacity: var(--to);
+  }
+}
+@keyframes sc-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  10%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  98%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes sc-write {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  7%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes sc-up {
+  0% {
+    opacity: 1;
+    transform: scaleY(0);
+  }
+  7%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes sc-swing {
+  0%,
+  100% {
+    transform: rotate(-34deg);
+  }
+  12%,
+  92% {
+    transform: none;
+  }
+}
+.skill-body[data-paused] .sc,
+.skill-body[data-away] .sc {
+  animation-play-state: paused;
+}
+.scene-control {
+  display: block;
+  margin: -20px 0 36px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: #5c6270;
+  font: inherit;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
 /* The steps sit along one line, like stops on a route. */
 .skill-steps {
   display: grid;
@@ -584,5 +747,11 @@ a:where(.site *:hover) {
   .skill::details-content,
   .skill-sign {
     transition: none;
+  }
+  .sc {
+    animation: none;
+  }
+  .scene-control {
+    display: none;
   }
 }

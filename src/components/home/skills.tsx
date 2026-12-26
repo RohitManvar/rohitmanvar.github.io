@@ -1,4 +1,6 @@
 import { MORE_TOOLS, SKILLS } from "@/data/skills";
+import { SceneControl } from "./scene-control";
+import { SkillScene } from "./skill-scenes";
 import { h2, sectionPad } from "@/components/site/styles";
 
 const outside = (href: string) => href.startsWith("http");
@@ -23,13 +25,15 @@ export function Skills() {
             <div className="skill-body">
               <p className="skill-problem">{skill.problem}</p>
               <ol className="skill-steps">
-                {skill.steps.map((step) => (
+                {skill.steps.map((step, n) => (
                   <li key={step.title}>
+                    <SkillScene skill={skill.name} step={n} />
                     <strong>{step.title}</strong>
                     {step.text}
                   </li>
                 ))}
               </ol>
+              <SceneControl />
               <div className="skill-end">
                 <p>
                   <strong>What got better</strong>
