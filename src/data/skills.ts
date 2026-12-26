@@ -1,5 +1,9 @@
 export type Skill = {
   name: string;
+  /** Result, last step and drawings; dark enough for text on white and on the tint. */
+  color: string;
+  /** Panel background. */
+  tint: string;
   /** The one-line result shown before the row is opened. */
   proof: string;
   where: string;
@@ -16,6 +20,8 @@ export type Skill = {
 export const SKILLS: Skill[] = [
   {
     name: "RAG and LLM features",
+    color: "#C23A10",
+    tint: "#FFE9DF",
     proof: "Reports made 3x faster",
     where: "LFD Cloud",
     href: "https://lfdcloud.faberinfinite.com",
@@ -30,6 +36,8 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Semantic search",
+    color: "#6B3FD4",
+    tint: "#EFE9FD",
     proof: "685 creators, searched by meaning",
     where: "Vibe2Value",
     href: "/projects/vibe2value/",
@@ -49,6 +57,8 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Backend and databases",
+    color: "#1F7A4D",
+    tint: "#E2F4E9",
     proof: "40% less manual data entry",
     where: "iVSM",
     href: "https://ivsm.faberinfinite.com",
@@ -63,6 +73,8 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Data pipelines",
+    color: "#0B7285",
+    tint: "#DFF3F6",
     proof: "Refreshes itself every two days",
     where: "Enlyghten",
     href: "/projects/enlyghten/",
@@ -78,6 +90,8 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Machine learning",
+    color: "#B8256E",
+    tint: "#FCE6F0",
     proof: "Recommendations from 4,800+ films",
     where: "PopcornS",
     href: "/projects/popcorns/",
@@ -93,6 +107,8 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Deployment",
+    color: "#A05A00",
+    tint: "#FFF1CF",
     proof: "Three systems live with clients",
     where: "Faber Infinite",
     href: "#work",

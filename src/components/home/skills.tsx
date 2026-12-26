@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { MORE_TOOLS, SKILLS } from "@/data/skills";
 import { SceneControl } from "./scene-control";
 import { SkillScene } from "./skill-scenes";
@@ -14,7 +15,12 @@ export function Skills() {
       </h2>
       <div className="skills">
         {SKILLS.map((skill, i) => (
-          <details key={skill.name} className="skill" open={i === 0}>
+          <details
+            key={skill.name}
+            className="skill"
+            open={i === 0}
+            style={{ "--accent": skill.color, "--tint": skill.tint } as CSSProperties}
+          >
             <summary>
               <h3>{skill.name}</h3>
               <span className="skill-proof">{skill.proof}</span>

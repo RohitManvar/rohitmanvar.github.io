@@ -6,8 +6,9 @@ import type { CSSProperties, ReactNode } from "react";
  */
 
 const INK = "#15171C";
-const HOT = "#C23A10";
-const MID = "#C9CDD8";
+/** The skill's own colour, set on .skill in skills.tsx. */
+const HOT = "currentColor";
+const MID = "#B9BECB";
 
 type Motion = { t: number; x?: number; y?: number; s?: number; r?: number; to?: number };
 

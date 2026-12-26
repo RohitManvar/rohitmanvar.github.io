@@ -440,7 +440,7 @@ a:where(.site *:hover) {
   letter-spacing: -0.025em;
 }
 .skill-proof {
-  color: #a83009;
+  color: var(--accent);
   font-weight: 600;
 }
 .skill-sign {
@@ -468,7 +468,7 @@ a:where(.site *:hover) {
   margin-bottom: 32px;
   padding: clamp(24px, 4vw, 52px);
   border-radius: 36px;
-  background: #f3f5f9;
+  background: var(--tint);
 }
 .skill-problem {
   margin: 0;
@@ -484,6 +484,7 @@ a:where(.site *:hover) {
  * eye follows the work from left to right. --t is a part's own delay inside its step.
  */
 .skill-scene {
+  color: var(--accent);
   display: block;
   width: 100%;
   max-width: 360px;
@@ -670,7 +671,7 @@ a:where(.site *:hover) {
   border-top-color: transparent;
 }
 .skill-steps li:last-child::before {
-  background: #c23a10;
+  background: var(--accent);
 }
 .skill-body strong {
   display: block;
