@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { PostArt } from "@/components/blog/post-art";
 import { h2, pill, sectionPad } from "@/components/site/styles";
 import type { PostSummary } from "@/data/posts";
@@ -39,6 +39,19 @@ function Chevron({ d }: { d: string }) {
 
 export function LatestPosts({ posts }: { posts: PostSummary[] }) {
   const strip = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+
+  // The arrows only make sense when there are more cards than fit.
+  useEffect(() => {
+    const el = strip.current;
+    if (!el) return;
+    const check = () => setScrolls(el.scrollWidth > el.clientWidth + 1);
+    const watch = new ResizeObserver(check);
+    check();
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [posts.length]);
+
   const slide = (dir: 1 | -1) => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     strip.current?.scrollBy({ left: dir * 344, behavior: still ? "auto" : "smooth" });
@@ -58,12 +71,22 @@ export function LatestPosts({ posts }: { posts: PostSummary[] }) {
       >
         <h2 style={h2}>Latest blogs</h2>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <button type="button" className="pill" aria-label="Previous blogs" onClick={() => slide(-1)} style={round}>
-            <Chevron d="M12 4l-6 6 6 6" />
-          </button>
-          <button type="button" className="pill" aria-label="More blogs" onClick={() => slide(1)} style={round}>
-            <Chevron d="M8 4l6 6-6 6" />
-          </button>
+          {scrolls && (
+            <>
+              <button
+                type="button"
+                className="pill"
+                aria-label="Previous blogs"
+                onClick={() => slide(-1)}
+                style={round}
+              >
+                <Chevron d="M12 4l-6 6 6 6" />
+              </button>
+              <button type="button" className="pill" aria-label="More blogs" onClick={() => slide(1)} style={round}>
+                <Chevron d="M8 4l6 6-6 6" />
+              </button>
+            </>
+          )}
           <Link className="pill" href="/blog/" style={pill}>
             View all blogs
           </Link>
@@ -82,7 +105,8 @@ export function LatestPosts({ posts }: { posts: PostSummary[] }) {
             className="post"
             href={post.href}
             style={{
-              flex: "0 0 min(320px, 82vw)",
+              flex: "1 0 min(320px, 82vw)",
+              maxWidth: 440,
               scrollSnapAlign: "start",
               display: "flex",
               flexDirection: "column",
