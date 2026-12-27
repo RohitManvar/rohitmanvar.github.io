@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LfdCloudShow } from "@/components/home/lfd-cloud-show";
 import { ArrowDot } from "@/components/site/arrow-dot";
 
@@ -89,6 +90,11 @@ export function Work() {
                 faster report generation
               </p>
             </div>
+            <p style={{ margin: "12px 0 0" }}>
+              <Link href="/projects/lfd-cloud" style={{ fontWeight: 600 }}>
+                Read the LFD Cloud case study
+              </Link>
+            </p>
           </div>
           <LfdCloudShow />
         </article>
@@ -132,6 +138,11 @@ export function Work() {
                   40%
                 </strong>
                 less manual data entry
+              </p>
+              <p style={{ margin: 0 }}>
+                <Link href="/projects/ivsm" style={{ fontWeight: 600 }}>
+                  Read the iVSM case study
+                </Link>
               </p>
             </div>
             <svg
