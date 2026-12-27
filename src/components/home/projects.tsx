@@ -135,7 +135,7 @@ export function Projects() {
             </h3>
             <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
               Brands ask for “calm and minimal”, and no creator profile says that. This search engine matches on
-              meaning, then ranks by likely sales. The embeddings run locally, so there’s no AI bill.
+              meaning, then ranks by fit and sales. A slider sets the balance, and there’s no AI bill.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", alignItems: "center", marginTop: 12 }}>
               <a
@@ -163,7 +163,7 @@ export function Projects() {
             <img
               className="lift"
               src="/shots/vibe2value.jpg"
-              alt="Vibe2Value search results, with creators ranked by a combined score"
+              alt="Vibe2Value search results, with creators ranked by content fit and sales, and a chart comparing the two"
               style={{
                 display: "block",
                 width: "100%",

@@ -298,14 +298,15 @@ export const DATA = {
       active: true,
       category: "Web & ML",
       description:
-        "An influencer search engine built for RoCathon. Brands describe a creator vibe and get ranked results by both relevance and estimated sales potential. Powered by local AI embeddings and vector search — no external API costs.",
+        "A creator search engine built for RoCathon. Brands describe who they need in plain words and get 685 sample creators ranked by content fit and sales. A slider sets the balance, and the embedding model runs inside the app, so there is no AI API cost.",
       technologies: [
         "TypeScript",
+        "Next.js",
+        "Transformers.js",
         "Node.js",
         "Express",
         "PostgreSQL",
         "pgvector",
-        "Transformers.js",
         "Zod",
       ],
       links: [

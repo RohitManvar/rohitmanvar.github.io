@@ -116,7 +116,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     slug: "vibe2value",
     title: "Vibe2Value",
     category: "Search and AI",
-    summary: "A search engine for brands. It finds creators by meaning, then ranks them by who is likely to sell.",
+    summary: "Describe the creator you need in plain words, and see who fits and who sells.",
     image: "/shots/vibe2value.jpg",
     liveUrl: "https://vibe2-value-rho.vercel.app/",
     repoUrl: "https://github.com/RohitManvar/Vibe2Value",
@@ -124,40 +124,42 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: "Full-stack AI engineer",
     timeline: "RoCathon project",
     overview:
-      "A brand types what it wants in its own words, such as “affordable home decor for small apartments”. Vibe2Value searches 685 creators by meaning and ranks them by fit and expected sales together. Each part of the score is returned separately, so you can see why someone is first.",
+      "A brand types what it needs in its own words, such as “affordable home decor for small apartments”. Vibe2Value searches 685 sample creators by meaning and ranks them by content fit and sales. A slider changes the balance between the two, and opening a creator shows how the score adds up.",
     challenge:
-      "Keyword search needs the exact words, and creators rarely describe themselves the way a brand does. Searching by meaning solves that, but it only answers “who talks about this?” A brand also needs to know who can sell it.",
+      "Keyword search needs the exact words, and creators rarely describe themselves the way a brand does. Searching by meaning solves that, but it brings a new problem. In an earlier version, “calm and minimal” put a video game creator first, only because the sales score was high.",
     solution:
-      "I split the search into two steps. First, find the closest creators in meaning, five times more than needed. Then score them again with 40% for meaning and 60% for expected sales, plus a small bonus when the audience fits the brand. Creators with no recent sales always come after those who have some.",
+      "I made relevance a gate and not only a number. A creator needs about 70% of the best match for that search, or they don’t appear. Those who pass are scored on fit and sales, 40 and 60 to start with. Creators with no sales always come last, because that is a sorting rule.",
     architecture: [
       {
         name: "Embeddings",
-        detail: "A small model, MiniLM, turns each profile into 384 numbers. It runs locally, with no API key.",
+        detail: "A small model, MiniLM, turns each profile and search into 384 numbers. It runs inside the app.",
       },
-      {
-        name: "Vector search",
-        detail: "pgvector keeps the numbers in PostgreSQL, so one query searches by meaning and filters by platform.",
-      },
+      { name: "Search", detail: "All 685 creators are compared in memory, so the site needs no database to answer." },
       {
         name: "Ranking",
-        detail: "Meaning, expected sales and audience fit become one score. The sales figures come with the dataset.",
+        detail: "One file decides the order: a relevance gate, fit, sales and a small bonus for the right audience.",
       },
-      { name: "API", detail: "Node.js and Express serve the search, and Zod checks every request." },
       {
-        name: "Evaluation",
-        detail: "A script runs five searches and checks that nobody without sales ranks above someone with sales.",
+        name: "Larger catalogs",
+        detail: "An optional Express API uses PostgreSQL and pgvector, with the same ranking code.",
       },
+      {
+        name: "Website",
+        detail:
+          "Next.js, with a chart of fit against sales, a shortlist to export, and links that keep the whole search.",
+      },
+      { name: "Tests", detail: "They cover the ranking rules and run real searches with the real model." },
     ],
     outcomes: [
-      "685 creators can be searched in plain language.",
-      "No paid AI service, so a search costs nothing in API fees.",
-      "The sales rule is now part of the sort order, so a high score can’t break it.",
+      "Top sellers from the wrong niche no longer appear in the results.",
+      "No AI API, no key and no usage bill.",
+      "One app to run. The first version needed three services, and when one closed, the demo stopped working.",
     ],
     learnings: [
       "Similar and useful are different things. Search by meaning first, then rank by the goal.",
-      "The 40 and 60 are my judgement. To know if they are right, people would need to mark the good results.",
+      "Use the simplest setup that fits the size. 685 creators don’t need a database.",
     ],
-    technologies: ["TypeScript", "Node.js", "Express", "PostgreSQL", "pgvector", "Transformers.js", "Zod"],
+    technologies: ["TypeScript", "Next.js", "Transformers.js", "Node.js", "Express", "PostgreSQL", "pgvector", "Zod"],
   },
 ];
 

@@ -48,11 +48,17 @@ export const SKILLS: Skill[] = [
         title: "Embed",
         text: "A small model, MiniLM, turns every profile and search into 384 numbers. It runs locally.",
       },
-      { title: "Find", text: "pgvector with an HNSW index pulls the closest matches from PostgreSQL." },
-      { title: "Re-rank", text: "The score is 40% meaning and 60% expected sales. Creators with no sales drop down." },
+      {
+        title: "Find",
+        text: "All 685 creators are compared with the search, and weak matches are dropped. For bigger lists, pgvector does it.",
+      },
+      {
+        title: "Re-rank",
+        text: "The score starts at 40% fit and 60% sales, and a slider changes it. Creators with no sales come last.",
+      },
     ],
-    result: "One search balances fit and sales, shows the score behind each result, and pays for no AI API.",
-    tools: ["Embeddings", "pgvector", "PostgreSQL", "Transformers.js", "TypeScript", "Express"],
+    result: "One search balances fit and sales, explains every rank, and pays for no AI API.",
+    tools: ["Embeddings", "Transformers.js", "TypeScript", "Next.js", "pgvector", "PostgreSQL"],
     code: "https://github.com/RohitManvar/Vibe2Value",
   },
   {

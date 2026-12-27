@@ -71,6 +71,14 @@ The project has an evaluation script that runs five searches and checks that no 
 
 To know that, I would need people to mark which creators fit each search, and then compare the ranking with their answers. It would also tell me whether 0.4 and 0.6 are the right weights. Today they are my judgement, not a measurement.
 
+## Update: the new version
+
+I have since rebuilt Vibe2Value, and testing it showed me another weak spot. A search for "calm and minimal" put an *Elden Ring* creator first, because the sales score was so high that the match hardly mattered.
+
+So relevance is now a gate. A creator needs about 70% of the best match for that search, or they don't appear at all. The 40 and 60 are only a starting point too: a slider lets the brand choose the balance.
+
+I also removed the database from the main path. Comparing 685 creators in memory takes about a millisecond, so PostgreSQL is now optional, for much bigger lists.
+
 ## What I take from this
 
 - **Similar and useful are different things.** Search by meaning first, then rank by the goal.
