@@ -54,40 +54,6 @@ const MANUAL = [
   ["Report", "Someone put the pieces together by hand, and no single version was the right one."],
 ];
 
-/** The framework's own steps, in its own three phases. "live" means customers can open the module today. */
-const PHASES = [
-  {
-    name: "Planning",
-    steps: [
-      { name: "Training and orientation" },
-      { name: "Product, process and quantity analysis" },
-      { name: "Value stream identification" },
-      { name: "Value stream mapping", live: true },
-      { name: "Flow management" },
-    ],
-  },
-  {
-    name: "Flow integration",
-    steps: [
-      { name: "Capacity planning" },
-      { name: "Equipment planning" },
-      { name: "Manpower planning" },
-      { name: "Supply chain design" },
-    ],
-  },
-  {
-    name: "Execution readiness",
-    steps: [
-      { name: "Supermarket and line side design" },
-      { name: "Material handling design" },
-      { name: "Layout design" },
-      { name: "Visual management" },
-      { name: "Risk assessment", live: true },
-      { name: "Project rollout plan" },
-    ],
-  },
-];
-
 const WORK = [
   ["React screens", "Built the screens people use to enter, see and change their data."],
   ["FastAPI services", "Wrote the endpoints, the business logic and the analytics processing."],
@@ -187,23 +153,22 @@ export default function LfdCloudCaseStudy() {
 
         <Section id="modules" title="One framework, one platform">
           <p style={lead}>
-            Each step of the framework is a module. Value stream mapping and risk assessment are open to customers
-            today, and the others are on the public roadmap.
+            I built more than 15 modules for the platform. Two are open to customers today, and the others are built and
+            waiting for release.
           </p>
-          <div className="case-phases">
-            {PHASES.map((phase) => (
-              <div key={phase.name}>
-                <h3 style={h3}>{phase.name}</h3>
-                <ul>
-                  {phase.steps.map((step) => (
-                    <li key={step.name} className={"live" in step ? "live" : undefined}>
-                      {step.name}
-                      {"live" in step && <span>Live</span>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="case-modules">
+            <p className="live">
+              Value stream mapping <span>Live</span>
+            </p>
+            <p className="live">
+              Risk assessment <span>Live</span>
+            </p>
+            <div aria-hidden="true">
+              {Array.from({ length: 13 }, (_, i) => (
+                <i key={i} />
+              ))}
+            </div>
+            <p>Built, waiting for release</p>
           </div>
         </Section>
 

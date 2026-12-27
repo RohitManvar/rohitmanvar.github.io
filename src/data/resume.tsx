@@ -83,7 +83,7 @@ export const DATA = {
       title: "LFD Cloud",
       href: "https://lfdcloud.faberinfinite.com",
       description:
-        "A SaaS platform that automates the layout transformation framework, used across client sites. It has 15+ modules, including value stream mapping and layout design, and combines a RAG-based knowledge layer with real-time production metrics to cut down on manual reporting.",
+        "A SaaS platform that automates the layout transformation framework, used across client sites. It has 15+ modules, with value stream mapping and risk assessment live today, and combines a RAG-based knowledge layer with real-time production metrics to cut down on manual reporting.",
       contributions: [
         "Built all 15+ modules, from PostgreSQL schemas and FastAPI endpoints to the React screens",
         "Integrated AI/RAG features on top of the core platform, improving report generation speed by 3x",
