@@ -273,6 +273,87 @@ export function Projects() {
             />
           </div>
         </article>
+        <article
+          style={{
+            background: "linear-gradient(#FFD3AE, #FF9A63)",
+            color: "#2A1006",
+            borderRadius: 36,
+            overflow: "hidden",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(400px, 100%), 1fr))",
+            gap: "0 24px",
+            alignItems: "end",
+          }}
+        >
+          <div
+            style={{
+              padding: "clamp(28px, 4vw, 56px)",
+              alignSelf: "center",
+              display: "flex",
+              flexDirection: "column",
+              gap: 16,
+            }}
+          >
+            <h3
+              style={{
+                margin: 0,
+                fontSize: "clamp(2.1rem, 11vw, 2.75rem)",
+                lineHeight: 1.1,
+                fontWeight: 600,
+                letterSpacing: "-0.025em",
+              }}
+            >
+              Nether
+            </h3>
+            <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
+              A quiet notebook for ideas, diaries and whole books. It opens offline, saves as you type and syncs between
+              devices. The sidebar’s sky follows the time of day, and a tree grows with your diary streak.
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", alignItems: "center", marginTop: 12 }}>
+              <a
+                className="pill ink"
+                href="https://netherapp.vercel.app/demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  background: "#2A1006",
+                  color: "#FFFFFF",
+                  padding: "13px 24px",
+                  borderRadius: 999,
+                  fontWeight: 600,
+                  textDecoration: "none",
+                }}
+              >
+                Try the demo
+              </a>
+              <a
+                href="https://netherapp.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ padding: "10px 0", fontWeight: 600 }}
+              >
+                About Nether
+              </a>
+            </div>
+          </div>
+          <div style={{ padding: "48px 0 0 24px" }}>
+            <img
+              className="lift"
+              src="/shots/nether.jpg"
+              alt="Nether home screen, with a sidebar drawn as layers of ground under a morning sky"
+              style={{
+                display: "block",
+                width: "100%",
+                aspectRatio: "4 / 3",
+                objectFit: "cover",
+                objectPosition: "left top",
+                borderRadius: "20px 0 0 0",
+                marginBottom: "-14px",
+                boxShadow: "0 24px 60px rgba(90, 35, 10, .3)",
+              }}
+            />
+          </div>
+        </article>
       </div>
       <SmallProjects />
     </section>
