@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/site/json-ld";
+import { caseStudy } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
@@ -38,6 +40,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
   return (
     <>
+      <JsonLd data={caseStudy(study.slug, study.title, study.summary)} />
       <SiteHeader />
       <main className="mx-auto min-h-[100dvh] max-w-4xl px-5 pb-32 pt-14">
         <Link

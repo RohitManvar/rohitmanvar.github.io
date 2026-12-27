@@ -1,4 +1,6 @@
+import { JsonLd } from "@/components/site/json-ld";
 import { DATA } from "@/data/resume";
+import { pageUrl, siteGraph } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Figtree as FontSans } from "next/font/google";
@@ -10,38 +12,21 @@ const fontSans = FontSans({
   variable: "--font-sans",
 });
 
+const TITLE = `${DATA.name} | Software Developer, AI and Backend`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: TITLE,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
-  keywords: [
-    "Rohit Manvar",
-    "Portfolio",
-    "AI Engineer",
-    "Data Engineer",
-    "Software Developer",
-    "FastAPI Developer",
-    "PostgreSQL Developer",
-    "RAG Developer",
-    "SaaS Developer",
-    "Data Engineering",
-    "AI/ML",
-    "Data Scientist",
-    "Software Engineer",
-    "Next.js Portfolio",
-  ],
   authors: [{ name: DATA.name, url: DATA.url }],
   creator: DATA.name,
-  alternates: {
-    canonical: DATA.url,
-  },
   openGraph: {
-    title: `${DATA.name} | Data Engineering & AI/ML Portfolio`,
+    title: TITLE,
     description: DATA.description,
-    url: DATA.url,
+    url: pageUrl(),
     siteName: DATA.name,
     locale: "en_US",
     type: "website",
@@ -65,38 +50,8 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  twitter: {
-    title: `${DATA.name} | Data Engineering & AI/ML Portfolio`,
-    description: DATA.description,
-    card: "summary_large_image",
-    images: ["/og.png"],
-  },
-  verification: {
-    google: "",
-    yandex: "",
-  },
-};
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: DATA.name,
-  url: DATA.url,
-  jobTitle: "Software Developer",
-  worksFor: {
-    "@type": "Organization",
-    name: "Faber Infinite",
-    url: "https://faberinfinite.com/",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: DATA.location,
-    addressCountry: "IN",
-  },
-  sameAs: Object.values(DATA.contact.social)
-    .filter((s) => s.navbar)
-    .map((s) => s.url),
-  knowsAbout: ["AI Engineering", "Data Engineering", "FastAPI", "PostgreSQL", "RAG", "SaaS Development"],
+  // Title, text and picture come from each page's own openGraph.
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -107,7 +62,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={cn("min-h-screen bg-background font-sans antialiased", fontSans.variable)}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <JsonLd data={siteGraph} />
         <div className="site">{children}</div>
       </body>
     </html>

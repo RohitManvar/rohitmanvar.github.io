@@ -10,7 +10,7 @@ type ThemeGroup = { theme: string; books: readonly BookEntry[] };
 const bookGroups = DATA.books as unknown as readonly ThemeGroup[];
 const allBooks = bookGroups.flatMap((g) => g.books);
 
-const description = `A personal collection of ${allBooks.length}+ readings and ideas that shape my worldview — notes on fiction, philosophy, and personal growth.`;
+const description = `A personal collection of ${allBooks.length} books and ideas that shape my worldview — notes on fiction, philosophy, and personal growth.`;
 
 export const metadata: Metadata = {
   title: "Commonplace Book",

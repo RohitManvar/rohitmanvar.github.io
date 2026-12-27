@@ -15,19 +15,21 @@ import {
   quiet,
 } from "@/components/case-study/parts";
 import { SiteFooter } from "@/components/site/site-footer";
+import { JsonLd } from "@/components/site/json-ld";
 import { SiteHeader } from "@/components/site/site-header";
 import { DATA } from "@/data/resume";
+import { caseStudy } from "@/lib/seo";
 
 const LIVE = "https://ivsm.faberinfinite.com";
 const description =
   "How iVSM turns hand-drawn value stream maps into software: the problem, the architecture, the AI, the data model and the result.";
 
 export const metadata: Metadata = {
-  title: "iVSM Case Study",
+  title: "iVSM Case Study: Value Stream Mapping Software",
   description,
   alternates: { canonical: `${DATA.url}/projects/ivsm` },
   openGraph: {
-    title: `iVSM Case Study | ${DATA.name}`,
+    title: `iVSM Case Study: Value Stream Mapping Software | ${DATA.name}`,
     description,
     url: `${DATA.url}/projects/ivsm`,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "iVSM case study" }],
@@ -108,6 +110,7 @@ const STACK = [
 export default function IvsmCaseStudy() {
   return (
     <>
+      <JsonLd data={caseStudy("ivsm", "iVSM", description)} />
       <SiteHeader />
       <main>
         <CaseHeader

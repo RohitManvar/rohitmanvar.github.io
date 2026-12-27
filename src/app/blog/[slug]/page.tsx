@@ -1,7 +1,9 @@
 import { getBlogPosts, getPost } from "@/data/blog";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { JsonLd } from "@/components/site/json-ld";
 import { DATA } from "@/data/resume";
+import { blogPosting, pageUrl } from "@/lib/seo";
 import { shortDate } from "@/lib/typography";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -21,29 +23,22 @@ export async function generateMetadata({
 }): Promise<Metadata | undefined> {
   let post = await getPost(params.slug);
 
-  let { title, publishedAt: publishedTime, summary: description, image } = post.metadata;
-  let ogImage = image ? `${DATA.url}${image}` : `${DATA.url}/og?title=${title}`;
+  let { title, publishedAt: publishedTime, summary: description } = post.metadata;
+  const url = pageUrl(`/blog/${post.slug}`);
 
   return {
     title,
     description,
+    alternates: { canonical: url },
+    authors: [{ name: DATA.name, url: pageUrl() }],
     openGraph: {
       title,
       description,
       type: "article",
       publishedTime,
-      url: `${DATA.url}/blog/${post.slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
+      authors: [pageUrl()],
+      url,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
     },
   };
 }
@@ -65,35 +60,17 @@ export default async function Blog({
     <>
       <SiteHeader current="Blog" />
       <main id="blog" className="mx-auto max-w-3xl px-5 pb-24 pt-14">
-        <script
-          type="application/ld+json"
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BlogPosting",
-              headline: post.metadata.title,
-              datePublished: post.metadata.publishedAt,
-              dateModified: post.metadata.publishedAt,
-              description: post.metadata.summary,
-              image: post.metadata.image
-                ? `${DATA.url}${post.metadata.image}`
-                : `${DATA.url}/og?title=${post.metadata.title}`,
-              url: `${DATA.url}/blog/${post.slug}`,
-              author: {
-                "@type": "Person",
-                name: DATA.name,
-              },
-            }),
-          }}
-        />
+        <JsonLd data={blogPosting(post.slug, post.metadata as Parameters<typeof blogPosting>[1])} />
         <h1 className="text-4xl font-medium leading-tight tracking-tight sm:text-5xl">{post.metadata.title}</h1>
         <div className="flex justify-between items-center mb-10 mt-4">
           <Suspense fallback={<p className="h-5" />}>
             <p className="text-base text-muted-foreground">{shortDate(String(post.metadata.publishedAt))}</p>
           </Suspense>
         </div>
-        <article className="prose prose-neutral prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: post.source }}></article>
+        <article
+          className="prose prose-neutral prose-lg max-w-none"
+          dangerouslySetInnerHTML={{ __html: post.source }}
+        ></article>
       </main>
       <SiteFooter />
     </>

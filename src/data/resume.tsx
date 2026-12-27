@@ -8,7 +8,7 @@ export const DATA = {
   location: "Vadodara",
   locationLink: "https://www.google.com/maps/place/vadodara",
   description:
-    "A Software Developer interested in\nAI, RAG, and building useful software.\nI enjoy learning new technologies,\nworking on real problems,\nand turning ideas into things that actually work.",
+    "Rohit Manvar is a software developer at Faber Infinite in Vadodara, India, building AI features, backends and data pipelines for manufacturing teams.",
   summary:
     "",
   avatarUrl: "/me.jpg",

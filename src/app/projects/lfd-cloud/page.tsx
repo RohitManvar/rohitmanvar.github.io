@@ -15,19 +15,21 @@ import {
   quiet,
 } from "@/components/case-study/parts";
 import { SiteFooter } from "@/components/site/site-footer";
+import { JsonLd } from "@/components/site/json-ld";
 import { SiteHeader } from "@/components/site/site-header";
 import { DATA } from "@/data/resume";
+import { caseStudy } from "@/lib/seo";
 
 const LIVE = "https://lfdcloud.faberinfinite.com";
 const description =
   "How LFD Cloud turns a 15-step factory design framework into one platform: modules, architecture, AI, data model and result.";
 
 export const metadata: Metadata = {
-  title: "LFD Cloud Case Study",
+  title: "LFD Cloud Case Study: Factory Layout Design Platform",
   description,
   alternates: { canonical: `${DATA.url}/projects/lfd-cloud` },
   openGraph: {
-    title: `LFD Cloud Case Study | ${DATA.name}`,
+    title: `LFD Cloud Case Study: Factory Layout Design Platform | ${DATA.name}`,
     description,
     url: `${DATA.url}/projects/lfd-cloud`,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "LFD Cloud case study" }],
@@ -110,6 +112,7 @@ const STACK = [
 export default function LfdCloudCaseStudy() {
   return (
     <>
+      <JsonLd data={caseStudy("lfd-cloud", "LFD Cloud", description)} />
       <SiteHeader />
       <main>
         <CaseHeader
