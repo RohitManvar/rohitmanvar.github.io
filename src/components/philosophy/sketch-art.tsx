@@ -1,33 +1,26 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import {
-  ARMS,
-  BODY,
   COLLAR,
   FACE,
-  FACE_LINES,
+  FEATURES,
+  FIGURE,
+  FINGERS,
   FOLDS,
-  GROUND,
   HAIR,
-  KURTA,
-  KURTA_DARK,
-  LAP,
-  LEG_LEFT,
-  LEG_RIGHT,
+  HANDS,
+  NIGHT,
+  PALMS,
   RAYS,
-  SECOND,
-  SHOULDER_LEFT,
-  SHOULDER_RIGHT,
-  SKIN_SHADE,
+  RISING,
+  SHADE,
   STRANDS,
-  TROUSERS,
-  TROUSERS_DARK,
 } from "./figure-strokes";
 
 const INK = "#171717";
-/** Pencil lead, a little softer than ink. */
-const LEAD = "#2B2B2B";
+const PAPER = "#FFF8E3";
+const LIGHT = "#FFC53D";
 const REST = { x: 398, y: 206 };
 /** Milliseconds the pencil takes to move to the next part. */
 const LIFT = 130;
@@ -65,10 +58,12 @@ function groupStep(group: SVGGElement) {
 }
 
 /**
- * A pencil that draws a man in meditation, then the light behind him. It draws when it scrolls into view
- * and again on hover. Without JavaScript, or with reduced motion, the finished drawing is shown.
+ * A pencil that fills the page with night, then draws rays of light and a man with his hands at his
+ * temples. The light on his forehead comes last. It draws when it scrolls into view and again on hover.
+ * Without JavaScript, or with reduced motion, the finished drawing is shown.
  */
 export function SketchArt() {
+  const id = useId();
   const root = useRef<SVGSVGElement>(null);
   const pencil = useRef<SVGGElement>(null);
 
@@ -146,67 +141,60 @@ export function SketchArt() {
   return (
     <svg
       ref={root}
-      viewBox="0 -68 500 334"
+      viewBox="60 -88 452 352"
       role="img"
-      aria-label="A pencil drawing a man in meditation with light behind his head"
+      aria-label="A pencil drawing a man with light shining from his forehead"
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"
       style={{ display: "block", width: "100%", height: "auto", overflow: "visible" }}
     >
-      <g stroke={LEAD}>
-        <g data-order="18" data-ms="1400" strokeWidth="0.95" opacity="0.7">
+      <clipPath id={`${id}page`}>
+        <rect x="60" y="-88" width="320" height="352" rx="10" />
+      </clipPath>
+      <g clipPath={`url(#${id}page)`}>
+        <path data-order="1" data-ms="1300" d={NIGHT} stroke={INK} strokeWidth="12" />
+        <g data-order="2" data-ms="1500" stroke={PAPER} strokeWidth="1.1">
           {strokes(RAYS)}
         </g>
-        <g data-order="17" data-ms="300" strokeWidth="1.4" opacity="0.45">
-          {strokes(GROUND)}
+        <g data-order="14" data-ms="1300" stroke={PAPER} strokeWidth="1.1">
+          {strokes(RISING)}
         </g>
-        <g data-order="10" data-ms="60" fill="#FFF8E3" stroke="none">
-          <path d={BODY} />
+        <path data-order="3" data-ms="1500" d={FIGURE} stroke={PAPER} strokeWidth="1.5" />
+        <g data-order="4" data-ms="60" fill={PAPER}>
+          <path d={FIGURE} />
         </g>
-        <g data-order="11" data-ms="900" strokeWidth="0.9" opacity="0.42">
-          {strokes(KURTA)}
+        <g data-order="10" data-ms="1500" stroke={INK} strokeWidth="1">
+          {strokes(SHADE)}
         </g>
-        <g data-order="12" data-ms="800" strokeWidth="0.9" opacity="0.6">
-          {strokes(KURTA_DARK)}
-        </g>
-        <g data-order="13" data-ms="800" strokeWidth="1" opacity="0.6">
-          {strokes(TROUSERS)}
-        </g>
-        <g data-order="14" data-ms="600" strokeWidth="1" opacity="0.72">
-          {strokes(TROUSERS_DARK)}
-        </g>
-        <g data-order="15" data-ms="350" strokeWidth="0.8" opacity="0.5">
-          {strokes(SKIN_SHADE)}
-        </g>
-        <g data-order="2" data-ms="60" fill={LEAD} fillOpacity="0.3" stroke="none">
+        <g data-order="5" data-ms="60" fill={INK}>
           <path d={HAIR} />
         </g>
-        <g data-order="3" data-ms="700" strokeWidth="1.05" opacity="0.85">
+        <g data-order="6" data-ms="500" stroke={PAPER} strokeWidth="0.7" opacity="0.55">
           {strokes(STRANDS)}
         </g>
-        <g strokeWidth="1.7">
-          <path data-order="1" data-ms="300" d={FACE} />
-          <path data-order="5" data-ms="150" d={COLLAR} />
-          <path data-order="6" data-ms="400" d={SHOULDER_LEFT} />
-          <path data-order="6" data-ms="400" d={SHOULDER_RIGHT} />
-          <path data-order="8" data-ms="350" d={LEG_LEFT} />
-          <path data-order="8" data-ms="450" d={LEG_RIGHT} />
+        <g stroke={INK} strokeWidth="1.6">
+          <path data-order="5" data-ms="250" d={FACE} />
+          <path data-order="8" data-ms="200" d={COLLAR} />
         </g>
-        <g data-order="16" data-ms="400" strokeWidth="0.8" opacity="0.6">
-          {strokes(SECOND)}
+        <g data-order="7" data-ms="450" stroke={INK} strokeWidth="1.5">
+          {strokes(FEATURES)}
         </g>
-        <g data-order="7" data-ms="400" strokeWidth="1.5">
-          {strokes(ARMS)}
-        </g>
-        <g data-order="9" data-ms="450" strokeWidth="1.5">
-          {strokes(LAP)}
-        </g>
-        <g data-order="4" data-ms="550" strokeWidth="1.5">
-          {strokes(FACE_LINES)}
-        </g>
-        <g data-order="16" data-ms="250" strokeWidth="1.3" opacity="0.7">
+        <g data-order="9" data-ms="350" stroke={INK} strokeWidth="1.5">
           {strokes(FOLDS)}
+        </g>
+        <g data-order="11" data-ms="60" fill={PAPER}>
+          <path d={HANDS} />
+        </g>
+        <g data-order="12" data-ms="500" stroke={INK} strokeWidth="1.2" fill={PAPER}>
+          {strokes(FINGERS)}
+        </g>
+        <g data-order="13" data-ms="60" fill={PAPER}>
+          <path d={PALMS} />
+        </g>
+        <g data-order="15" data-ms="250" fill={LIGHT}>
+          <path d="M209 96a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z" fillOpacity="0.45" />
+          <path d="M213.5 96a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z" stroke="#FFFFFF" strokeWidth="1.5" />
         </g>
       </g>
       <g ref={pencil} transform={`translate(${REST.x} ${REST.y}) rotate(-48)`}>
