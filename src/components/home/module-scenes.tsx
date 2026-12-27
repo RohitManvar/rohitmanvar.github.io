@@ -1,43 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { Scene, at } from "@/components/site/scene";
 
 const CORAL = "#FF8A5F";
 const YELLOW = "#FFC53D";
 const TEAL = "#8FD3C4";
 const LILAC = "#C9B5FF";
 const INK = "#15171C";
-
-/** Seconds after the scene scrolls into view. */
-const at = (seconds: number) => ({ "--at": `${seconds}s` }) as CSSProperties;
-
-/**
- * Plays once each time it scrolls into view. Without JavaScript, or with reduced motion, the finished
- * drawing is simply there. Motion is in site.css (.scene).
- */
-function Scene({ label, children }: { label: string; children: ReactNode }) {
-  const root = useRef<SVGSVGElement>(null);
-
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= 0.5) el.dataset.state = "playing";
-        else if (!entry.isIntersecting) el.dataset.state = "waiting";
-      },
-      { threshold: [0, 0.5] },
-    );
-    seen.observe(el);
-    return () => seen.disconnect();
-  }, []);
-
-  return (
-    <svg ref={root} className="scene" viewBox="0 0 440 330" role="img" aria-label={label}>
-      {children}
-    </svg>
-  );
-}
 
 const PROCESSES = [
   { name: "Cut", time: 26 },
@@ -49,7 +18,10 @@ const PROCESSES = [
 /** A value stream map that draws itself, then flags the slowest step. */
 export function VsmScene() {
   return (
-    <Scene label="A value stream map drawing itself: supplier, four process steps, customer and a timeline, with the slowest step flagged as the bottleneck">
+    <Scene
+      viewBox="0 0 440 330"
+      label="A value stream map drawing itself: supplier, four process steps, customer and a timeline, with the slowest step flagged as the bottleneck"
+    >
       <g fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
         <path className="scene-draw" style={at(0.2)} pathLength={1} d="M8 116V70L30 56V70L52 56V70L90 56V116Z" />
         <path className="scene-draw" style={at(0.2)} pathLength={1} d="M350 116V70L372 56V70L394 56V70L432 56V116Z" />
@@ -153,7 +125,10 @@ const MACHINES = [
 /** A factory floor built step by step. Each module lights up and adds its part, in its own colour. */
 export function LayoutScene() {
   return (
-    <Scene label="A factory layout being built: the Layout module places the machines, VSM draws the flow, AI moves one machine to shorten it, and Risk adds a safe walkway">
+    <Scene
+      viewBox="0 0 440 330"
+      label="A factory layout being built: the Layout module places the machines, VSM draws the flow, AI moves one machine to shorten it, and Risk adds a safe walkway"
+    >
       {MODULES.map(({ name, colour, start }, i) => (
         <g key={name} fontSize="15" fontWeight="600" textAnchor="middle">
           <rect x={7 + i * 109} y="7" width="99" height="32" rx="16" fill="none" stroke="#6B7180" strokeWidth="2" />

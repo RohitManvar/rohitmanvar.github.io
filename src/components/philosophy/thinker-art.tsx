@@ -21,6 +21,71 @@ export const THINKER_ART: Record<string, { id: string; bg: string; art: ReactNod
       </svg>
     ),
   },
+  Buddha: {
+    id: "buddha",
+    bg: "#DDF1EA",
+    art: (
+      <svg
+        viewBox="0 0 400 320"
+        aria-hidden="true"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        style={{ display: "block", width: "100%", maxWidth: 440, height: "auto", overflow: "visible" }}
+      >
+        <path
+          d="M0 0C-38 -52 -27 -120 0 -150C27 -120 38 -52 0 0Z"
+          transform="translate(200 240) rotate(-78)"
+          fill="#8FD3C4"
+          stroke="#15171C"
+          strokeWidth="5"
+        />
+        <path
+          d="M0 0C-38 -52 -27 -120 0 -150C27 -120 38 -52 0 0Z"
+          transform="translate(200 240) rotate(78)"
+          fill="#8FD3C4"
+          stroke="#15171C"
+          strokeWidth="5"
+        />
+        <path
+          d="M0 0C-42 -58 -29 -132 0 -165C29 -132 42 -58 0 0Z"
+          transform="translate(200 240) rotate(-52)"
+          fill="#B9E3D8"
+          stroke="#15171C"
+          strokeWidth="5"
+        />
+        <path
+          d="M0 0C-42 -58 -29 -132 0 -165C29 -132 42 -58 0 0Z"
+          transform="translate(200 240) rotate(52)"
+          fill="#B9E3D8"
+          stroke="#15171C"
+          strokeWidth="5"
+        />
+        <path
+          d="M0 0C-46 -62 -32 -142 0 -178C32 -142 46 -62 0 0Z"
+          transform="translate(200 240) rotate(-26)"
+          fill="#FFFFFF"
+          stroke="#15171C"
+          strokeWidth="5"
+        />
+        <path
+          d="M0 0C-46 -62 -32 -142 0 -178C32 -142 46 -62 0 0Z"
+          transform="translate(200 240) rotate(26)"
+          fill="#FFFFFF"
+          stroke="#15171C"
+          strokeWidth="5"
+        />
+        <path
+          d="M0 0C-50 -66 -35 -152 0 -190C35 -152 50 -66 0 0Z"
+          transform="translate(200 240) rotate(0)"
+          fill="#FFC53D"
+          stroke="#15171C"
+          strokeWidth="5"
+        />
+        <path d="M60 268H340M110 292H290" stroke="#15171C" strokeWidth="5" />
+      </svg>
+    ),
+  },
   "Marcus Aurelius": {
     id: "marcus-aurelius",
     bg: "#F3F5F9",

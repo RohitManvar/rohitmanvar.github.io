@@ -458,6 +458,15 @@ export const DATA = {
         "The setting is what makes it land: Arjuna freezes on a battlefield, and the whole text is a conversation about acting when you're uncertain and the stakes are real. Karma yoga — act without attachment to the fruit of the action — sounds like detachment until you sit with it, and then it reads as the opposite. It isn't about caring less; it's about not letting the outcome decide whether the effort was worth making. That reframed how I approach work I can't control the reception of.",
     },
     {
+      name: "Buddha",
+      era: "Buddhism, around the 5th century BCE",
+      work: "The Dhammapada",
+      coreIdea: "Suffering grows from clinging. Loosen the grip, and walk the middle way.",
+      // DRAFT — replace with your own reflection.
+      perspective:
+        "He lived both extremes, first in comfort and then in harsh self-denial, and found that neither led to peace. What he taught instead was the Middle Way. It starts small: notice the wanting behind the discomfort before you act on it. It sits close to Krishna's idea, because both ask you to act fully and let go of what you were hoping to get.",
+    },
+    {
       name: "Marcus Aurelius",
       era: "Stoicism, 121–180 CE",
       work: "Meditations",

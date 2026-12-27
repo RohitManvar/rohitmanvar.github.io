@@ -884,7 +884,7 @@ a:where(.site *:hover) {
   }
 }
 
-/* LFD Cloud: two module drawings that build themselves once per visit to the screen. */
+/* Drawings that build themselves each time they scroll into view (components/site/scene.tsx). */
 .scene {
   display: block;
   width: 100%;
@@ -917,6 +917,9 @@ a:where(.site *:hover) {
   .scene[data-state="playing"] .scene-draw {
     stroke-dasharray: 1;
     animation: scene-draw 0.9s ease-in-out var(--at) backwards;
+  }
+  .scene[data-state="playing"] .slow {
+    animation-duration: 2.2s;
   }
   .scene[data-state="playing"] .scene-old {
     stroke-dasharray: 1;

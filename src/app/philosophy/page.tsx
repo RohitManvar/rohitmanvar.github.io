@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BalanceTree } from "@/components/philosophy/balance-tree";
 import { Practice } from "@/components/philosophy/practice";
 import { THINKER_ART } from "@/components/philosophy/thinker-art";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -8,7 +9,8 @@ import { h1, pill, wrap } from "@/components/site/styles";
 import { DATA } from "@/data/resume";
 import { curly } from "@/lib/typography";
 
-const description = "The thinkers and ideas that changed how I see things — notes on Stoicism, Nietzsche, and Osho.";
+const description =
+  "The thinkers and ideas that changed how I see things — balance, Krishna, Buddha, Stoicism, Nietzsche, and Osho.";
 
 export const metadata: Metadata = {
   title: "Philosophy",
@@ -57,6 +59,9 @@ export default function PhilosophyPage() {
             Thinkers and ideas that changed my perspective.
           </p>
           <nav aria-label="Thinkers" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            <a className="pill" href="#balance" style={jump}>
+              Balance
+            </a>
             {thinkers.map((t) => (
               <a key={t.id} className="pill" href={`#${t.id}`} style={jump}>
                 {t.name}
@@ -69,6 +74,43 @@ export default function PhilosophyPage() {
         </section>
 
         <section aria-label="Thinkers and ideas" style={{ ...wrap, display: "flex", flexDirection: "column", gap: 20 }}>
+          <article
+            id="balance"
+            style={{
+              background: "#10131C",
+              color: "#FFFFFF",
+              borderRadius: 36,
+              padding: "clamp(28px, 4vw, 56px)",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
+              gap: "40px clamp(40px, 6vw, 96px)",
+              alignItems: "center",
+            }}
+          >
+            <div>
+              <h2 style={{ margin: 0, fontSize: 30, lineHeight: 1.2, fontWeight: 600, letterSpacing: "-0.02em" }}>
+                Balance
+              </h2>
+              <p style={{ margin: "6px 0 0" }}>My main philosophy</p>
+              <p
+                style={{
+                  margin: "40px 0 32px",
+                  fontSize: "clamp(1.8rem, 3.5vw, 3.1rem)",
+                  lineHeight: 1.12,
+                  fontWeight: 500,
+                  letterSpacing: "-0.03em",
+                  textWrap: "balance",
+                }}
+              >
+                There is light in every dark, and dark in every light.
+              </p>
+              <p style={{ margin: 0, fontSize: 19, lineHeight: 1.6, maxWidth: "32em", textWrap: "pretty" }}>
+                Yin and yang are not enemies. Each one holds a piece of the other, and life grows from both, like a tree
+                from its roots.
+              </p>
+            </div>
+            <BalanceTree />
+          </article>
           {thinkers.map((t) => (
             <article
               key={t.id}
