@@ -19,13 +19,13 @@ export function Work() {
         }}
       >
         Three systems, live with manufacturing clients.{" "}
-        <span style={{ color: "#5C6270" }}>I work on them from requirements to servers.</span>
+        <span style={{ color: "#616161" }}>I work on them from requirements to servers.</span>
       </h2>
       <div style={{ display: "grid", gap: 20 }}>
         <article
           className="night"
           style={{
-            background: "#10131C",
+            background: "#161616",
             color: "#FFFFFF",
             borderRadius: 36,
             padding: "clamp(28px, 4vw, 56px)",
@@ -55,7 +55,7 @@ export function Work() {
               A SaaS platform that automates the layout transformation framework, used across client sites to turn a
               messy factory floor into a clear flow. I built every module, from the database to the screen.
             </p>
-            <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty", color: "#C3C8D4" }}>
+            <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty", color: "#C9C9C9" }}>
               Value stream mapping (VSM), layout design, risk assessment, AI insights, sustainability, production
               analytics and many more.
             </p>
@@ -97,7 +97,7 @@ export function Work() {
         >
           <article
             style={{
-              background: "#F3F5F9",
+              background: "#F5F5F5",
               borderRadius: 36,
               padding: "clamp(28px, 4vw, 56px)",
               display: "flex",
@@ -141,11 +141,11 @@ export function Work() {
               aria-label="Sketch of a value stream map: four process steps joined by a line, with work moving along it"
               style={{ width: "100%", height: "auto", display: "block", marginTop: "auto" }}
             >
-              <g fill="none" stroke="#15171C" strokeWidth="2">
+              <g fill="none" stroke="#171717" strokeWidth="2">
                 <path d="M57 110H543" strokeDasharray="2 9" strokeLinecap="round" />
                 <path d="M10 250H110V215H165V250H265V215H335V250H435V215H490V250H590" />
               </g>
-              <g fill="#FFFFFF" stroke="#15171C" strokeWidth="2">
+              <g fill="#FFFFFF" stroke="#171717" strokeWidth="2">
                 <rect x="10" y="60" width="100" height="100" rx="18" />
                 <rect x="165" y="60" width="100" height="100" rx="18" />
                 <rect x="335" y="60" width="100" height="100" rx="18" />
@@ -162,7 +162,7 @@ export function Work() {
           </article>
           <article
             style={{
-              background: "#F3F5F9",
+              background: "#F5F5F5",
               borderRadius: 36,
               padding: "clamp(28px, 4vw, 56px)",
               display: "flex",
@@ -196,7 +196,7 @@ export function Work() {
               aria-label="Sketch of a factory floor plan with a route through it"
               style={{ width: "100%", height: "auto", display: "block", marginTop: "auto", paddingTop: 32 }}
             >
-              <g fill="none" stroke="#15171C" strokeWidth="2">
+              <g fill="none" stroke="#171717" strokeWidth="2">
                 <rect x="2" y="2" width="476" height="166" rx="18" />
                 <path d="M150 2V60M150 108V168M320 2V100M320 146V168" />
               </g>

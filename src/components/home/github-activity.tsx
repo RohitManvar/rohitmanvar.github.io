@@ -4,7 +4,7 @@ import { DATA } from "@/data/resume";
 
 type Day = { date: string; contributionCount: number };
 
-const LEVELS = ["#E3E7F0", "#B9C6F5", "#8FA5F2", "#5B7BEE", "#2450E6"];
+const LEVELS = ["#E7E7E7", "#BFE0CD", "#8CC9A8", "#3F9A6C", "#1F7A4D"];
 const STEP = 24;
 const SIZE = 18;
 const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
@@ -56,7 +56,7 @@ export function GitHubActivity() {
           View my GitHub
         </a>
       </div>
-      <div style={{ background: "#F3F5F9", borderRadius: 36, padding: "clamp(24px, 3vw, 40px)" }}>
+      <div style={{ background: "#F5F5F5", borderRadius: 36, padding: "clamp(24px, 3vw, 40px)" }}>
         {graph ? (
           <>
             <div tabIndex={0} role="group" aria-label="Contribution graph" style={{ overflowX: "auto" }}>
@@ -66,7 +66,7 @@ export function GitHubActivity() {
                 aria-label={total}
                 style={{ display: "block", width: "100%", minWidth: 860, height: "auto" }}
               >
-                <g fontSize="15" fill="#5C6270">
+                <g fontSize="15" fill="#616161">
                   {graph.months.map((m) => (
                     <text key={m.x} x={m.x} y="14">
                       {m.label}
@@ -89,7 +89,7 @@ export function GitHubActivity() {
                 justifyContent: "space-between",
                 marginTop: 24,
                 fontSize: 16,
-                color: "#5C6270",
+                color: "#616161",
               }}
             >
               <p style={{ margin: 0 }}>{total}</p>

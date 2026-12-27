@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export const THINKER_ART: Record<string, { id: string; bg: string; art: ReactNode }> = {
   Krishna: {
     id: "krishna",
-    bg: "#B9C6F5",
+    bg: "#FFE08A",
     art: (
       <svg
         viewBox="0 0 400 320"
@@ -14,10 +14,10 @@ export const THINKER_ART: Record<string, { id: string; bg: string; art: ReactNod
         strokeLinejoin="round"
         style={{ display: "block", width: "100%", maxWidth: 440, height: "auto", overflow: "visible" }}
       >
-        <path d="M70 40C150 80 150 240 70 280" stroke="#15171C" strokeWidth="10" />
-        <path d="M70 40V280" stroke="#15171C" strokeWidth="3" />
-        <path d="M130 160H200" stroke="#2450E6" strokeWidth="4" strokeDasharray="2 14" />
-        <path d="M225 160H350M322 134L352 160L322 186" stroke="#2450E6" strokeWidth="10" />
+        <path d="M70 40C150 80 150 240 70 280" stroke="#171717" strokeWidth="10" />
+        <path d="M70 40V280" stroke="#171717" strokeWidth="3" />
+        <path d="M130 160H200" stroke="#C23A10" strokeWidth="4" strokeDasharray="2 14" />
+        <path d="M225 160H350M322 134L352 160L322 186" stroke="#C23A10" strokeWidth="10" />
       </svg>
     ),
   },
@@ -37,58 +37,58 @@ export const THINKER_ART: Record<string, { id: string; bg: string; art: ReactNod
           d="M0 0C-38 -52 -27 -120 0 -150C27 -120 38 -52 0 0Z"
           transform="translate(200 240) rotate(-78)"
           fill="#8FD3C4"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="5"
         />
         <path
           d="M0 0C-38 -52 -27 -120 0 -150C27 -120 38 -52 0 0Z"
           transform="translate(200 240) rotate(78)"
           fill="#8FD3C4"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="5"
         />
         <path
           d="M0 0C-42 -58 -29 -132 0 -165C29 -132 42 -58 0 0Z"
           transform="translate(200 240) rotate(-52)"
           fill="#B9E3D8"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="5"
         />
         <path
           d="M0 0C-42 -58 -29 -132 0 -165C29 -132 42 -58 0 0Z"
           transform="translate(200 240) rotate(52)"
           fill="#B9E3D8"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="5"
         />
         <path
           d="M0 0C-46 -62 -32 -142 0 -178C32 -142 46 -62 0 0Z"
           transform="translate(200 240) rotate(-26)"
           fill="#FFFFFF"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="5"
         />
         <path
           d="M0 0C-46 -62 -32 -142 0 -178C32 -142 46 -62 0 0Z"
           transform="translate(200 240) rotate(26)"
           fill="#FFFFFF"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="5"
         />
         <path
           d="M0 0C-50 -66 -35 -152 0 -190C35 -152 50 -66 0 0Z"
           transform="translate(200 240) rotate(0)"
           fill="#FFC53D"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="5"
         />
-        <path d="M60 268H340M110 292H290" stroke="#15171C" strokeWidth="5" />
+        <path d="M60 268H340M110 292H290" stroke="#171717" strokeWidth="5" />
       </svg>
     ),
   },
   "Marcus Aurelius": {
     id: "marcus-aurelius",
-    bg: "#F3F5F9",
+    bg: "#F5F5F5",
     art: (
       <svg
         viewBox="0 0 400 320"
@@ -100,16 +100,16 @@ export const THINKER_ART: Record<string, { id: string; bg: string; art: ReactNod
       >
         <path
           d="M335 160l11 -11M344 181l24 13M347 206l38 2M320 219l5 22M313 242l21 27M282 247l17 8M266 266l-5 30M243 282l11 39M213 274l17 19M186 282l-20 31M162 266l-3 22M134 267l11 31M104 262l-15 10M94 237l-14 25M68 225l-39 -10M71 200l-24 5M53 182l-28 22M39 160l-17 -13M57 139l-31 -6M54 115l-16 5M81 101l-14 -24M88 78l-33 -21M119 74l-24 -3M135 55l-5 -35M157 39l-11 -17M187 47l20 -24M214 39l4 -15M237 55l-5 -26M266 54l34 -17M296 59l14 -18M305 83l6 -33M331 95l19 -1M328 120l26 -15M346 138l23 -34"
-          stroke="#8790A3"
+          stroke="#8F8F8F"
           strokeWidth="5"
         />
-        <circle cx="200" cy="160" r="62" fill="#2450E6" />
+        <circle cx="200" cy="160" r="62" fill="#1F7A4D" />
       </svg>
     ),
   },
   "Friedrich Nietzsche": {
     id: "nietzsche",
-    bg: "#10131C",
+    bg: "#161616",
     art: (
       <svg
         viewBox="0 0 400 320"
@@ -119,22 +119,22 @@ export const THINKER_ART: Record<string, { id: string; bg: string; art: ReactNod
         strokeLinejoin="round"
         style={{ display: "block", width: "100%", maxWidth: 440, height: "auto", overflow: "visible" }}
       >
-        <rect x="60" y="52" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="116" y="52" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="172" y="52" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="228" y="52" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="60" y="108" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="116" y="108" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="172" y="108" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="60" y="164" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="116" y="164" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="172" y="164" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="228" y="164" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="60" y="220" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="116" y="220" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="172" y="220" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="228" y="220" width="40" height="40" rx="6" fill="#4A5267" />
-        <rect x="228" y="108" width="40" height="40" rx="6" stroke="#4A5267" strokeWidth="3" strokeDasharray="3 9" />
+        <rect x="60" y="52" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="116" y="52" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="172" y="52" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="228" y="52" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="60" y="108" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="116" y="108" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="172" y="108" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="60" y="164" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="116" y="164" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="172" y="164" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="228" y="164" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="60" y="220" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="116" y="220" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="172" y="220" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="228" y="220" width="40" height="40" rx="6" fill="#555555" />
+        <rect x="228" y="108" width="40" height="40" rx="6" stroke="#555555" strokeWidth="3" strokeDasharray="3 9" />
         <rect x="300" y="52" width="58" height="58" rx="8" fill="#FF8A5F" transform="rotate(18 329 81)" />
       </svg>
     ),
@@ -153,27 +153,27 @@ export const THINKER_ART: Record<string, { id: string; bg: string; art: ReactNod
       >
         <path
           d="M220.7 160.0L220.8 161.8L220.7 163.6L220.2 165.4L219.6 167.1L218.7 168.7L217.7 170.2L216.7 171.7L215.5 173.0L214.3 174.3L213.1 175.6L211.7 176.7L210.2 177.6L208.6 178.4L206.9 178.9L205.2 179.2L203.4 179.3L201.7 179.2L200.0 178.9L198.4 178.6L196.8 178.2L195.2 177.9L193.6 177.6L191.9 177.3L190.2 177.0L188.4 176.6L186.6 175.9L185.0 175.0L183.4 173.9L182.2 172.5L181.2 170.9L180.5 169.1L180.2 167.2L180.1 165.3L180.2 163.5L180.4 161.7L180.7 160.0L181.0 158.3L181.3 156.7L181.6 155.1L182.0 153.4L182.5 151.8L183.1 150.2L183.9 148.7L184.9 147.3L186.1 146.1L187.3 144.9L188.7 143.9L190.2 143.0L191.7 142.1L193.2 141.3L194.8 140.6L196.5 139.9L198.2 139.3L200.0 138.9L201.9 138.7L203.7 138.8L205.6 139.3L207.3 140.0L208.8 141.1L210.2 142.4L211.3 143.8L212.3 145.3L213.2 146.8L214.1 148.2L214.9 149.5L215.8 150.9L216.8 152.2L217.8 153.5L218.7 155.0L219.6 156.5L220.3 158.2Z"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="4"
         />
         <path
           d="M245.5 160.0L246.0 164.0L245.7 168.1L244.6 172.0L242.9 175.6L240.8 179.0L238.3 182.1L235.5 184.9L232.7 187.5L229.9 189.9L227.0 192.2L224.1 194.4L221.0 196.4L217.8 198.2L214.4 199.7L210.9 200.8L207.3 201.4L203.6 201.7L200.0 201.5L196.4 201.1L192.9 200.5L189.4 199.7L185.8 199.0L182.2 198.1L178.5 197.2L174.8 196.0L171.1 194.4L167.6 192.4L164.4 189.9L161.7 186.8L159.7 183.3L158.3 179.4L157.7 175.4L157.6 171.4L158.0 167.4L158.7 163.6L159.5 160.0L160.3 156.5L161.0 153.1L161.6 149.7L162.1 146.2L162.8 142.7L163.8 139.1L165.1 135.6L166.9 132.2L169.1 129.1L171.7 126.3L174.8 123.9L178.0 121.9L181.5 120.3L185.0 118.9L188.7 117.7L192.4 116.7L196.1 116.0L200.0 115.5L203.9 115.4L207.8 115.8L211.6 116.7L215.2 118.2L218.6 120.2L221.5 122.7L224.1 125.5L226.4 128.5L228.4 131.6L230.3 134.6L232.2 137.5L234.1 140.3L236.3 143.1L238.5 146.0L240.7 149.1L242.7 152.5L244.4 156.1Z"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="4"
         />
         <path
           d="M270.7 160.0L271.3 166.2L270.8 172.5L269.1 178.5L266.3 184.1L262.6 189.2L258.4 193.7L253.8 197.7L249.1 201.2L244.5 204.5L240.0 207.7L235.6 210.8L231.2 214.0L226.6 217.0L221.8 219.8L216.7 222.2L211.3 224.1L205.7 225.2L200.0 225.7L194.3 225.5L188.6 224.7L183.0 223.4L177.5 221.8L172.0 220.0L166.6 217.9L161.2 215.4L155.9 212.6L150.8 209.2L146.2 205.1L142.3 200.4L139.2 195.1L137.1 189.3L136.0 183.3L135.9 177.2L136.4 171.2L137.4 165.5L138.7 160.0L139.8 154.7L140.8 149.6L141.6 144.4L142.3 139.0L143.0 133.4L144.1 127.7L145.6 121.9L148.0 116.3L151.2 111.2L155.2 106.6L159.9 102.7L165.2 99.7L170.8 97.4L176.6 95.8L182.5 94.7L188.4 94.1L194.2 93.8L200.0 93.7L205.8 94.0L211.5 94.7L217.2 95.9L222.6 97.8L227.8 100.3L232.6 103.5L236.9 107.3L240.7 111.4L244.2 115.8L247.4 120.3L250.4 124.7L253.5 129.1L256.7 133.5L260.1 138.1L263.4 143.0L266.4 148.3L268.9 154.0Z"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="4"
         />
         <path
           d="M295.0 160.0L295.7 168.4L294.9 176.7L292.5 184.8L288.7 192.3L283.7 199.0L277.8 204.9L271.4 210.0L265.0 214.5L258.6 218.6L252.6 222.7L246.8 226.8L241.1 231.2L235.3 235.6L229.1 240.1L222.6 244.2L215.5 247.6L207.9 250.2L200.0 251.6L192.0 251.7L184.0 250.7L176.2 248.7L168.7 245.9L161.5 242.5L154.6 238.6L147.9 234.4L141.5 229.8L135.3 224.7L129.7 219.0L124.7 212.8L120.5 205.9L117.4 198.5L115.5 190.8L114.7 182.9L114.9 175.0L115.7 167.4L117.0 160.0L118.4 152.9L119.6 145.8L120.6 138.7L121.4 131.4L122.4 123.8L123.6 115.9L125.6 107.9L128.6 100.1L132.8 92.8L138.2 86.3L144.7 81.0L152.1 77.0L160.0 74.3L168.3 72.8L176.5 72.2L184.5 72.3L192.4 72.8L200.0 73.6L207.5 74.4L214.9 75.4L222.3 76.8L229.6 78.7L236.8 81.2L243.6 84.5L250.0 88.6L255.9 93.4L261.2 98.8L266.0 104.6L270.5 110.7L274.7 116.9L278.8 123.3L282.8 129.9L286.6 136.8L290.2 144.1L293.1 151.9Z"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="4"
         />
         <path
           d="M317.5 160.0L317.8 170.3L316.7 180.6L313.9 190.5L309.4 199.8L303.5 208.3L296.6 215.7L288.9 222.3L281.0 228.0L273.2 233.2L265.7 238.3L258.5 243.6L251.5 249.2L244.3 255.1L236.8 261.1L228.7 267.0L219.8 272.1L210.2 276.1L200.0 278.5L189.6 279.1L179.2 277.8L169.2 274.8L159.8 270.5L151.0 265.1L142.9 259.0L135.3 252.4L128.1 245.7L121.3 238.7L114.9 231.4L108.9 223.8L103.6 215.6L99.2 207.0L95.9 197.9L93.7 188.5L92.7 178.9L92.7 169.4L93.5 160.0L94.7 150.8L96.1 141.7L97.5 132.5L98.9 123.2L100.5 113.6L102.6 103.7L105.4 93.8L109.4 84.0L114.8 74.8L121.7 66.7L130.0 60.1L139.5 55.2L149.7 52.1L160.2 50.7L170.7 50.6L180.9 51.5L190.6 52.9L200.0 54.5L209.1 55.9L218.1 57.2L227.2 58.5L236.4 60.0L245.7 62.0L254.9 65.0L263.8 69.0L272.1 74.1L279.7 80.3L286.5 87.5L292.4 95.3L297.6 103.6L302.2 112.3L306.4 121.3L310.1 130.5L313.3 140.0L315.9 149.9Z"
-          stroke="#15171C"
+          stroke="#171717"
           strokeWidth="4"
         />
         <path

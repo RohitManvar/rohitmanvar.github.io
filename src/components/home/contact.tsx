@@ -11,7 +11,7 @@ export function Contact() {
       <div
         className="night"
         style={{
-          background: "#10131C",
+          background: "#161616",
           color: "#FFFFFF",
           borderRadius: "clamp(24px, 2.8vw, 36px)",
           padding: "clamp(48px, 5vw, 72px) clamp(12px, 2.8vw, 40px) 24px",
@@ -39,7 +39,7 @@ export function Contact() {
           href={DATA.contact.social.email.url}
           style={{
             background: "#FFFFFF",
-            color: "#15171C",
+            color: "#171717",
             padding: "16px clamp(12px, 5vw, 28px)",
             borderRadius: 999,
             fontWeight: 600,

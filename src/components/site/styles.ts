@@ -31,7 +31,7 @@ export const h2: CSSProperties = {
 };
 
 export const pill: CSSProperties = {
-  background: "#ECEEF3",
+  background: "#EEEEEE",
   padding: "11px 24px",
   borderRadius: 999,
   fontWeight: 600,

@@ -73,7 +73,7 @@ export function About() {
           margin: 0,
           padding: "8px clamp(20px, 3vw, 40px)",
           borderRadius: 36,
-          background: "#F3F5F9",
+          background: "#F5F5F5",
         }}
       >
         <li
@@ -86,11 +86,11 @@ export function About() {
         >
           <strong style={{ fontSize: 21, fontWeight: 600 }}>Software Developer</strong>
           <span>Faber Infinite, Vadodara</span>
-          <span style={{ color: "#5C6270" }}>2026 to now, first as an intern</span>
+          <span style={{ color: "#616161" }}>2026 to now, first as an intern</span>
         </li>
         <li
           style={{
-            borderTop: "1px solid #D5D9E2",
+            borderTop: "1px solid #DADADA",
             padding: "22px 0",
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
@@ -99,11 +99,11 @@ export function About() {
         >
           <strong style={{ fontSize: 21, fontWeight: 600 }}>Data Science Intern</strong>
           <span>Plasmid, remote. 500,000+ records analyzed</span>
-          <span style={{ color: "#5C6270" }}>2024 to 2025</span>
+          <span style={{ color: "#616161" }}>2024 to 2025</span>
         </li>
         <li
           style={{
-            borderTop: "1px solid #D5D9E2",
+            borderTop: "1px solid #DADADA",
             padding: "22px 0",
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
@@ -112,11 +112,11 @@ export function About() {
         >
           <strong style={{ fontSize: 21, fontWeight: 600 }}>Master of Computer Applications</strong>
           <span>MSU of Baroda</span>
-          <span style={{ color: "#5C6270" }}>2024 to 2026</span>
+          <span style={{ color: "#616161" }}>2024 to 2026</span>
         </li>
         <li
           style={{
-            borderTop: "1px solid #D5D9E2",
+            borderTop: "1px solid #DADADA",
             padding: "22px 0",
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
@@ -125,11 +125,11 @@ export function About() {
         >
           <strong style={{ fontSize: 21, fontWeight: 600 }}>Bachelor of Computer Applications</strong>
           <span>Atmiya, Rajkot</span>
-          <span style={{ color: "#5C6270" }}>2021 to 2024</span>
+          <span style={{ color: "#616161" }}>2021 to 2024</span>
         </li>
         <li
           style={{
-            borderTop: "1px solid #D5D9E2",
+            borderTop: "1px solid #DADADA",
             padding: "22px 0",
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
@@ -138,7 +138,7 @@ export function About() {
         >
           <strong style={{ fontSize: 21, fontWeight: 600 }}>Human Resources Assistant</strong>
           <span>GM Exports, Rajkot</span>
-          <span style={{ color: "#5C6270" }}>2020 to 2021</span>
+          <span style={{ color: "#616161" }}>2020 to 2021</span>
         </li>
       </ol>
     </section>

@@ -46,7 +46,7 @@ const jump = { ...pill, padding: "12px 22px" };
 export default function PhilosophyPage() {
   const thinkers = DATA.philosophers.map((p) => ({
     ...p,
-    ...(THINKER_ART[p.name] ?? { id: p.name.toLowerCase().replace(/\s+/g, "-"), bg: "#F3F5F9", art: null }),
+    ...(THINKER_ART[p.name] ?? { id: p.name.toLowerCase().replace(/\s+/g, "-"), bg: "#F5F5F5", art: null }),
   }));
 
   return (
@@ -77,7 +77,7 @@ export default function PhilosophyPage() {
           <article
             id="balance"
             style={{
-              background: "#10131C",
+              background: "#161616",
               color: "#FFFFFF",
               borderRadius: 36,
               padding: "clamp(28px, 4vw, 56px)",
@@ -117,7 +117,7 @@ export default function PhilosophyPage() {
               id={t.id}
               style={{
                 background: t.bg,
-                color: t.bg === "#10131C" ? "#FFFFFF" : "#15171C",
+                color: t.bg === "#161616" ? "#FFFFFF" : "#171717",
                 borderRadius: 36,
                 padding: "clamp(28px, 4vw, 56px)",
                 display: "flex",
@@ -203,7 +203,7 @@ export default function PhilosophyPage() {
           <Link
             className="pill ink"
             href="/books/"
-            style={{ background: "#15171C", padding: "14px 26px", borderRadius: 999, fontWeight: 600 }}
+            style={{ background: "#171717", padding: "14px 26px", borderRadius: 999, fontWeight: 600 }}
           >
             See my books
           </Link>

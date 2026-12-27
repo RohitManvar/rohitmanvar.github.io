@@ -91,9 +91,9 @@ export function SketchArt() {
     >
       <defs>
         <linearGradient id={`${id}fade`} gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="330" y2="0">
-          <stop offset="0" stopColor="#15171C" stopOpacity="0.08" />
-          <stop offset="0.45" stopColor="#15171C" stopOpacity="0.45" />
-          <stop offset="1" stopColor="#15171C" />
+          <stop offset="0" stopColor="#171717" stopOpacity="0.08" />
+          <stop offset="0.45" stopColor="#171717" stopOpacity="0.45" />
+          <stop offset="1" stopColor="#171717" />
         </linearGradient>
         <clipPath id={`${id}loops`}>
           <path d={LINE} />
@@ -117,10 +117,10 @@ export function SketchArt() {
       />
       <path ref={line} d={LINE} stroke={`url(#${id}fade)`} strokeWidth="4" />
       <g ref={pencil} transform="translate(336 160) rotate(-48)">
-        <path d="M0 0L30 -13V13Z" fill="#FFE3D6" stroke="#15171C" strokeWidth="4" />
-        <path d="M0 0L11 -4.8V4.8Z" fill="#15171C" />
-        <path d="M30 -13H142V13H30Z" fill="#FF8A5F" stroke="#15171C" strokeWidth="4" />
-        <path d="M142 -13H160V13H142Z" fill="#15171C" />
+        <path d="M0 0L30 -13V13Z" fill="#FFE3D6" stroke="#171717" strokeWidth="4" />
+        <path d="M0 0L11 -4.8V4.8Z" fill="#171717" />
+        <path d="M30 -13H142V13H30Z" fill="#FF8A5F" stroke="#171717" strokeWidth="4" />
+        <path d="M142 -13H160V13H142Z" fill="#171717" />
       </g>
     </svg>
   );

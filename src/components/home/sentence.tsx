@@ -39,7 +39,7 @@ export function Sentence() {
           <Swap {...SENTENCE.read} />.
         </span>
       </h2>
-      <p style={{ margin: "20px 0 clamp(48px, 6vw, 80px)", color: "#5C6270" }}>
+      <p style={{ margin: "20px 0 clamp(48px, 6vw, 80px)", color: "#616161" }}>
         Tap the coloured words to change them.
       </p>
     </>

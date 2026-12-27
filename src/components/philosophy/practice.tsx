@@ -90,8 +90,8 @@ export function Practice() {
           id="sketching"
           style={{
             boxSizing: "border-box",
-            background: "#E3E9FC",
-            color: "#15171C",
+            background: "#FFF1C9",
+            color: "#171717",
             borderRadius: 36,
             padding: "clamp(28px, 4vw, 56px)",
             display: "flex",
@@ -123,7 +123,7 @@ export function Practice() {
           id="reading"
           style={{
             boxSizing: "border-box",
-            background: "#10131C",
+            background: "#161616",
             color: "#FFFFFF",
             borderRadius: 36,
             padding: "clamp(28px, 4vw, 56px)",
@@ -161,9 +161,9 @@ export function Practice() {
               <path d="M250 66V232" />
               <path
                 d="M104 88C142 80 182 83 214 97M104 122C142 114 182 117 214 131M104 156C142 148 170 149 190 156"
-                stroke="#8790A3"
+                stroke="#8F8F8F"
               />
-              <path d="M286 97C318 83 358 80 396 88M286 131C318 117 358 114 396 122" stroke="#8790A3" />
+              <path d="M286 97C318 83 358 80 396 88M286 131C318 117 358 114 396 122" stroke="#8F8F8F" />
             </g>
             <path d="M340 34V112L357 96L374 112V37Z" fill="#FF8A5F" />
           </svg>
@@ -173,7 +173,7 @@ export function Practice() {
           style={{
             boxSizing: "border-box",
             background: "#FFE3D6",
-            color: "#15171C",
+            color: "#171717",
             borderRadius: 36,
             padding: "clamp(28px, 4vw, 56px)",
             display: "flex",
@@ -205,13 +205,13 @@ export function Practice() {
             fill="none"
             style={{ display: "block", width: "100%", height: "auto", overflow: "visible" }}
           >
-            <g stroke="#15171C" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+            <g stroke="#171717" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="250" cy="130" r="112" />
               <path d="M250 34V50M250 210V226M154 130H170M330 130H346" />
               <path d="M306 74L270 150L230 110Z" fill="#C23A10" />
               <path d="M194 186L230 110L270 150Z" fill="#FFFFFF" />
             </g>
-            <circle cx="250" cy="130" r="7" fill="#15171C" />
+            <circle cx="250" cy="130" r="7" fill="#171717" />
             <path
               d="M392 58C420 40 442 44 462 26M392 130H470M392 202C420 220 442 216 462 234M108 58C80 40 58 44 38 26M108 130H30M108 202C80 220 58 216 38 234"
               stroke="#C23A10"

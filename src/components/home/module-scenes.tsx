@@ -5,8 +5,8 @@ import { Scene, at } from "@/components/site/scene";
 const CORAL = "#FF8A5F";
 const YELLOW = "#FFC53D";
 const TEAL = "#8FD3C4";
-const LILAC = "#C9B5FF";
-const INK = "#15171C";
+const LILAC = "#DDB5F5";
+const INK = "#171717";
 
 const PROCESSES = [
   { name: "Cut", time: 26 },
@@ -65,7 +65,7 @@ export function VsmScene({ state }: { state?: "playing" | "done" }) {
               <text x={x + 37} y="192" fill={INK} fontSize="16" fontWeight="600" textAnchor="middle">
                 {name}
               </text>
-              <rect x={x + 10} y="206" width="54" height="8" rx="4" fill="#E3E6EE" />
+              <rect x={x + 10} y="206" width="54" height="8" rx="4" fill="#E7E7E7" />
             </g>
             <rect
               className="scene-grow"

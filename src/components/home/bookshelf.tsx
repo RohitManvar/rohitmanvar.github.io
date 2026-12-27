@@ -17,7 +17,7 @@ export function Bookshelf() {
       </p>
       <div tabIndex={0} role="group" aria-label="Bookshelf" style={{ overflowX: "auto", paddingTop: 28 }}>
         <div
-          style={{ display: "flex", alignItems: "flex-end", gap: 4, minWidth: 1160, borderBottom: "3px solid #15171C" }}
+          style={{ display: "flex", alignItems: "flex-end", gap: 4, minWidth: 1160, borderBottom: "3px solid #171717" }}
         >
           {BOOKS.map((book, i) => {
             const [background, color] = bookColors(book);

@@ -31,9 +31,9 @@ export function FilterBar({ title, intro, searchLabel, query, onQuery, categorie
             flex: "0 1 360px",
             minWidth: 0,
             boxSizing: "border-box",
-            color: "#15171C",
-            background: "#F3F5F9",
-            border: "1px solid #858C9C",
+            color: "#171717",
+            background: "#F5F5F5",
+            border: "1px solid #8A8A8A",
             borderRadius: 999,
             padding: "12px 24px",
           }}
@@ -54,8 +54,8 @@ export function FilterBar({ title, intro, searchLabel, query, onQuery, categorie
                   borderRadius: 999,
                   padding: "12px 22px",
                   cursor: "pointer",
-                  background: on ? "#15171C" : "#ECEEF3",
-                  color: on ? "#FFFFFF" : "#15171C",
+                  background: on ? "#171717" : "#EEEEEE",
+                  color: on ? "#FFFFFF" : "#171717",
                 }}
               >
                 {label}
@@ -77,7 +77,7 @@ export function NothingFound({ onClear }: { onClear: () => void }) {
         onClick={onClear}
         style={{
           fontWeight: 600,
-          color: "#15171C",
+          color: "#171717",
           background: "none",
           border: 0,
           padding: 0,

@@ -44,8 +44,8 @@ const ART: Record<string, ReactNode> = {
       <path d="M0 -16H-22V16H0Z" />
       <path d={page} />
       <path d="M7 -6H15M7 2H15" strokeWidth="3" />
-      <path className="wa-right" d={page} fill="#D9CCFA" />
-      <path className="wa-left" d={page} fill="#D9CCFA" />
+      <path className="wa-right" d={page} fill="#E8CFF5" />
+      <path className="wa-left" d={page} fill="#E8CFF5" />
     </>
   ),
   fiction: (

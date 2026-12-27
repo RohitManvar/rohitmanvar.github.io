@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer style={{ ...wrap, paddingTop: 32, paddingBottom: 40 }}>
       <div
         style={{
-          borderTop: "1px solid #D5D9E2",
+          borderTop: "1px solid #DADADA",
           paddingTop: 24,
           display: "flex",
           flexWrap: "wrap",

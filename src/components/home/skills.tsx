@@ -11,7 +11,7 @@ export function Skills() {
   return (
     <section id="skills" style={sectionPad}>
       <h2 style={{ ...h2, maxWidth: "19em", marginBottom: 48, textWrap: "balance" }}>
-        What I’m good at. <span style={{ color: "#5C6270" }}>Open a skill to see where I used it and how.</span>
+        What I’m good at. <span style={{ color: "#616161" }}>Open a skill to see where I used it and how.</span>
       </h2>
       <div className="skills">
         {SKILLS.map((skill, i) => (
@@ -51,12 +51,12 @@ export function Skills() {
                 </p>
                 <p className="skill-links">
                   {skill.href && (
-                    <a className="pill" href={skill.href} style={{ background: "#15171C", color: "#FFFFFF" }}>
+                    <a className="pill" href={skill.href} style={{ background: "#171717", color: "#FFFFFF" }}>
                       {outside(skill.href) ? `Open ${skill.where}` : `See ${skill.where}`}
                     </a>
                   )}
                   {skill.code && (
-                    <a className="pill" href={skill.code} style={{ background: "#FFFFFF", color: "#15171C" }}>
+                    <a className="pill" href={skill.code} style={{ background: "#FFFFFF", color: "#171717" }}>
                       Read the code
                     </a>
                   )}
@@ -66,7 +66,7 @@ export function Skills() {
           </details>
         ))}
       </div>
-      <p style={{ margin: "32px 0 0", color: "#5C6270", textWrap: "pretty" }}>I have also worked with {MORE_TOOLS}.</p>
+      <p style={{ margin: "32px 0 0", color: "#616161", textWrap: "pretty" }}>I have also worked with {MORE_TOOLS}.</p>
     </section>
   );
 }

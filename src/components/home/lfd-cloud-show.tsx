@@ -16,7 +16,7 @@ const VIEWS = [
 const MODULES = [
   { name: "Layout", colour: "#FFC53D", start: 0.3 },
   { name: "VSM", colour: "#FF8A5F", start: 1.5 },
-  { name: "AI", colour: "#C9B5FF", start: 2.8 },
+  { name: "AI", colour: "#DDB5F5", start: 2.8 },
   { name: "Risk", colour: "#8FD3C4", start: 4.1 },
 ];
 
@@ -96,13 +96,13 @@ export function LfdCloudShow() {
           >
             <div className="floor">
               <svg viewBox="0 0 440 264">
-                <rect width="440" height="264" fill="#1D2333" />
+                <rect width="440" height="264" fill="#242424" />
                 <path
                   d="M44 0V264M88 0V264M132 0V264M176 0V264M220 0V264M264 0V264M308 0V264M352 0V264M396 0V264M0 44H440M0 88H440M0 132H440M0 176H440M0 220H440"
-                  stroke="#2C3448"
+                  stroke="#363636"
                   strokeWidth="1"
                 />
-                <rect x="1" y="1" width="438" height="262" fill="none" stroke="#8790A3" strokeWidth="2" />
+                <rect x="1" y="1" width="438" height="262" fill="none" stroke="#8F8F8F" strokeWidth="2" />
                 <rect className="scene-fade" style={at(4.3)} x="0" y="214" width="440" height="36" fill="#8FD3C4" />
                 <g fill="none" stroke="#FF8A5F" strokeWidth="5" strokeLinecap="round">
                   <path className="scene-old" pathLength={1} d="M69 51H185Q180 107 69 157Q200 234 331 157H199" />

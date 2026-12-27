@@ -15,8 +15,8 @@ export function Ask() {
     qs: QUESTIONS.map((q, i) => ({
       text: q.text,
       on: i === at,
-      bg: i === at ? "#15171C" : "#ECEEF3",
-      fg: i === at ? "#FFFFFF" : "#15171C",
+      bg: i === at ? "#171717" : "#EEEEEE",
+      fg: i === at ? "#FFFFFF" : "#171717",
       pick: () => setAt(i),
     })),
   };
@@ -80,7 +80,7 @@ export function Ask() {
           minWidth: "min(100%, 280px)",
           minHeight: 420,
           boxSizing: "border-box",
-          background: "#10131C",
+          background: "#161616",
           color: "#FFFFFF",
           borderRadius: 36,
           padding: "clamp(28px, 4vw, 52px)",
@@ -125,7 +125,7 @@ export function Ask() {
             style={{
               display: "inline-block",
               background: "#FFFFFF",
-              color: "#15171C",
+              color: "#171717",
               padding: "14px 26px",
               borderRadius: 999,
               fontWeight: 600,

@@ -36,8 +36,8 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Semantic search",
-    color: "#6B3FD4",
-    tint: "#EFE9FD",
+    color: "#8B35B8",
+    tint: "#F5E9FB",
     proof: "685 creators, searched by meaning",
     where: "Vibe2Value",
     href: "/projects/vibe2value/",
@@ -73,8 +73,8 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Data pipelines",
-    color: "#0B7285",
-    tint: "#DFF3F6",
+    color: "#5F7300",
+    tint: "#F0F4D8",
     proof: "Refreshes itself every two days",
     where: "Enlyghten",
     href: "/projects/enlyghten/",

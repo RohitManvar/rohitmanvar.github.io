@@ -15,11 +15,11 @@ const thinkerBooks = new Set(DATA.philosophers.flatMap((p) => p.work.split(", ")
 export const isThinkerBook = (book: Book) => thinkerBooks.has(book.title);
 
 const TONES = [
-  ["#15171C", "#FFFFFF"],
-  ["#E3E7F0", "#15171C"],
-  ["#B9C6F5", "#15171C"],
-  ["#2450E6", "#FFFFFF"],
-  ["#F3F5F9", "#15171C"],
+  ["#171717", "#FFFFFF"],
+  ["#E7E7E7", "#171717"],
+  ["#FFE08A", "#171717"],
+  ["#1F7A4D", "#FFFFFF"],
+  ["#F5F5F5", "#171717"],
 ];
 
 /** Same colours for a book on the home shelf and on the Books page. */

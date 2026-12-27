@@ -93,7 +93,7 @@ export default async function Blog({
             <p className="text-base text-muted-foreground">{shortDate(String(post.metadata.publishedAt))}</p>
           </Suspense>
         </div>
-        <article className="prose prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: post.source }}></article>
+        <article className="prose prose-neutral prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: post.source }}></article>
       </main>
       <SiteFooter />
     </>

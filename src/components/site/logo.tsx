@@ -9,12 +9,12 @@ export function LogoMark() {
       aria-hidden="true"
       style={{ display: "block", flex: "none", overflow: "visible" }}
     >
-      <rect className="m-bar" x="24" y="11" width="21" height="78" rx="1" fill="#15171C" />
+      <rect className="m-bar" x="24" y="11" width="21" height="78" rx="1" fill="#171717" />
       <path
         className="m-bowl"
         d="M50 12A23 23 0 0 1 50 58Z"
-        fill="#15171C"
-        stroke="#15171C"
+        fill="#171717"
+        stroke="#171717"
         strokeWidth="2"
         strokeLinejoin="round"
       />

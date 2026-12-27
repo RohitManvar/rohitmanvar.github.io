@@ -63,7 +63,7 @@ export function BooksBrowser() {
                   >
                     {curly(book.title)}
                   </h3>
-                  <p style={{ margin: "4px 0 14px", fontSize: 16, color: "#5C6270" }}>
+                  <p style={{ margin: "4px 0 14px", fontSize: 16, color: "#616161" }}>
                     {curly(book.author)}, {book.genre}
                   </p>
                   <p style={{ margin: 0, textWrap: "pretty" }}>{note(book)}</p>
@@ -86,7 +86,7 @@ export function BooksBrowser() {
             {others.map((book) => (
               <article key={book.title}>
                 <BookCover book={book} />
-                <p style={{ margin: "12px 0 0", fontSize: 16, color: "#5C6270" }}>{book.genre}</p>
+                <p style={{ margin: "12px 0 0", fontSize: 16, color: "#616161" }}>{book.genre}</p>
               </article>
             ))}
           </div>

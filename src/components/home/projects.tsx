@@ -23,7 +23,7 @@ export function Projects() {
       <div style={{ display: "grid", gap: 20 }}>
         <article
           style={{
-            background: "#F3F5F9",
+            background: "#F5F5F5",
             borderRadius: 36,
             overflow: "hidden",
             display: "grid",
@@ -61,7 +61,7 @@ export function Projects() {
                 className="pill ink"
                 href="https://philo-data-pipeline.vercel.app/"
                 style={{
-                  background: "#15171C",
+                  background: "#171717",
                   color: "#FFFFFF",
                   padding: "13px 24px",
                   borderRadius: 999,

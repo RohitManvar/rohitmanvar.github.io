@@ -5,10 +5,10 @@ import type { CSSProperties, ReactNode } from "react";
  * place; site.css brings it there. Without motion the finished drawing is what you see.
  */
 
-const INK = "#15171C";
+const INK = "#171717";
 /** The skill's own colour, set on .skill in skills.tsx. */
 const HOT = "currentColor";
-const MID = "#B9BECB";
+const MID = "#BEBEBE";
 
 type Motion = { t: number; x?: number; y?: number; s?: number; r?: number; to?: number };
 

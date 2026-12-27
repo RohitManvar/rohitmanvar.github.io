@@ -35,7 +35,7 @@ export function PostsBrowser({ posts }: { posts: PostSummary[] }) {
           <article
             key={post.slug}
             style={{
-              borderTop: "1px solid #D5D9E2",
+              borderTop: "1px solid #DADADA",
               padding: "40px 0",
               display: "flex",
               flexWrap: "wrap",
@@ -47,7 +47,7 @@ export function PostsBrowser({ posts }: { posts: PostSummary[] }) {
               <PostArt slug={post.slug} title={post.title} />
             </div>
             <div style={{ flex: "1 1 420px", minWidth: "min(100%, 280px)" }}>
-              <p style={{ margin: "0 0 10px", fontSize: 16, color: "#5C6270" }}>
+              <p style={{ margin: "0 0 10px", fontSize: 16, color: "#616161" }}>
                 {post.date}, {post.category}
               </p>
               <h2

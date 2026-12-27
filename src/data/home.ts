@@ -4,10 +4,10 @@
 export const FACES = [
   {
     name: "builder",
-    bg: "#F3F5F9",
-    fg: "#15171C",
-    dim: "#858C9C",
-    pillBg: "#15171C",
+    bg: "#F5F5F5",
+    fg: "#171717",
+    dim: "#8A8A8A",
+    pillBg: "#171717",
     pillFg: "#FFFFFF",
     text: "I’m a software developer at Faber Infinite in Vadodara, India. I build AI features, backends and data pipelines for manufacturing teams.",
     go: "Email me",
@@ -16,9 +16,9 @@ export const FACES = [
   {
     name: "reader",
     bg: "#FFE3D6",
-    fg: "#15171C",
+    fg: "#171717",
     dim: "#B26A4C",
-    pillBg: "#15171C",
+    pillBg: "#171717",
     pillFg: "#FFFFFF",
     text: "There are 25 books on my shelf, from Meditations to Kafan. I write down what stays with me.",
     go: "See my books",
@@ -26,11 +26,11 @@ export const FACES = [
   },
   {
     name: "thinker",
-    bg: "#10131C",
+    bg: "#161616",
     fg: "#FFFFFF",
-    dim: "#737C92",
+    dim: "#7C7C7C",
     pillBg: "#FFFFFF",
-    pillFg: "#15171C",
+    pillFg: "#171717",
     text: "“I’m exerting myself to escape the same mind that traps me.”",
     go: "Read my philosophy",
     href: "/philosophy/",
@@ -44,20 +44,20 @@ export const STOPS = [
     line: "I start learning how software is built.",
     place: "Bachelor of Computer Applications, Atmiya University",
     bg: "#FFE3D6",
-    fg: "#15171C",
+    fg: "#171717",
   },
   {
     year: "2024",
     line: "I analyze 500,000+ records as a data science intern.",
     place: "Plasmid, remote, while starting my master’s at MSU of Baroda",
-    bg: "#B9C6F5",
-    fg: "#15171C",
+    bg: "#FFE08A",
+    fg: "#171717",
   },
   {
     year: "2026",
     line: "I build the software that manufacturing teams work with.",
     place: "Faber Infinite, Vadodara",
-    bg: "#10131C",
+    bg: "#161616",
     fg: "#FFFFFF",
   },
 ];
@@ -66,7 +66,7 @@ export const STOPS = [
 export const SENTENCE = {
   what: { color: "#C23A10", words: ["AI features", "backends", "data pipelines", "web apps"] },
   tool: { color: "#1F7A4D", words: ["Python", "FastAPI", "PostgreSQL", "React", "Docker"] },
-  read: { color: "#6B3FD4", words: ["philosophy", "fiction", "old epics"] },
+  read: { color: "#8B35B8", words: ["philosophy", "fiction", "old epics"] },
 };
 
 /** "Go on, ask me something." */

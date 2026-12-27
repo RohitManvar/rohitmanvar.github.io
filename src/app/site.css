@@ -1,24 +1,24 @@
 /* Styles for the redesigned site: hover, focus and motion. Layout lives with each component. */
 .site {
   background: #ffffff;
-  color: #15171c;
+  color: #171717;
   font-size: 18px;
   line-height: 1.55;
   overflow-x: clip;
 }
 a:where(.site *) {
-  color: #15171c;
+  color: #171717;
   text-underline-offset: 0.22em;
   text-decoration: underline;
   text-decoration-thickness: 1px;
 }
 a:where(.site *:hover) {
-  color: #2450e6;
+  color: #C23A10;
 }
 .site a:focus-visible,
 .site button:focus-visible,
 .site [tabindex]:focus-visible {
-  outline: 3px solid #2450e6;
+  outline: 3px solid #C23A10;
   outline-offset: 4px;
 }
 .pill {
@@ -42,7 +42,7 @@ a:where(.site *:hover) {
 }
 .site .night a.pill,
 .site .night a.pill:hover {
-  color: #15171c;
+  color: #171717;
 }
 .lift {
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -205,12 +205,12 @@ a:where(.site *:hover) {
 .dial::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 8px;
-  background: #d5d9e2;
+  background: #DADADA;
 }
 .dial::-moz-range-track {
   height: 8px;
   border-radius: 8px;
-  background: #d5d9e2;
+  background: #DADADA;
 }
 .dial::-webkit-slider-thumb {
   appearance: none;
@@ -218,17 +218,17 @@ a:where(.site *:hover) {
   height: 32px;
   margin-top: -12px;
   border-radius: 50%;
-  background: #2450e6;
+  background: #C23A10;
 }
 .dial::-moz-range-thumb {
   width: 32px;
   height: 32px;
   border: 0;
   border-radius: 50%;
-  background: #2450e6;
+  background: #C23A10;
 }
 .dial:focus-visible {
-  outline: 3px solid #2450e6;
+  outline: 3px solid #C23A10;
   outline-offset: 8px;
 }
 .site a.plain,
@@ -239,10 +239,10 @@ a:where(.site *:hover) {
   text-decoration: none;
 }
 .field::placeholder {
-  color: #5c6270;
+  color: #616161;
 }
 .field:focus {
-  outline: 3px solid #2450e6;
+  outline: 3px solid #C23A10;
   outline-offset: 2px;
 }
 .cover {
@@ -254,7 +254,7 @@ a:where(.site *:hover) {
   }
 }
 .site .post-title:hover {
-  color: #2450e6;
+  color: #C23A10;
 }
 @media (prefers-reduced-motion: reduce) {
   .cover {
@@ -329,8 +329,8 @@ a:where(.site *:hover) {
 
 /* Blog code blocks use the light syntax theme, so they need a light panel. */
 .site .prose pre {
-  background: #f3f5f9;
-  color: #15171c;
+  background: #F5F5F5;
+  color: #171717;
   border-radius: 20px;
 }
 
@@ -368,7 +368,7 @@ a:where(.site *:hover) {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #eceef3;
+  background: #EEEEEE;
   cursor: pointer;
 }
 .menu-icon {
@@ -432,7 +432,7 @@ a:where(.site *:hover) {
       visibility 0s;
   }
   .menu a {
-    border-top: 1px solid #d5d9e2;
+    border-top: 1px solid #DADADA;
     font-size: 22px;
     opacity: 0;
     transform: translateY(-12px);
@@ -471,7 +471,7 @@ a:where(.site *:hover) {
   gap: 40px clamp(32px, 5vw, 80px);
   padding: clamp(28px, 4vw, 56px);
   border-radius: 36px;
-  background: #10131c;
+  background: #161616;
   color: #ffffff;
 }
 .philosophy-tiles {
@@ -488,11 +488,11 @@ a:where(.site *:hover) {
 
 /* Skills: rows that open. Browsers with ::details-content animate the height; others just open. */
 .skills {
-  border-bottom: 1px solid #d5d9e2;
+  border-bottom: 1px solid #DADADA;
   interpolate-size: allow-keywords;
 }
 .skill {
-  border-top: 1px solid #d5d9e2;
+  border-top: 1px solid #DADADA;
 }
 .skill summary {
   display: grid;
@@ -507,7 +507,7 @@ a:where(.site *:hover) {
   display: none;
 }
 .skill summary:focus-visible {
-  outline: 3px solid #15171c;
+  outline: 3px solid #171717;
   outline-offset: 4px;
   border-radius: 8px;
 }
@@ -524,7 +524,7 @@ a:where(.site *:hover) {
 }
 .skill-sign {
   fill: none;
-  stroke: #15171c;
+  stroke: #171717;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -715,7 +715,7 @@ a:where(.site *:hover) {
   padding: 6px 0;
   border: 0;
   background: none;
-  color: #5c6270;
+  color: #616161;
   font: inherit;
   font-size: 16px;
   text-decoration: underline;
@@ -733,7 +733,7 @@ a:where(.site *:hover) {
 .skill-steps li {
   position: relative;
   padding: 28px 28px 0 0;
-  border-top: 2px solid #15171c;
+  border-top: 2px solid #171717;
   text-wrap: pretty;
 }
 .skill-steps li::before {
@@ -744,7 +744,7 @@ a:where(.site *:hover) {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #15171c;
+  background: #171717;
 }
 .skill-steps li:last-child {
   border-top-color: transparent;
@@ -809,7 +809,7 @@ a:where(.site *:hover) {
   .skill-steps li {
     padding: 0 0 24px 28px;
     border-top: 0;
-    border-left: 2px solid #15171c;
+    border-left: 2px solid #171717;
   }
   .skill-steps li::before {
     top: 5px;
@@ -994,7 +994,7 @@ a:where(.site *:hover) {
 }
 .floor-tab {
   padding: 10px 18px;
-  border: 1px solid #6b7180;
+  border: 1px solid #757575;
   border-radius: 999px;
   background: none;
   color: #ffffff;
@@ -1030,7 +1030,7 @@ a:where(.site *:hover) {
 .floor-tab[aria-pressed="true"] {
   background: #ffffff;
   border-color: #ffffff;
-  color: #15171c;
+  color: #171717;
 }
 .floor-tab:focus-visible {
   outline: 3px solid #ff8a5f;
@@ -1045,7 +1045,7 @@ a:where(.site *:hover) {
   height: 36em;
   font-size: calc(100cqw / 48);
   border-radius: 18px;
-  background: #0a0d14;
+  background: #0C0C0C;
   perspective: 36em;
 }
 .floor,
@@ -1100,7 +1100,7 @@ a:where(.site *:hover) {
   transform-origin: 0 0;
   font-style: normal;
   font-weight: 600;
-  color: #15171c;
+  color: #171717;
 }
 .machine-body b {
   font-size: 2.6em;
@@ -1134,20 +1134,20 @@ a:where(.site *:hover) {
   left: 0;
   top: 0;
   transform-origin: 0 0;
-  background: #39425a;
+  background: #444444;
 }
 .floor-wall.north {
   width: 44em;
   height: 9em;
-  background: repeating-linear-gradient(90deg, #39425a 0 3em, #b9d8e8 3em 7em, #39425a 7em 8em) 0 50% / 100% 3.4em
-    no-repeat #39425a;
+  background: repeating-linear-gradient(90deg, #444444 0 3em, #FFE9B8 3em 7em, #444444 7em 8em) 0 50% / 100% 3.4em
+    no-repeat #444444;
   transform: scaleZ(0.01) rotateX(90deg);
 }
 .floor-wall.east {
   left: 44em;
   width: 9em;
   height: 26.4em;
-  background: #2b3246;
+  background: #2E2E2E;
   transform: scaleZ(0.01) rotateY(-90deg);
 }
 [data-view="3d"] .machine-body,

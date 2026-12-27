@@ -11,8 +11,8 @@ const round: CSSProperties = {
   height: 48,
   borderRadius: "50%",
   border: 0,
-  background: "#ECEEF3",
-  color: "#15171C",
+  background: "#EEEEEE",
+  color: "#171717",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -126,7 +126,7 @@ export function LatestPosts({ posts }: { posts: PostSummary[] }) {
             >
               {post.title}
             </h3>
-            <p style={{ margin: 0, fontSize: 16, color: "#5C6270" }}>
+            <p style={{ margin: 0, fontSize: 16, color: "#616161" }}>
               {[post.date, post.tags[0]].filter(Boolean).join(", ")}
             </p>
           </Link>

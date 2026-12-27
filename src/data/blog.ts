@@ -36,7 +36,8 @@ export async function markdownToHTML(markdown: string) {
     .use(rehypeStringify)
     .process(markdown);
 
-  return p.toString();
+  // The code theme marks names and numbers in blue, which this site does not use.
+  return p.toString().replace(/#1976D2/gi, "#B04A00").replace(/#24292E/gi, "#262626");
 }
 
 export async function getPost(slug: string) {
