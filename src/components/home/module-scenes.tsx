@@ -16,10 +16,11 @@ const PROCESSES = [
 ];
 
 /** A value stream map that draws itself, then flags the slowest step. */
-export function VsmScene() {
+export function VsmScene({ state }: { state?: "playing" | "done" }) {
   return (
     <Scene
       viewBox="0 0 440 330"
+      state={state}
       label="A value stream map drawing itself: supplier, four process steps, customer and a timeline, with the slowest step flagged as the bottleneck"
     >
       <g fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">

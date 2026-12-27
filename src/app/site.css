@@ -987,6 +987,11 @@ a:where(.site *:hover) {
   flex-direction: column;
   gap: 16px;
 }
+.floor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .floor-tab {
   padding: 10px 18px;
   border: 1px solid #6b7180;
@@ -1000,6 +1005,27 @@ a:where(.site *:hover) {
   transition:
     background-color 0.2s,
     color 0.2s;
+}
+.floor-pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  flex: none;
+  padding: 0;
+}
+.floor-pause svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 480px) {
+  .floor-tabs {
+    gap: 6px;
+  }
+  .floor-tab:not(.floor-pause) {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
 }
 .floor-tab[aria-pressed="true"] {
   background: #ffffff;
@@ -1016,7 +1042,7 @@ a:where(.site *:hover) {
 .floor-stage {
   position: relative;
   overflow: hidden;
-  height: 30em;
+  height: 36em;
   font-size: calc(100cqw / 48);
   border-radius: 18px;
   background: #0a0d14;
@@ -1135,6 +1161,22 @@ a:where(.site *:hover) {
 [data-view="3d"] .floor-wall.east,
 [data-view="walk"] .floor-wall.east {
   transform: scaleZ(1) rotateY(-90deg);
+}
+.map-stage {
+  padding: 1.5em 2em;
+}
+.map-stage .scene {
+  height: 100%;
+}
+.floor-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+}
+.floor-modules[data-hidden] {
+  visibility: hidden;
 }
 .floor-modules {
   display: flex;

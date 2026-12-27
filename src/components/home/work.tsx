@@ -1,5 +1,4 @@
-import { LayoutScene } from "@/components/home/layout-scene";
-import { VsmScene } from "@/components/home/module-scenes";
+import { LfdCloudShow } from "@/components/home/lfd-cloud-show";
 import { ArrowDot } from "@/components/site/arrow-dot";
 
 export function Work() {
@@ -60,82 +59,38 @@ export function Work() {
               Value stream mapping (VSM), layout design, risk assessment, AI insights, sustainability, production
               analytics and many more.
             </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "24px 56px", marginTop: 20 }}>
+              <p style={{ margin: 0 }}>
+                <strong
+                  style={{
+                    display: "block",
+                    fontSize: "clamp(56px, 6vw, 72px)",
+                    lineHeight: 1,
+                    fontWeight: 500,
+                    letterSpacing: "-0.04em",
+                  }}
+                >
+                  15+
+                </strong>
+                modules, all built by me
+              </p>
+              <p style={{ margin: 0 }}>
+                <strong
+                  style={{
+                    display: "block",
+                    fontSize: "clamp(56px, 6vw, 72px)",
+                    lineHeight: 1,
+                    fontWeight: 500,
+                    letterSpacing: "-0.04em",
+                  }}
+                >
+                  3x
+                </strong>
+                faster report generation
+              </p>
+            </div>
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "24px 56px" }}>
-            <p style={{ margin: 0 }}>
-              <strong
-                style={{
-                  display: "block",
-                  fontSize: "clamp(56px, 6vw, 72px)",
-                  lineHeight: 1,
-                  fontWeight: 500,
-                  letterSpacing: "-0.04em",
-                }}
-              >
-                15+
-              </strong>
-              modules, all built by me
-            </p>
-            <p style={{ margin: 0 }}>
-              <strong
-                style={{
-                  display: "block",
-                  fontSize: "clamp(56px, 6vw, 72px)",
-                  lineHeight: 1,
-                  fontWeight: 500,
-                  letterSpacing: "-0.04em",
-                }}
-              >
-                3x
-              </strong>
-              faster report generation
-            </p>
-          </div>
-          <div
-            style={{
-              gridColumn: "1 / -1",
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))",
-              gap: 20,
-            }}
-          >
-            <figure
-              style={{
-                margin: 0,
-                border: "1px solid #3A3F4C",
-                borderRadius: 24,
-                padding: "clamp(16px, 2.4vw, 32px)",
-                display: "flex",
-                flexDirection: "column",
-                gap: 24,
-              }}
-            >
-              <figcaption>
-                <strong style={{ display: "block", fontSize: 21, fontWeight: 600 }}>VSM</strong>
-                <span style={{ color: "#C3C8D4" }}>The map draws itself and the bottleneck is flagged.</span>
-              </figcaption>
-              <VsmScene />
-            </figure>
-            <figure
-              style={{
-                margin: 0,
-                border: "1px solid #3A3F4C",
-                borderRadius: 24,
-                padding: "clamp(16px, 2.4vw, 32px)",
-                display: "flex",
-                flexDirection: "column",
-                gap: 24,
-              }}
-            >
-              <figcaption>
-                <strong style={{ display: "block", fontSize: 21, fontWeight: 600 }}>Layout design</strong>
-                <span style={{ color: "#C3C8D4" }}>
-                  Modules build the 2D plan, it rises into 3D, then you walk through it.
-                </span>
-              </figcaption>
-              <LayoutScene />
-            </figure>
-          </div>
+          <LfdCloudShow />
         </article>
         <div
           style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(400px, 100%), 1fr))", gap: 20 }}
