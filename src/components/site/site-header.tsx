@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DATA } from "@/data/resume";
 import { LogoMark } from "./logo";
+import { LogoDock } from "./logo-dock";
 import { MenuIcon } from "./menu-icon";
 import { wrap } from "./styles";
 
@@ -30,6 +31,7 @@ export function SiteHeader({ home = false, current }: { home?: boolean; current?
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const brand = useRef<HTMLAnchorElement>(null);
 
   // Escape or a tap outside closes the menu.
   useEffect(() => {
@@ -66,6 +68,7 @@ export function SiteHeader({ home = false, current }: { home?: boolean; current?
       }}
     >
       <Link
+        ref={brand}
         className="brand"
         href="/"
         aria-label="Rohyt, home"
@@ -111,6 +114,7 @@ export function SiteHeader({ home = false, current }: { home?: boolean; current?
           );
         })}
       </nav>
+      <LogoDock brand={brand} />
     </header>
   );
 }

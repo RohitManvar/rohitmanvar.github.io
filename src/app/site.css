@@ -1681,3 +1681,68 @@ a:where(.site *:hover) {
     stroke-dashoffset: 24;
   }
 }
+
+/* The logo in the corner: appears on scroll and goes back to the top */
+.dock {
+  position: fixed;
+  z-index: 9;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  visibility: hidden;
+}
+.dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 0.16);
+  opacity: var(--dock, 0);
+  transform: scale(var(--dock, 0));
+}
+.dock > span {
+  position: relative;
+  display: block;
+}
+.dock .mark {
+  transform: scale(calc(1 - 0.16 * var(--dock, 0)));
+}
+@media (max-width: 1439px) {
+  .dock[data-tucked="true"]:not(:focus-visible) {
+    translate: 0 -90px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dock {
+    transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@media (max-width: 720px) {
+  .dock {
+    top: 10px;
+    left: 10px;
+    width: 44px;
+    height: 44px;
+  }
+  .dock .mark {
+    transform: scale(calc(1 - 0.28 * var(--dock, 0)));
+  }
+}
+@media (hover: hover) {
+  .dock:hover::before {
+    background: #ffe9df;
+  }
+}
+@media print {
+  .dock {
+    display: none;
+  }
+}
