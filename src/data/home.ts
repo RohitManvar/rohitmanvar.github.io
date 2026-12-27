@@ -64,9 +64,9 @@ export const STOPS = [
 
 /** About: the sentence visitors can change. */
 export const SENTENCE = {
-  what: { color: "#2450E6", words: ["AI features", "backends", "data pipelines", "web apps"] },
-  tool: { color: "#C23A10", words: ["Python", "FastAPI", "PostgreSQL", "React", "Docker"] },
-  read: { color: "#2450E6", words: ["philosophy", "fiction", "old epics"] },
+  what: { color: "#C23A10", words: ["AI features", "backends", "data pipelines", "web apps"] },
+  tool: { color: "#1F7A4D", words: ["Python", "FastAPI", "PostgreSQL", "React", "Docker"] },
+  read: { color: "#6B3FD4", words: ["philosophy", "fiction", "old epics"] },
 };
 
 /** "Go on, ask me something." */
