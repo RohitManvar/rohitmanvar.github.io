@@ -26,6 +26,13 @@ const DEV_TAGS = [
   "Tutorial",
 ];
 
+const DATA_TAGS = ["AI", "Machine Learning", "Data Engineering"];
+
+function categoryOf(tags: string[]) {
+  if (tags.some((t) => DATA_TAGS.includes(t))) return "AI & Data";
+  return tags.some((t) => DEV_TAGS.includes(t)) ? "Website Development" : "Life & Thoughts";
+}
+
 /** Blog posts plus Medium articles, newest first. */
 export async function getPostSummaries(): Promise<PostSummary[]> {
   const local = (await getBlogPosts()).map(({ slug, metadata }) => {
@@ -38,7 +45,7 @@ export async function getPostSummaries(): Promise<PostSummary[]> {
       published: String(metadata.publishedAt),
       date: shortDate(String(metadata.publishedAt)),
       tags,
-      category: tags.some((t) => DEV_TAGS.includes(t)) ? "Website Development" : "Life & Thoughts",
+      category: categoryOf(tags),
     };
   });
   const medium = getMediumPosts().map((post) => ({

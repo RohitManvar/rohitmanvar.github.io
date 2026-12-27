@@ -1,0 +1,78 @@
+---
+title: "The Best Match Is Not Always the Best Answer"
+publishedAt: "2026-12-27"
+summary: "Semantic search finds what is similar. In Vibe2Value I had to rank creators by what is useful too, and one of my rules turned out weaker than I thought."
+tags: ["AI", "Semantic Search", "PostgreSQL", "TypeScript"]
+---
+
+Imagine a brand that sells home decor. It types "affordable home decor for small apartments" and wants creators who can sell its products.
+
+A keyword search needs those exact words. Semantic search is better: it understands that "cozy studio makeover" is close. But it still answers only one question, "who talks about this?" The brand has a second question: "who can sell it?"
+
+[Vibe2Value](https://github.com/RohitManvar/Vibe2Value) is my attempt to answer both, for 685 creators.
+
+## Step one: find people who are relevant
+
+Each creator's text becomes a list of 384 numbers, made by a small model called all-MiniLM-L6-v2. Texts with similar meaning get similar numbers. The model runs locally, so there is no API key and no cost per search.
+
+The numbers live in PostgreSQL with the pgvector extension, next to the normal columns. That lets one query search by meaning and filter by platform or region:
+
+```sql
+SELECT *, 1 - (embedding <=> $1::vector) AS cosine_similarity
+FROM creators
+WHERE platform = ANY($2::text[])
+ORDER BY embedding <=> $1::vector
+LIMIT $3;
+```
+
+I ask for five times more creators than I need. For 20 results, I fetch 100 candidates and let the next step choose.
+
+## Step two: rank them by what matters
+
+Every candidate gets a new score:
+
+```ts
+let final_score = 0.4 * semantic_score + 0.6 * projected_score + affinity;
+```
+
+- **Semantic score** is how close the meaning is.
+- **Projected score** is the expected sales performance, scaled from 0 to 1.
+- **Affinity** is a bonus of up to 0.05 when the creator's audience fits the brand.
+
+Here is what that does to two made-up creators:
+
+| | Meaning | Sales | Final score |
+|---|---|---|---|
+| Creator A | 0.78 | 0.20 | 0.43 |
+| Creator B | 0.55 | 0.85 | 0.73 |
+
+Search by meaning alone picks A. The combined score picks B, who is still relevant and much more likely to sell.
+
+## Step three: a rule for creators with no sales
+
+A creator with no sales in the last 30 days is a risk, so their score is multiplied by 0.25. If they sold less than $1,000, it is multiplied by 0.6.
+
+I called this a hard constraint. When I checked the numbers again, I saw that it isn't one.
+
+A creator with no sales but excellent other scores can still reach about 0.21. A creator with $5,000 in sales, a weak match and a low projected score gets 0.15. So the one with no sales can rank higher.
+
+A penalty makes something unlikely. It doesn't make it impossible. If the rule must never break, it belongs in the sort order, not in the score. So that is where it is now:
+
+```ts
+const hasSales = (c) => (c.metrics.total_gmv_30d > 0 ? 1 : 0);
+
+return hasSales(b) - hasSales(a)
+  || b.scores.final_score - a.scores.final_score;
+```
+
+## What my tests do and don't prove
+
+The project has an evaluation script that runs five searches and checks that no creator without sales appears above one with sales. That is useful, but it only tests my rule on five searches. It doesn't tell me whether the results are good.
+
+To know that, I would need people to mark which creators fit each search, and then compare the ranking with their answers. It would also tell me whether 0.4 and 0.6 are the right weights. Today they are my judgement, not a measurement.
+
+## What I take from this
+
+- **Similar and useful are different things.** Search by meaning first, then rank by the goal.
+- **Keep the parts of the score visible.** The API returns each score separately, so you can see why someone ranks first.
+- **If a rule can't be broken, don't write it as a number.**

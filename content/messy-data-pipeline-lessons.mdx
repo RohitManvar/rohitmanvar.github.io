@@ -1,0 +1,86 @@
+---
+title: "My Pipeline Said Confucius Lived in the Era of “Master Kong”"
+publishedAt: "2026-12-27"
+summary: "Three lessons from collecting philosophers from Wikipedia: a three-letter bug, a rollback that throws away good data, and why raw files are worth keeping."
+tags: ["Data Engineering", "Python", "PostgreSQL", "ETL"]
+---
+
+[Enlyghten](https://enlyghten.vercel.app) is an encyclopedia of philosophers that I built. A Python pipeline reads Wikipedia pages, cleans the text and saves it to PostgreSQL. GitHub Actions runs it every two days.
+
+The code has three clear steps: extract, transform and load. The data is not so clear. These are three things it taught me.
+
+## 1. Three letters can break a column
+
+Most Wikipedia pages have a box of facts on the right. My code reads each row and decides what it is from the label. The first version did this:
+
+```python
+if "era" in key:
+    era = val
+```
+
+It looks fine. Then I read the saved data:
+
+| Philosopher | Saved as their era |
+|---|---|
+| Confucius | "Master Kong" |
+| Augustine of Hippo | All Christian denominations which venerate saints |
+| Jean-Jacques Rousseau | Sentimentalism |
+
+The code is searching for three letters, not for a word. "Lit**era**l meaning" contains "era". So does "Ven**era**ted in", and so does "Lit**era**ry movement".
+
+The fix is to ask for the exact label:
+
+```python
+if key == "era":
+    era = val
+```
+
+Nothing crashed, and every row was saved. The pipeline was successful and wrong at the same time.
+
+## 2. One bad row can throw away the good ones
+
+The load step saves each philosopher, and carries on if one fails. It used to look like this:
+
+```python
+for record in records:
+    try:
+        cur.execute(UPSERT_SQL, record)
+        success += 1
+    except Exception as e:
+        conn.rollback()
+        continue
+
+conn.commit()
+```
+
+The commit happens once, at the end. But a rollback cancels everything since the last commit. If row 200 fails, the 199 good rows before it are cancelled too, while the counter still reports them as loaded.
+
+I tested it with 141 good rows and one bad row in the middle. The log said "Loaded 141". The database had 81.
+
+A savepoint limits the damage to one row. With this version, the same test saves all 141:
+
+```python
+for record in records:
+    cur.execute("SAVEPOINT one_record")
+    try:
+        cur.execute(UPSERT_SQL, record)
+        cur.execute("RELEASE SAVEPOINT one_record")
+        success += 1
+    except Exception:
+        cur.execute("ROLLBACK TO SAVEPOINT one_record")
+```
+
+The good part of this step is the upsert. `ON CONFLICT (slug) DO UPDATE` means a philosopher who is already saved gets updated, not added twice. The pipeline can run every two days without making copies.
+
+## 3. Keep what you collected, before you clean it
+
+Before cleaning anything, the pipeline saves the raw data to a file with the date in its name. That is how I could look at these problems at all. With only the cleaned table, I couldn't tell whether a mistake came from Wikipedia or from me.
+
+The raw files also show what is missing. In the one from 29 April 2026, 98 of 141 philosophers have no era. That isn't a bug. Many pages simply don't have that row. So the website has to work well when a fact is empty, and that is a design decision, not a data one.
+
+## What I take from this
+
+- **A green tick means the code finished.** It doesn't mean the data is right.
+- **Read some real rows after every change.** Ten rows would have shown me "Master Kong".
+- **Count what is missing.** One line that prints empty values per column would catch most of this.
+- **Save the raw data.** You will want it later.

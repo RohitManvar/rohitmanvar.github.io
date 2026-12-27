@@ -1,0 +1,77 @@
+---
+title: "Why My Movie App Recommends The 40 Year Old Virgin to Toy Story Fans"
+publishedAt: "2026-12-27"
+summary: "A real mistake from my movie recommender, the one word that caused it, and the small setting that fixes it."
+tags: ["Machine Learning", "Python", "scikit-learn"]
+---
+
+I built a movie recommender called [PopcornS](https://github.com/RohitManvar/Movie-Recommender-System). You pick a film and it suggests similar ones. In the first version, asking for films like *Toy Story* gave this top three:
+
+| Rank | Film | Similarity |
+|---|---|---|
+| 1 | Toy Story 2 | 0.49 |
+| 2 | Toy Story 3 | 0.46 |
+| 3 | The 40 Year Old Virgin | 0.28 |
+
+The first two are perfect. The third is not a film for the same audience.
+
+## How it works
+
+The data is the TMDB 5000 dataset. For each film I join the plot, genres, keywords, top three actors and director into one block of text. Then I count the words and compare films by the angle between their counts:
+
+```python
+cv = CountVectorizer(max_features=5000, stop_words="english")
+vectors = cv.fit_transform(films["tags"])
+similarity = cosine_similarity(vectors)
+```
+
+Films that use the same words end up close together. The model doesn't know what any of the words mean.
+
+## The word that caused it
+
+These are all the words the two films share, and how often each film uses them:
+
+| Word | Toy Story | The 40 Year Old Virgin |
+|---|---|---|
+| andy | 3 | 5 |
+| owner | 1 | 1 |
+| comedy | 1 | 1 |
+
+*Toy Story* is about Andy's toys. *The 40 Year Old Virgin* is about a man called Andy. Cosine similarity multiplies the counts, so "andy" adds 15 points and the other two words add 1 each. One first name did almost all the work.
+
+## The popular fix doesn't work
+
+The usual advice is to replace plain counts with TF-IDF, which gives rare words more weight and common words less. I tried it on the same data. *The 40 Year Old Virgin* stayed in third place, and its score went up from 0.28 to 0.30.
+
+That makes sense once you see the cause. "Andy" is a rare word, so TF-IDF treats it as important.
+
+## What does work
+
+The real problem is repetition. A plot that says a name five times isn't five times more about that name. So I told the vectorizer to record only whether a word appears:
+
+```python
+TfidfVectorizer(max_features=5000, stop_words="english", binary=True)
+```
+
+| Method | Rank of The 40 Year Old Virgin |
+|---|---|
+| Word counts | 3 |
+| TF-IDF | 3 |
+| Yes or no | 374 |
+| Yes or no, with TF-IDF | 74 |
+
+With the last method, the films after the two sequels are *Small Soldiers*, *The Indian in the Cupboard* and *Child's Play*. All three are about toys that come alive. The last one is a horror film, so the model still can't tell what a child should watch, but it has found the right idea.
+
+## A second problem, hiding in the join
+
+While checking this, I searched for *Batman* and the first suggestion was *Batman*, with a similarity of 0.93.
+
+The dataset has two files, films and credits, and I joined them on the title. But three titles in it belong to two different films. There is a *Batman* from 1966 and another from 1989, so the join mixed them and made four rows. Joining on the film's ID fixes it, and both changes are now in [the notebook](https://github.com/RohitManvar/Movie-Recommender-System).
+
+## What I take from this
+
+- **Look at the actual results.** No error message told me about this. A list of films did.
+- **Find the cause before choosing the fix.** TF-IDF sounded right and changed nothing.
+- **Join on IDs, not names.** Names repeat.
+
+The next step is to use embeddings, which compare meaning instead of matching words. I used them in another project, and [they have their own problems](/blog/ranking-beyond-semantic-search/).

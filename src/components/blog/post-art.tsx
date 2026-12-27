@@ -1,6 +1,59 @@
 import type { ReactNode } from "react";
 
 const ART: Record<string, ReactNode> = {
+  "toy-story-recommender-bug": (
+    <svg
+      viewBox="0 0 320 320"
+      aria-hidden="true"
+      style={{ display: "block", width: "100%", height: "auto", borderRadius: 28, background: "#FFE3D6" }}
+    >
+      <circle cx="118" cy="160" r="86" fill="#C23A10" />
+      <circle cx="202" cy="160" r="86" fill="#F2B233" />
+      <path d="M160 85A86 86 0 0 1 160 235A86 86 0 0 1 160 85Z" fill="#15171C" />
+      <text x="160" y="171" fill="#FFFFFF" fontSize="34" fontWeight="600" textAnchor="middle" letterSpacing="-1">
+        andy
+      </text>
+    </svg>
+  ),
+  "ranking-beyond-semantic-search": (
+    <svg
+      viewBox="0 0 320 320"
+      aria-hidden="true"
+      style={{ display: "block", width: "100%", height: "auto", borderRadius: 28, background: "#E3F1E8" }}
+    >
+      <rect x="40" y="92" width="150" height="34" rx="8" fill="#1F5B45" />
+      <rect x="40" y="132" width="44" height="34" rx="8" fill="#9CC9B1" />
+      <rect x="40" y="194" width="106" height="34" rx="8" fill="#1F5B45" />
+      <rect x="40" y="234" width="222" height="34" rx="8" fill="#C23A10" />
+      <path
+        d="M276 216V108M250 134L276 108L302 134"
+        fill="none"
+        stroke="#15171C"
+        strokeWidth="9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
+  "messy-data-pipeline-lessons": (
+    <svg
+      viewBox="0 0 320 320"
+      aria-hidden="true"
+      style={{ display: "block", width: "100%", height: "auto", borderRadius: 28, background: "#EFE9FF" }}
+    >
+      <text x="160" y="174" fill="#15171C" fontSize="62" fontWeight="600" textAnchor="middle" letterSpacing="-2">
+        lit
+        <tspan fill="#6B3FD4">era</tspan>l
+      </text>
+      <path
+        d="M128 192C116 104 206 98 210 150C213 204 142 216 124 176"
+        fill="none"
+        stroke="#C23A10"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+    </svg>
+  ),
   "github-contribution-graph-guide": (
     <svg
       viewBox="0 0 320 320"
