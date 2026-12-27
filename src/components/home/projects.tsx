@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SmallProjects } from "./small-projects";
 export function Projects() {
   return (
     <section
@@ -255,39 +256,7 @@ export function Projects() {
           </div>
         </article>
       </div>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(250px, 100%), 1fr))",
-          gap: "32px 40px",
-          marginTop: 64,
-        }}
-      >
-        <div>
-          <h3 style={{ margin: "0 0 6px", fontSize: 21, fontWeight: 600 }}>
-            <a href="https://d-ops.vercel.app/">D.Ops</a>
-          </h3>
-          <p style={{ margin: 0, textWrap: "pretty" }}>A daily workspace I built for projects and tools.</p>
-        </div>
-        <div>
-          <h3 style={{ margin: "0 0 6px", fontSize: 21, fontWeight: 600 }}>
-            <a href="https://github.com/RohitManvar/BookNestFlutter">BookNest</a>
-          </h3>
-          <p style={{ margin: 0, textWrap: "pretty" }}>An Android library for reading and organizing e-books.</p>
-        </div>
-        <div>
-          <h3 style={{ margin: "0 0 6px", fontSize: 21, fontWeight: 600 }}>
-            <a href="https://github.com/RohitManvar/Custom-ELT-Project">Custom ELT</a>
-          </h3>
-          <p style={{ margin: 0, textWrap: "pretty" }}>One Docker Compose command moves a PostgreSQL database.</p>
-        </div>
-        <div>
-          <h3 style={{ margin: "0 0 6px", fontSize: 21, fontWeight: 600 }}>
-            <a href="https://github.com/RohitManvar/Weatherly">Weatherly</a>
-          </h3>
-          <p style={{ margin: 0, textWrap: "pretty" }}>Live weather for any city, as a Java web app.</p>
-        </div>
-      </div>
+      <SmallProjects />
     </section>
   );
 }

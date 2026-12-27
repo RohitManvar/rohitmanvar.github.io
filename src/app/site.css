@@ -1564,3 +1564,120 @@ a:where(.site *:hover) {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Small projects: each name opens a box with a picture and a few facts */
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 32px 40px;
+  align-items: start;
+  margin-top: 64px;
+}
+.sp-grid h3,
+.sp-grid p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.sp-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 21px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sp-button span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.sp-button svg {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #eeeeee;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sp-button[aria-expanded="true"] svg {
+  background: #171717;
+  color: #ffffff;
+  transform: rotate(180deg);
+}
+.sp-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.sp-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.sp-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.sp-box {
+  margin-top: 16px;
+  max-width: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+.sp-box > img,
+.sp-box > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.sp-box > div {
+  display: grid;
+  gap: 12px;
+  padding: 20px 22px 18px;
+}
+.sp-box .sp-tools {
+  color: #616161;
+}
+.sp-box .sp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.sp-links a {
+  padding: 8px 0;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sp-button svg {
+    transition:
+      transform 0.35s ease,
+      background-color 0.2s;
+  }
+  .sp-panel {
+    transition:
+      grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0.4s;
+  }
+  .sp-panel[data-open="true"] .sp-flow {
+    stroke-dasharray: 12 12;
+    animation: sp-flow 0.9s linear infinite;
+    animation-iteration-count: 5;
+  }
+}
+@keyframes sp-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
