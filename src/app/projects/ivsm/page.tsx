@@ -121,7 +121,7 @@ export default function IvsmCaseStudy() {
             ["Company", "Faber Infinite, Vadodara"],
             ["Started", "2026"],
             [
-              "Live at",
+              "Website",
               <a key="live" href={LIVE} style={{ display: "inline-block", padding: "3px 0" }}>
                 ivsm.faberinfinite.com
               </a>,

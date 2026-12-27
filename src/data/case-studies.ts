@@ -6,6 +6,7 @@ export type CaseStudy = {
   image: string;
   liveUrl?: string;
   repoUrl: string;
+  post: { href: string; title: string };
   role: string;
   timeline: string;
   overview: string;
@@ -26,6 +27,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     image: "/shots/enlyghten.jpg",
     liveUrl: "https://philo-data-pipeline.vercel.app/",
     repoUrl: "https://github.com/RohitManvar/Philo-data-pipeline",
+    post: {
+      href: "/blog/messy-data-pipeline-lessons/",
+      title: "My Pipeline Said Confucius Lived in the Era of “Master Kong”",
+    },
     role: "Full-stack data engineer",
     timeline: "Personal project",
     overview:
@@ -68,6 +73,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     image: "/shots/popcorns.jpg",
     liveUrl: "https://movie-recommender-system-chi-plum.vercel.app/",
     repoUrl: "https://github.com/RohitManvar/PopcornS",
+    post: { href: "/blog/toy-story-recommender-bug/", title: "How One Word Confused My Movie Recommender" },
     role: "Machine learning and full-stack developer",
     timeline: "Personal project",
     overview:
@@ -110,42 +116,46 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     slug: "vibe2value",
     title: "Vibe2Value",
     category: "Search and AI",
-    summary: "An influencer search engine that ranks creators by semantic fit and estimated commercial value.",
-    image: "/vibe2value.png",
+    summary: "A search engine for brands. It finds creators by meaning, then ranks them by who is likely to sell.",
+    image: "/shots/vibe2value.jpg",
     liveUrl: "https://vibe2-value-rho.vercel.app/",
     repoUrl: "https://github.com/RohitManvar/Vibe2Value",
+    post: { href: "/blog/ranking-beyond-semantic-search/", title: "The Best Match Is Not Always the Best Answer" },
     role: "Full-stack AI engineer",
     timeline: "RoCathon project",
     overview:
-      "Vibe2Value helps brands search for creators using the language they naturally use when describing a campaign. It turns a subjective brief into ranked results by combining semantic similarity with estimated sales potential.",
+      "A brand types what it wants in its own words, such as “affordable home decor for small apartments”. Vibe2Value searches 685 creators by meaning and ranks them by fit and expected sales together. Each part of the score is returned separately, so you can see why someone is first.",
     challenge:
-      "Keyword search is a poor fit for creative briefs. A brand may describe a creator as calm, minimal, technical, or energetic without using the exact words stored in a creator profile. The ranking also needs to consider business value, not only language similarity.",
+      "Keyword search needs the exact words, and creators rarely describe themselves the way a brand does. Searching by meaning solves that, but it only answers “who talks about this?” A brand also needs to know who can sell it.",
     solution:
-      "I built a local embedding and vector-search pipeline so the product could understand meaning without depending on paid external AI APIs. Express and Node.js provide the service layer, PostgreSQL with pgvector stores embeddings, and Zod validates data at the application boundary.",
+      "I split the search into two steps. First, find the closest creators in meaning, five times more than needed. Then score them again with 40% for meaning and 60% for expected sales, plus a small bonus when the audience fits the brand. Creators with no recent sales always come after those who have some.",
     architecture: [
       {
-        name: "Semantic representation",
-        detail: "Transformers.js generates local embeddings for creator profiles and search briefs.",
+        name: "Embeddings",
+        detail: "A small model, MiniLM, turns each profile into 384 numbers. It runs locally, with no API key.",
       },
       {
         name: "Vector search",
-        detail: "PostgreSQL and pgvector retrieve creators with similar meaning, not only matching keywords.",
+        detail: "pgvector keeps the numbers in PostgreSQL, so one query searches by meaning and filters by platform.",
       },
       {
         name: "Ranking",
-        detail: "Semantic relevance is combined with estimated sales potential for business-oriented results.",
+        detail: "Meaning, expected sales and audience fit become one score. The sales figures come with the dataset.",
       },
-      { name: "API", detail: "Node.js and Express expose the search workflow to the frontend." },
-      { name: "Validation", detail: "Zod keeps request and response data explicit at the system boundary." },
+      { name: "API", detail: "Node.js and Express serve the search, and Zod checks every request." },
+      {
+        name: "Evaluation",
+        detail: "A script runs five searches and checks that nobody without sales ranks above someone with sales.",
+      },
     ],
     outcomes: [
-      "Made natural-language creator discovery possible without paid external AI APIs.",
-      "Combined semantic relevance with a commercial ranking signal.",
-      "Built a complete search product suitable for a hackathon demonstration and further iteration.",
+      "685 creators can be searched in plain language.",
+      "No paid AI service, so a search costs nothing in API fees.",
+      "The sales rule is now part of the sort order, so a high score can’t break it.",
     ],
     learnings: [
-      "Local models can be a practical choice when cost, privacy, or deployment control matters.",
-      "Search ranking should reflect the user's real decision, not just the similarity score.",
+      "Similar and useful are different things. Search by meaning first, then rank by the goal.",
+      "The 40 and 60 are my judgement. To know if they are right, people would need to mark the good results.",
     ],
     technologies: ["TypeScript", "Node.js", "Express", "PostgreSQL", "pgvector", "Transformers.js", "Zod"],
   },

@@ -38,6 +38,8 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
   if (!study) notFound();
 
+  const next = CASE_STUDIES[(CASE_STUDIES.indexOf(study) + 1) % CASE_STUDIES.length];
+
   return (
     <>
       <JsonLd data={caseStudy(study.slug, study.title, study.summary)} />
@@ -94,11 +96,11 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           <dl className="grid grid-cols-1 gap-6 border-y border-border/60 py-6 sm:grid-cols-2">
             <div>
               <dt className="text-sm font-medium text-muted-foreground">Role</dt>
-              <dd className="mt-1 text-sm font-medium">{study.role}</dd>
+              <dd className="mt-1 text-base font-medium">{study.role}</dd>
             </div>
             <div>
               <dt className="text-sm font-medium text-muted-foreground">Timeline</dt>
-              <dd className="mt-1 text-sm font-medium">{study.timeline}</dd>
+              <dd className="mt-1 text-base font-medium">{study.timeline}</dd>
             </div>
           </dl>
 
@@ -111,8 +113,8 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             <div className="divide-y divide-border/60 border-y border-border/60">
               {study.architecture.map((item) => (
                 <div key={item.name} className="grid gap-2 py-5 sm:grid-cols-[150px_1fr] sm:gap-8">
-                  <h3 className="text-sm font-semibold">{item.name}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
+                  <h3 className="text-base font-semibold">{item.name}</h3>
+                  <p className="text-base leading-relaxed text-muted-foreground">{item.detail}</p>
                 </div>
               ))}
             </div>
@@ -133,6 +135,22 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
               ))}
             </div>
           </section>
+
+          <nav aria-label="Read next" className="grid gap-4 sm:grid-cols-2">
+            {[
+              { label: "The story behind it", ...study.post },
+              { label: "Next case study", href: `/projects/${next.slug}/`, title: next.title },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="flex no-underline flex-col justify-between gap-6 rounded-3xl bg-muted p-6 transition-colors hover:bg-border sm:p-8"
+              >
+                <span className="text-base text-muted-foreground">{link.label}</span>
+                <span className="text-xl font-medium leading-snug tracking-tight">{link.title}</span>
+              </Link>
+            ))}
+          </nav>
         </article>
       </main>
       <SiteFooter />
@@ -155,8 +173,8 @@ function CaseStudyList({ title, items }: { title: string; items: readonly string
       <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
       <ul className="space-y-3">
         {items.map((item) => (
-          <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
-            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
+          <li key={item} className="flex gap-3 text-base leading-relaxed text-muted-foreground">
+            <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand" />
             <span>{item}</span>
           </li>
         ))}

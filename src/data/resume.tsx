@@ -320,7 +320,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/vibe2value.png",
+      image: "/shots/vibe2value.jpg",
       video: "",
       color: "#ffffff",
       portrait: false,

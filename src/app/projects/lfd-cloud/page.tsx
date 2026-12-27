@@ -123,7 +123,7 @@ export default function LfdCloudCaseStudy() {
             ["Company", "Faber Infinite, Vadodara"],
             ["Started", "2026"],
             [
-              "Live at",
+              "Website",
               <a key="live" href={LIVE} style={{ display: "inline-block", padding: "3px 0" }}>
                 lfdcloud.faberinfinite.com
               </a>,
