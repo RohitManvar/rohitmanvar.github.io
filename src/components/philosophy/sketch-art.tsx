@@ -5,14 +5,16 @@ import {
   BROW,
   CORNER,
   EYE,
-  FIBRES,
   FOLD,
   FOLD_SHADE,
+  GLOBE_GRID,
+  ISLANDS,
+  LAND_COLOUR,
   LASHES,
   LID_SHADE,
   LOWER,
   LOWER_LASHES,
-  PUPIL,
+  MAINLAND,
   UPPER,
 } from "./eye-strokes";
 
@@ -54,7 +56,7 @@ function groupStep(group: SVGGElement) {
 }
 
 /**
- * A pencil that draws an eye, stroke by stroke. It draws when it scrolls into view and again on hover.
+ * A pencil that draws an eye with the Earth in it, stroke by stroke. The dot is Vadodara. It draws when it scrolls into view and again on hover.
  * Without JavaScript, or with reduced motion, the finished drawing is shown.
  */
 export function SketchArt() {
@@ -135,7 +137,7 @@ export function SketchArt() {
       ref={root}
       viewBox="0 0 500 260"
       role="img"
-      aria-label="A pencil drawing an eye"
+      aria-label="A pencil drawing an eye with the Earth in it"
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -150,19 +152,32 @@ export function SketchArt() {
       <path data-ms="480" d={LOWER} stroke={INK} strokeWidth="2.5" />
       <g clipPath={`url(#${id}eye)`}>
         <path data-ms="480" d="M226 92A53 53 0 1 1 225.9 92" stroke={INK} strokeWidth="4" />
-        <g data-ms="900" stroke="#8A2A0C" strokeWidth="1.5">
-          <circle cx="226" cy="145" r="51" fill="#FF8A5F" fillOpacity="0.45" stroke="none" />
-          {strokes(FIBRES)}
+        <g data-ms="450" stroke={INK} strokeWidth="1">
+          <circle cx="226" cy="145" r="51" fill="#FFFFFF" stroke="none" />
+          {GLOBE_GRID.map((d) => (
+            <path key={d} d={d} strokeOpacity="0.3" />
+          ))}
         </g>
-        <path data-ms="480" d={PUPIL} stroke={INK} strokeWidth="5" />
+        <path data-ms="1100" d={MAINLAND} stroke="#14583A" strokeWidth="1.5" />
+        <g data-ms="350" stroke="#14583A" strokeWidth="1.25">
+          {strokes(ISLANDS)}
+        </g>
+        <g data-ms="1000" stroke="#1F7A4D" strokeWidth="2.4">
+          {strokes(LAND_COLOUR)}
+        </g>
         <g data-ms="420" stroke={INK} strokeWidth="1.5" opacity="0.5">
           {strokes(LID_SHADE)}
         </g>
       </g>
       <path data-ms="160" d={CORNER} stroke={INK} strokeWidth="2" />
-      <g data-ms="140" fill="#FFFFFF">
-        <path d="M200 124a9 11 20 1 0 18 0a9 11 20 1 0 -18 0Z" />
-        <path d="M240 163a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z" />
+      <g data-ms="200">
+        <path d="M195 119a7 9 24 1 0 14 0a7 9 24 1 0 -14 0Z" fill="#FFFFFF" />
+        <path
+          d="M224.8 137.6a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0Z"
+          fill="#FF8A5F"
+          stroke="#FFFFFF"
+          strokeWidth="1.5"
+        />
       </g>
       <path data-ms="420" d={FOLD} stroke={INK} strokeWidth="2" opacity="0.6" />
       <g data-ms="420" stroke={INK} strokeWidth="1.25" opacity="0.4">
