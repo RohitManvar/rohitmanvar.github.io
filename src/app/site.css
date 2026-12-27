@@ -1541,3 +1541,26 @@ a:where(.site *:hover) {
 .case-modules i:nth-child(3n) {
   background: #1f7a4d;
 }
+
+/* On phones the map shrinks, so its labels grow to stay readable. */
+@media (max-width: 480px) {
+  .map-stage text {
+    font-size: 18px;
+  }
+  /* Supplier and Customer sit inside narrower shapes. */
+  .map-stage text[y="100"] {
+    font-size: 16px;
+  }
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* A phone held sideways is too short for a list of links, so they sit in columns. */
+@media (max-width: 1024px) and (max-height: 500px) {
+  .menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

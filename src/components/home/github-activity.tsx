@@ -59,12 +59,18 @@ export function GitHubActivity() {
       <div style={{ background: "#F5F5F5", borderRadius: 36, padding: "clamp(24px, 3vw, 40px)" }}>
         {graph ? (
           <>
-            <div tabIndex={0} role="group" aria-label="Contribution graph" style={{ overflowX: "auto" }}>
+            {/* Right to left, so a graph wider than the screen opens on the newest weeks. */}
+            <div
+              tabIndex={0}
+              role="group"
+              aria-label="Contribution graph"
+              style={{ overflowX: "auto", direction: "rtl" }}
+            >
               <svg
                 viewBox={`0 0 ${graph.width} 190`}
                 role="img"
                 aria-label={total}
-                style={{ display: "block", width: "100%", minWidth: 860, height: "auto" }}
+                style={{ display: "block", width: "100%", minWidth: 860, height: "auto", direction: "ltr" }}
               >
                 <g fontSize="15" fill="#616161">
                   {graph.months.map((m) => (

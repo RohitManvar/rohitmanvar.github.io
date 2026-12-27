@@ -121,7 +121,7 @@ export default function LfdCloudCaseStudy() {
             ["Started", "2026"],
             [
               "Live at",
-              <a key="live" href={LIVE}>
+              <a key="live" href={LIVE} style={{ display: "inline-block", padding: "3px 0" }}>
                 lfdcloud.faberinfinite.com
               </a>,
             ],
