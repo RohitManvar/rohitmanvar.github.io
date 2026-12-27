@@ -9,8 +9,10 @@ export function Contact() {
       style={{ padding: "clamp(24px, 3vw, 40px) clamp(20px, 2.8vw, 40px) clamp(20px, 2.8vw, 40px)" }}
     >
       <div
+        className="night"
         style={{
-          background: "#F3F5F9",
+          background: "#10131C",
+          color: "#FFFFFF",
           borderRadius: "clamp(24px, 2.8vw, 36px)",
           padding: "clamp(48px, 5vw, 72px) clamp(12px, 2.8vw, 40px) 24px",
           display: "flex",
@@ -30,13 +32,14 @@ export function Contact() {
             textWrap: "balance",
           }}
         >
-          Rough idea? Perfect. Let’s draw it out.
+          Messy in. Simple out.
         </h2>
         <a
-          className="pill ink"
+          className="pill"
           href={DATA.contact.social.email.url}
           style={{
-            background: "#15171C",
+            background: "#FFFFFF",
+            color: "#15171C",
             padding: "16px clamp(12px, 5vw, 28px)",
             borderRadius: 999,
             fontWeight: 600,
