@@ -246,7 +246,17 @@ a:where(.site *:hover) {
   outline-offset: 2px;
 }
 .cover {
+  position: relative;
+  overflow: hidden;
   transition: transform 0.25s ease;
+}
+.cover-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
 }
 @media (hover: hover) {
   article:hover .cover {
@@ -1237,6 +1247,114 @@ a:where(.site *:hover) {
 }
 [data-view="walk"] .top b {
   opacity: 0;
+}
+
+/* Interests: run, read, explore (drawn with .scene) */
+#practice .scene {
+  overflow: visible;
+}
+.runner {
+  offset-distance: 100%;
+  offset-rotate: 0deg;
+}
+.run-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.leaf {
+  opacity: 0;
+  transform-origin: 250px 149px;
+}
+.needle {
+  transform-origin: 250px 130px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #practice .scene[data-state="waiting"] :is(.runner, .bookmark, .needle, .path-out) {
+    opacity: 0;
+  }
+  .scene[data-state="playing"] .run-line {
+    animation-duration: 3s;
+    animation-timing-function: linear;
+  }
+  .scene[data-state="playing"] .runner {
+    animation: run-along 3s linear 0.3s backwards;
+  }
+  .scene[data-state="playing"] .run-ring {
+    animation: run-ring 1.6s ease-out var(--at);
+  }
+  .scene[data-state="playing"] .leaf {
+    animation: leaf-turn 0.95s ease-in-out var(--at);
+  }
+  .scene[data-state="playing"] .bookmark {
+    animation: bookmark-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) var(--at) backwards;
+  }
+  .scene[data-state="playing"] .needle {
+    animation: needle-find 2.4s cubic-bezier(0.2, 0.9, 0.3, 1) 1s backwards;
+  }
+  .scene[data-state="playing"] .path-out {
+    animation: path-out 0.7s ease-out var(--at) backwards;
+  }
+}
+@keyframes run-along {
+  from {
+    offset-distance: 0%;
+  }
+}
+@keyframes run-ring {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: scale(4);
+  }
+}
+@keyframes leaf-turn {
+  0% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.02) skewY(-7deg);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(-1);
+  }
+}
+@keyframes bookmark-in {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+@keyframes needle-find {
+  0% {
+    opacity: 0;
+    transform: rotate(-610deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  70% {
+    transform: rotate(16deg);
+  }
+  86% {
+    transform: rotate(-6deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes path-out {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 39;
+  }
 }
 
 /* iVSM case study */

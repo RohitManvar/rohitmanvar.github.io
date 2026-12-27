@@ -1,7 +1,7 @@
 import { DATA } from "@/data/resume";
 import { curly } from "@/lib/typography";
 
-export type Book = { title: string; author: string; number: number; genre: string; view?: string };
+export type Book = { title: string; author: string; number: number; genre: string; view?: string; cover?: string };
 
 /** Every book in DATA.books, in shelf order. */
 export const BOOKS: Book[] = (DATA.books as unknown as readonly { books: readonly Book[] }[])

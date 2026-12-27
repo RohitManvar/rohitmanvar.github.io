@@ -1,6 +1,7 @@
 import { bookColors, type Book } from "@/data/library";
 import { curly } from "@/lib/typography";
 import { BOOK_ART } from "./book-art";
+import { CoverPhoto } from "./cover-photo";
 
 export function BookCover({ book }: { book: Book }) {
   const [background, color] = bookColors(book);
@@ -35,6 +36,7 @@ export function BookCover({ book }: { book: Book }) {
         {BOOK_ART[book.title]}
       </svg>
       <p style={{ margin: 0, fontSize: 14, lineHeight: 1.25 }}>{curly(book.author)}</p>
+      {book.cover && <CoverPhoto src={book.cover} />}
     </div>
   );
 }
