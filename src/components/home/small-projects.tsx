@@ -110,7 +110,7 @@ export function SmallProjects() {
                     <p className="sp-tools">{project.tools}</p>
                     <p className="sp-links">
                       {project.links.map(([label, href]) => (
-                        <a key={href} href={href}>
+                        <a key={href} href={href} target="_blank" rel="noopener noreferrer">
                           {label}
                         </a>
                       ))}

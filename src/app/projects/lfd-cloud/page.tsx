@@ -124,7 +124,13 @@ export default function LfdCloudCaseStudy() {
             ["Started", "2026"],
             [
               "Website",
-              <a key="live" href={LIVE} style={{ display: "inline-block", padding: "3px 0" }}>
+              <a
+                key="live"
+                href={LIVE}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: "inline-block", padding: "3px 0" }}
+              >
                 lfdcloud.faberinfinite.com
               </a>,
             ],
@@ -270,8 +276,11 @@ export default function LfdCloudCaseStudy() {
         <Section id="screens" title="Inside the application">
           <Screens items={SCREENS} />
           <p style={quiet}>
-            Screens from Faber Infinite’s <a href="https://lfd.faberinfinite.com">public product videos</a>, showing
-            sample data.
+            Screens from Faber Infinite’s{" "}
+            <a href="https://lfd.faberinfinite.com" target="_blank" rel="noopener noreferrer">
+              public product videos
+            </a>
+            , showing sample data.
           </p>
         </Section>
 

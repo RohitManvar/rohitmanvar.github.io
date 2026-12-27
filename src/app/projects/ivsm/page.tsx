@@ -122,7 +122,13 @@ export default function IvsmCaseStudy() {
             ["Started", "2026"],
             [
               "Website",
-              <a key="live" href={LIVE} style={{ display: "inline-block", padding: "3px 0" }}>
+              <a
+                key="live"
+                href={LIVE}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: "inline-block", padding: "3px 0" }}
+              >
                 ivsm.faberinfinite.com
               </a>,
             ],
@@ -265,7 +271,11 @@ export default function IvsmCaseStudy() {
         <Section id="screens" title="Inside the application">
           <Screens items={SCREENS} />
           <p style={quiet}>
-            Screens from <a href={LIVE}>the public iVSM site</a>, showing a sample gear line and no client data.
+            Screens from{" "}
+            <a href={LIVE} target="_blank" rel="noopener noreferrer">
+              the public iVSM site
+            </a>
+            , showing a sample gear line and no client data.
           </p>
         </Section>
 

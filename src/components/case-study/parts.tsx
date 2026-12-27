@@ -137,7 +137,13 @@ export function Stack({ rows }: { rows: Pairs }) {
 export function Links({ live, name, other }: { live: string; name: string; other: { href: string; label: string } }) {
   return (
     <p style={{ margin: 0, display: "flex", flexWrap: "wrap", gap: 12 }}>
-      <a className="pill" href={live} style={{ ...pill, background: "#171717", color: "#FFFFFF" }}>
+      <a
+        className="pill"
+        href={live}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ ...pill, background: "#171717", color: "#FFFFFF" }}
+      >
         Open {name}
       </a>
       <Link className="pill" href={other.href} style={pill}>

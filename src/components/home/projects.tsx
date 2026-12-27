@@ -61,6 +61,8 @@ export function Projects() {
               <a
                 className="pill ink"
                 href="https://philo-data-pipeline.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   background: "#171717",
                   color: "#FFFFFF",
@@ -74,6 +76,8 @@ export function Projects() {
               </a>
               <a
                 href="https://github.com/RohitManvar/Philo-data-pipeline"
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{ padding: "10px 0", fontWeight: 600 }}
               >
                 Enlyghten code
@@ -142,6 +146,8 @@ export function Projects() {
               <a
                 className="pill"
                 href="https://vibe2-value-rho.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   background: "#FFFFFF",
                   padding: "13px 24px",
@@ -152,7 +158,12 @@ export function Projects() {
               >
                 Search creators
               </a>
-              <a href="https://github.com/RohitManvar/Vibe2Value" style={{ padding: "10px 0", fontWeight: 600 }}>
+              <a
+                href="https://github.com/RohitManvar/Vibe2Value"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ padding: "10px 0", fontWeight: 600 }}
+              >
                 Vibe2Value code
               </a>
               <Link href="/projects/vibe2value/" style={{ padding: "10px 0", fontWeight: 600 }}>
@@ -219,6 +230,8 @@ export function Projects() {
               <a
                 className="pill"
                 href="https://movie-recommender-system-chi-plum.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   background: "#FFFFFF",
                   padding: "13px 24px",
@@ -229,7 +242,12 @@ export function Projects() {
               >
                 Find a film
               </a>
-              <a href="https://github.com/RohitManvar/PopcornS" style={{ padding: "10px 0", fontWeight: 600 }}>
+              <a
+                href="https://github.com/RohitManvar/PopcornS"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ padding: "10px 0", fontWeight: 600 }}
+              >
                 PopcornS code
               </a>
               <Link href="/projects/popcorns/" style={{ padding: "10px 0", fontWeight: 600 }}>

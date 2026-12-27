@@ -41,6 +41,8 @@ export function Work() {
               <a
                 className="visit"
                 href="https://lfdcloud.faberinfinite.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 title="Open lfdcloud.faberinfinite.com"
                 style={{ display: "inline-flex", alignItems: "center", gap: 14, textDecoration: "none" }}
               >
@@ -115,6 +117,8 @@ export function Work() {
                 <a
                   className="visit"
                   href="https://ivsm.faberinfinite.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   title="Open ivsm.faberinfinite.com"
                   style={{ display: "inline-flex", alignItems: "center", gap: 14, textDecoration: "none" }}
                 >
@@ -184,6 +188,8 @@ export function Work() {
               <a
                 className="visit"
                 href="https://lfd.faberinfinite.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 title="Open lfd.faberinfinite.com"
                 style={{ display: "inline-flex", alignItems: "center", gap: 14, textDecoration: "none" }}
               >

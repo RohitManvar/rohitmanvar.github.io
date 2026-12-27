@@ -51,12 +51,23 @@ export function Skills() {
                 </p>
                 <p className="skill-links">
                   {skill.href && (
-                    <a className="pill" href={skill.href} style={{ background: "#171717", color: "#FFFFFF" }}>
+                    <a
+                      className="pill"
+                      href={skill.href}
+                      {...(outside(skill.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      style={{ background: "#171717", color: "#FFFFFF" }}
+                    >
                       {outside(skill.href) ? `Open ${skill.where}` : `See ${skill.where}`}
                     </a>
                   )}
                   {skill.code && (
-                    <a className="pill" href={skill.code} style={{ background: "#FFFFFF", color: "#171717" }}>
+                    <a
+                      className="pill"
+                      href={skill.code}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ background: "#FFFFFF", color: "#171717" }}
+                    >
                       Read the code
                     </a>
                   )}
