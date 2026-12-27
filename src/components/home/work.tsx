@@ -57,8 +57,7 @@ export function Work() {
               messy factory floor into a clear flow. I built every module, from the database to the screen.
             </p>
             <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty", color: "#C9C9C9" }}>
-              Value stream mapping (VSM) and risk assessment are live today. The other modules are built and waiting for
-              release.
+              Value stream mapping (VSM), layout design, risk assessment and many more.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "24px 56px", marginTop: 20 }}>
               <p style={{ margin: 0 }}>
@@ -73,7 +72,7 @@ export function Work() {
                 >
                   15+
                 </strong>
-                modules built by me, 2 live today
+                modules, all built by me
               </p>
               <p style={{ margin: 0 }}>
                 <strong

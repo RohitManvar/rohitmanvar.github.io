@@ -153,22 +153,13 @@ export default function LfdCloudCaseStudy() {
 
         <Section id="modules" title="One framework, one platform">
           <p style={lead}>
-            I built more than 15 modules for the platform. Two are open to customers today, and the others are built and
-            waiting for release.
+            I built more than 15 modules for the platform, from the database to the screen. They work on the same data,
+            so what a team enters in one is ready for the next.
           </p>
-          <div className="case-modules">
-            <p className="live">
-              Value stream mapping <span>Live</span>
-            </p>
-            <p className="live">
-              Risk assessment <span>Live</span>
-            </p>
-            <div aria-hidden="true">
-              {Array.from({ length: 13 }, (_, i) => (
-                <i key={i} />
-              ))}
-            </div>
-            <p>Built, waiting for release</p>
+          <div className="case-modules" aria-hidden="true">
+            {Array.from({ length: 15 }, (_, i) => (
+              <i key={i} />
+            ))}
           </div>
         </Section>
 

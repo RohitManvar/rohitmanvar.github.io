@@ -1409,41 +1409,17 @@ a:where(.site *:hover) {
 }
 .case-modules {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.case-modules p {
-  margin: 0;
-  grid-column: 1 / -1;
-  color: #616161;
-}
-.case-modules .live {
-  grid-column: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  min-height: 96px;
-  padding: 16px 28px;
-  border-radius: 20px;
-  background: #1f7a4d;
-  color: #fff;
-  font-size: 21px;
-  font-weight: 600;
-}
-.case-modules div {
-  grid-column: 1 / -1;
-  display: flex;
+  grid-template-columns: repeat(15, 1fr);
   gap: clamp(4px, 0.8vw, 12px);
 }
 .case-modules i {
-  flex: 1;
-  height: 72px;
+  height: clamp(64px, 8vw, 110px);
   border-radius: clamp(5px, 1vw, 14px);
   background: #ffe08a;
 }
-@media (max-width: 700px) {
-  .case-modules {
-    grid-template-columns: 1fr;
-  }
+.case-modules i:nth-child(3n + 2) {
+  background: #ff8a5f;
+}
+.case-modules i:nth-child(3n) {
+  background: #1f7a4d;
 }
