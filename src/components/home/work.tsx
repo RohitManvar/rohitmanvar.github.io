@@ -1,3 +1,4 @@
+import { LayoutScene, VsmScene } from "@/components/home/module-scenes";
 import { ArrowDot } from "@/components/site/arrow-dot";
 
 export function Work() {
@@ -22,8 +23,10 @@ export function Work() {
       </h2>
       <div style={{ display: "grid", gap: 20 }}>
         <article
+          className="night"
           style={{
-            background: "#F3F5F9",
+            background: "#10131C",
+            color: "#FFFFFF",
             borderRadius: 36,
             padding: "clamp(28px, 4vw, 56px)",
             display: "grid",
@@ -33,75 +36,6 @@ export function Work() {
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <h3 style={{ margin: 0, fontSize: 36, lineHeight: 1.15, fontWeight: 600, letterSpacing: "-0.02em" }}>
-              <a
-                className="visit"
-                href="https://ivsm.faberinfinite.com"
-                title="Open ivsm.faberinfinite.com"
-                style={{ display: "inline-flex", alignItems: "center", gap: 14, textDecoration: "none" }}
-              >
-                <span
-                  style={{ textDecoration: "underline", textDecorationThickness: 1, textUnderlineOffset: "0.22em" }}
-                >
-                  iVSM
-                </span>
-                <ArrowDot />
-              </a>
-            </h3>
-            <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
-              Value stream mapping software for factories. Enter the process data once and the map draws itself, with
-              lead times calculated, bottlenecks flagged and AI ranking what to fix first.
-            </p>
-            <p style={{ margin: "20px 0 0" }}>
-              <strong
-                style={{ display: "block", fontSize: 72, lineHeight: 1, fontWeight: 500, letterSpacing: "-0.04em" }}
-              >
-                40%
-              </strong>
-              less manual data entry
-            </p>
-          </div>
-          <svg
-            className="lift"
-            viewBox="0 0 600 300"
-            role="img"
-            aria-label="Sketch of a value stream map: four process steps joined by a line, with work moving along it"
-            style={{ width: "100%", height: "auto", display: "block" }}
-          >
-            <g fill="none" stroke="#15171C" strokeWidth="2">
-              <path d="M57 110H543" strokeDasharray="2 9" strokeLinecap="round" />
-              <path d="M10 250H110V215H165V250H265V215H335V250H435V215H490V250H590" />
-            </g>
-            <g fill="#FFFFFF" stroke="#15171C" strokeWidth="2">
-              <rect x="10" y="60" width="100" height="100" rx="18" />
-              <rect x="165" y="60" width="100" height="100" rx="18" />
-              <rect x="335" y="60" width="100" height="100" rx="18" />
-              <rect x="490" y="60" width="100" height="100" rx="18" />
-            </g>
-            <g fill="#B9C6F5">
-              <rect x="28" y="80" width="46" height="8" rx="4" />
-              <rect x="183" y="80" width="60" height="8" rx="4" />
-              <rect x="353" y="80" width="38" height="8" rx="4" />
-              <rect x="508" y="80" width="54" height="8" rx="4" />
-            </g>
-            <circle className="token" cx="57" cy="110" r="11" fill="#2450E6" />
-          </svg>
-        </article>
-        <div
-          style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(400px, 100%), 1fr))", gap: 20 }}
-        >
-          <article
-            className="night"
-            style={{
-              background: "#10131C",
-              color: "#FFFFFF",
-              borderRadius: 36,
-              padding: "clamp(28px, 4vw, 56px)",
-              display: "flex",
-              flexDirection: "column",
-              gap: 16,
-            }}
-          >
             <h3 style={{ margin: 0, fontSize: 36, lineHeight: 1.15, fontWeight: 600, letterSpacing: "-0.02em" }}>
               <a
                 className="visit"
@@ -118,17 +52,155 @@ export function Work() {
               </a>
             </h3>
             <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
-              The hosted version used across client sites. It answers questions from a RAG knowledge layer and reads
-              real-time production metrics. I designed the schemas and APIs and added the AI features.
+              A SaaS platform that automates the layout transformation framework, used across client sites to turn a
+              messy factory floor into a clear flow. I built every module, from the database to the screen.
             </p>
-            <p style={{ margin: "auto 0 0", paddingTop: 40 }}>
+            <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty", color: "#C3C8D4" }}>
+              Value stream mapping (VSM), layout design, risk assessment, AI insights, sustainability, production
+              analytics and many more.
+            </p>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "24px 56px" }}>
+            <p style={{ margin: 0 }}>
               <strong
-                style={{ display: "block", fontSize: 72, lineHeight: 1, fontWeight: 500, letterSpacing: "-0.04em" }}
+                style={{
+                  display: "block",
+                  fontSize: "clamp(56px, 6vw, 72px)",
+                  lineHeight: 1,
+                  fontWeight: 500,
+                  letterSpacing: "-0.04em",
+                }}
+              >
+                15+
+              </strong>
+              modules, all built by me
+            </p>
+            <p style={{ margin: 0 }}>
+              <strong
+                style={{
+                  display: "block",
+                  fontSize: "clamp(56px, 6vw, 72px)",
+                  lineHeight: 1,
+                  fontWeight: 500,
+                  letterSpacing: "-0.04em",
+                }}
               >
                 3x
               </strong>
               faster report generation
             </p>
+          </div>
+          <div
+            style={{
+              gridColumn: "1 / -1",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))",
+              gap: 20,
+            }}
+          >
+            <figure
+              style={{
+                margin: 0,
+                border: "1px solid #3A3F4C",
+                borderRadius: 24,
+                padding: "clamp(16px, 2.4vw, 32px)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 24,
+              }}
+            >
+              <figcaption>
+                <strong style={{ display: "block", fontSize: 21, fontWeight: 600 }}>VSM</strong>
+                <span style={{ color: "#C3C8D4" }}>The map draws itself and the bottleneck is flagged.</span>
+              </figcaption>
+              <VsmScene />
+            </figure>
+            <figure
+              style={{
+                margin: 0,
+                border: "1px solid #3A3F4C",
+                borderRadius: 24,
+                padding: "clamp(16px, 2.4vw, 32px)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 24,
+              }}
+            >
+              <figcaption>
+                <strong style={{ display: "block", fontSize: 21, fontWeight: 600 }}>Layout design</strong>
+                <span style={{ color: "#C3C8D4" }}>Each module adds its part until the layout is ready.</span>
+              </figcaption>
+              <LayoutScene />
+            </figure>
+          </div>
+        </article>
+        <div
+          style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(400px, 100%), 1fr))", gap: 20 }}
+        >
+          <article
+            style={{
+              background: "#F3F5F9",
+              borderRadius: 36,
+              padding: "clamp(28px, 4vw, 56px)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 40,
+            }}
+          >
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              <h3 style={{ margin: 0, fontSize: 36, lineHeight: 1.15, fontWeight: 600, letterSpacing: "-0.02em" }}>
+                <a
+                  className="visit"
+                  href="https://ivsm.faberinfinite.com"
+                  title="Open ivsm.faberinfinite.com"
+                  style={{ display: "inline-flex", alignItems: "center", gap: 14, textDecoration: "none" }}
+                >
+                  <span
+                    style={{ textDecoration: "underline", textDecorationThickness: 1, textUnderlineOffset: "0.22em" }}
+                  >
+                    iVSM
+                  </span>
+                  <ArrowDot />
+                </a>
+              </h3>
+              <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
+                Value stream mapping software for factories. Enter the process data once and the map draws itself, with
+                lead times calculated, bottlenecks flagged and AI ranking what to fix first.
+              </p>
+              <p style={{ margin: "20px 0 0" }}>
+                <strong
+                  style={{ display: "block", fontSize: 72, lineHeight: 1, fontWeight: 500, letterSpacing: "-0.04em" }}
+                >
+                  40%
+                </strong>
+                less manual data entry
+              </p>
+            </div>
+            <svg
+              className="lift"
+              viewBox="0 0 600 300"
+              role="img"
+              aria-label="Sketch of a value stream map: four process steps joined by a line, with work moving along it"
+              style={{ width: "100%", height: "auto", display: "block", marginTop: "auto" }}
+            >
+              <g fill="none" stroke="#15171C" strokeWidth="2">
+                <path d="M57 110H543" strokeDasharray="2 9" strokeLinecap="round" />
+                <path d="M10 250H110V215H165V250H265V215H335V250H435V215H490V250H590" />
+              </g>
+              <g fill="#FFFFFF" stroke="#15171C" strokeWidth="2">
+                <rect x="10" y="60" width="100" height="100" rx="18" />
+                <rect x="165" y="60" width="100" height="100" rx="18" />
+                <rect x="335" y="60" width="100" height="100" rx="18" />
+                <rect x="490" y="60" width="100" height="100" rx="18" />
+              </g>
+              <g fill="#FFC9B3">
+                <rect x="28" y="80" width="46" height="8" rx="4" />
+                <rect x="183" y="80" width="60" height="8" rx="4" />
+                <rect x="353" y="80" width="38" height="8" rx="4" />
+                <rect x="508" y="80" width="54" height="8" rx="4" />
+              </g>
+              <circle className="token" cx="57" cy="110" r="11" fill="#C23A10" />
+            </svg>
           </article>
           <article
             style={{

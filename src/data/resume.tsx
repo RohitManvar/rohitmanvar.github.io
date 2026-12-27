@@ -83,9 +83,9 @@ export const DATA = {
       title: "LFD Cloud",
       href: "https://lfdcloud.faberinfinite.com",
       description:
-        "The hosted, AI-enabled version of LFD used across client sites — combines a RAG-based knowledge layer with real-time production metrics to cut down on manual reporting.",
+        "A SaaS platform that automates the layout transformation framework, used across client sites. It has 15+ modules, including value stream mapping and layout design, and combines a RAG-based knowledge layer with real-time production metrics to cut down on manual reporting.",
       contributions: [
-        "Designed PostgreSQL schemas and FastAPI endpoints, containerized with Docker",
+        "Built all 15+ modules, from PostgreSQL schemas and FastAPI endpoints to the React screens",
         "Integrated AI/RAG features on top of the core platform, improving report generation speed by 3x",
       ],
       tech: ["React", "FastAPI", "PostgreSQL", "Docker", "RAG"],

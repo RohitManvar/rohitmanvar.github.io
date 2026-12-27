@@ -883,3 +883,93 @@ a:where(.site *:hover) {
     transform: scale(0);
   }
 }
+
+/* LFD Cloud: two module drawings that build themselves once per visit to the screen. */
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scene-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.scene-grow {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+.scene-old {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-state="waiting"] :is(.scene-fade, .scene-pop, .scene-draw, .scene-grow) {
+    opacity: 0;
+  }
+  .scene[data-state="playing"] .scene-fade {
+    animation: scene-fade 0.4s ease var(--at) backwards;
+  }
+  .scene[data-state="playing"] .scene-pop {
+    animation: scene-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) var(--at) backwards;
+  }
+  .scene[data-state="playing"] .scene-grow {
+    animation: scene-grow 0.6s ease-out var(--at) backwards;
+  }
+  .scene[data-state="playing"] .scene-draw {
+    stroke-dasharray: 1;
+    animation: scene-draw 0.9s ease-in-out var(--at) backwards;
+  }
+  .scene[data-state="playing"] .scene-old {
+    stroke-dasharray: 1;
+    animation: scene-old 1.7s linear 1.6s backwards;
+  }
+  .scene[data-state="playing"] .scene-moved {
+    animation: scene-moved 0.8s cubic-bezier(0.5, 0, 0.2, 1) 3s backwards;
+  }
+}
+@keyframes scene-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes scene-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@keyframes scene-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes scene-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+@keyframes scene-old {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  60%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes scene-moved {
+  from {
+    transform: translate(-232px, 106px);
+  }
+}
