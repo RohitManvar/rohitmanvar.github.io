@@ -976,3 +976,223 @@ a:where(.site *:hover) {
     transform: translate(-232px, 106px);
   }
 }
+
+/*
+ * The layout scene: one floor in real CSS 3D. Sizes are in em, where the stage is 48em wide, so it scales
+ * with its box. x runs right, y runs down the plan, z rises from the floor. The camera is the transform on
+ * .floor; every view uses the same list of functions so it can glide between them.
+ */
+.floor-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.floor-tab {
+  padding: 10px 18px;
+  border: 1px solid #6b7180;
+  border-radius: 999px;
+  background: none;
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.floor-tab[aria-pressed="true"] {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #15171c;
+}
+.floor-tab:focus-visible {
+  outline: 3px solid #ff8a5f;
+  outline-offset: 2px;
+}
+.floor-box {
+  container-type: inline-size;
+}
+.floor-stage {
+  position: relative;
+  overflow: hidden;
+  height: 30em;
+  font-size: calc(100cqw / 48);
+  border-radius: 18px;
+  background: #0a0d14;
+  perspective: 36em;
+}
+.floor,
+.floor * {
+  transform-style: preserve-3d;
+}
+.floor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44em;
+  height: 26.4em;
+  transform-origin: 0 0;
+  transform: translateZ(0) rotateX(0deg) rotateZ(0deg) translate3d(-22em, -13.2em, 0);
+  transition: transform 1.8s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.floor > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-view="3d"] .floor {
+  transform: translateZ(-13em) rotateX(54deg) rotateZ(-30deg) translate3d(-22.5em, -13.2em, -2.5em);
+}
+[data-view="walk"] .floor {
+  transform: translateZ(36em) rotateX(82deg) rotateZ(-46deg) translate3d(-20em, -27em, -6em);
+}
+.machine {
+  position: absolute;
+  width: 7em;
+  height: 5em;
+}
+.machine > div,
+.machine-body {
+  width: 100%;
+  height: 100%;
+}
+.machine-body,
+.floor-wall {
+  transition: transform 1.2s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+.machine-body {
+  transform: scaleZ(0.01);
+}
+.machine-body i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  transform-origin: 0 0;
+  font-style: normal;
+  font-weight: 600;
+  color: #15171c;
+}
+.machine-body b {
+  font-size: 2.6em;
+  line-height: 1;
+  font-weight: 600;
+}
+.machine-body .top {
+  width: 7em;
+  height: 5em;
+  background: #ffc53d;
+  transform: translateZ(4.4em);
+}
+.machine-body .south {
+  width: 7em;
+  height: 4.4em;
+  background: #e3a621;
+  transform: translateY(5em) rotateX(-90deg) translateY(-4.4em);
+}
+.machine-body .west,
+.machine-body .east {
+  width: 4.4em;
+  height: 5em;
+  background: #b9810c;
+  transform: rotateY(-90deg);
+}
+.machine-body .east {
+  transform: translateX(7em) rotateY(-90deg);
+}
+.floor-wall {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: #39425a;
+}
+.floor-wall.north {
+  width: 44em;
+  height: 9em;
+  background: repeating-linear-gradient(90deg, #39425a 0 3em, #b9d8e8 3em 7em, #39425a 7em 8em) 0 50% / 100% 3.4em
+    no-repeat #39425a;
+  transform: scaleZ(0.01) rotateX(90deg);
+}
+.floor-wall.east {
+  left: 44em;
+  width: 9em;
+  height: 26.4em;
+  background: #2b3246;
+  transform: scaleZ(0.01) rotateY(-90deg);
+}
+[data-view="3d"] .machine-body,
+[data-view="walk"] .machine-body {
+  transform: scaleZ(1);
+}
+[data-view="3d"] .north,
+[data-view="walk"] .north {
+  transform: scaleZ(1) rotateX(90deg);
+}
+[data-view="3d"] .floor-wall.east,
+[data-view="walk"] .floor-wall.east {
+  transform: scaleZ(1) rotateY(-90deg);
+}
+.floor-modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.floor-modules li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.floor-modules span {
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  background: var(--colour);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-state="playing"] .moved {
+    animation: machine-moved 0.8s cubic-bezier(0.5, 0, 0.2, 1) 3s backwards;
+  }
+  [data-view="walk"] .floor {
+    animation: walk 9s linear both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floor,
+  .floor *,
+  .floor-tab {
+    transition: none;
+  }
+}
+@keyframes machine-moved {
+  from {
+    transform: translate(-23.2em, 10.6em);
+  }
+}
+@keyframes walk {
+  0% {
+    transform: translateZ(-13em) rotateX(54deg) rotateZ(-30deg) translate3d(-22.5em, -13.2em, -2.5em);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  24% {
+    transform: translateZ(36em) rotateX(82deg) rotateZ(-52deg) translate3d(4em, -29em, -6em);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translateZ(36em) rotateX(82deg) rotateZ(-46deg) translate3d(-20em, -27em, -6em);
+  }
+}
+/* Seen from eye level, the numbers on top are only slivers. */
+.machine-body .top b {
+  transition: opacity 0.4s;
+}
+[data-view="walk"] .top b {
+  opacity: 0;
+}

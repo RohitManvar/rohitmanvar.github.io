@@ -1,4 +1,5 @@
-import { LayoutScene, VsmScene } from "@/components/home/module-scenes";
+import { LayoutScene } from "@/components/home/layout-scene";
+import { VsmScene } from "@/components/home/module-scenes";
 import { ArrowDot } from "@/components/site/arrow-dot";
 
 export function Work() {
@@ -128,7 +129,9 @@ export function Work() {
             >
               <figcaption>
                 <strong style={{ display: "block", fontSize: 21, fontWeight: 600 }}>Layout design</strong>
-                <span style={{ color: "#C3C8D4" }}>Each module adds its part until the layout is ready.</span>
+                <span style={{ color: "#C3C8D4" }}>
+                  Modules build the 2D plan, it rises into 3D, then you walk through it.
+                </span>
               </figcaption>
               <LayoutScene />
             </figure>
