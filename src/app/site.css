@@ -1690,30 +1690,29 @@ a:where(.site *:hover) {
   left: 16px;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
   visibility: hidden;
 }
-.dock::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 2px 14px rgb(0 0 0 / 0.16);
-  opacity: var(--dock, 0);
-  transform: scale(var(--dock, 0));
-}
-.dock > span {
-  position: relative;
+.dock svg {
   display: block;
+  overflow: visible;
 }
-.dock .mark {
-  transform: scale(calc(1 - 0.16 * var(--dock, 0)));
+.dock-ink {
+  fill: #171717;
+}
+.dock-ink path {
+  stroke: #171717;
+}
+.dock[data-on-dark="true"] .dock-ink {
+  fill: #ffffff;
+}
+.dock[data-on-dark="true"] .dock-ink path {
+  stroke: #ffffff;
 }
 @media (max-width: 1439px) {
   .dock[data-tucked="true"]:not(:focus-visible) {
@@ -1727,18 +1726,8 @@ a:where(.site *:hover) {
 }
 @media (max-width: 720px) {
   .dock {
-    top: 10px;
-    left: 10px;
-    width: 44px;
-    height: 44px;
-  }
-  .dock .mark {
-    transform: scale(calc(1 - 0.28 * var(--dock, 0)));
-  }
-}
-@media (hover: hover) {
-  .dock:hover::before {
-    background: #ffe9df;
+    top: 8px;
+    left: 4px;
   }
 }
 @media print {
