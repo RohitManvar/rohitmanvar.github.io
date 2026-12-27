@@ -5,7 +5,7 @@ summary: "Three lessons from collecting philosophers from Wikipedia: a three-let
 tags: ["Data Engineering", "Python", "PostgreSQL", "ETL"]
 ---
 
-[Enlyghten](https://enlyghten.vercel.app) is an encyclopedia of philosophers that I built. A Python pipeline reads Wikipedia pages, cleans the text and saves it to PostgreSQL. GitHub Actions runs it every two days.
+[Enlyghten](https://philo-data-pipeline.vercel.app/) is an encyclopedia of philosophers that I built. A Python pipeline reads Wikipedia pages, cleans the text and saves it to PostgreSQL. GitHub Actions runs it every two days.
 
 The code has three clear steps: extract, transform and load. The data is not so clear. These are three things it taught me.
 
@@ -77,6 +77,12 @@ The good part of this step is the upsert. `ON CONFLICT (slug) DO UPDATE` means a
 Before cleaning anything, the pipeline saves the raw data to a file with the date in its name. That is how I could look at these problems at all. With only the cleaned table, I couldn't tell whether a mistake came from Wikipedia or from me.
 
 The raw files also show what is missing. In the one from 29 April 2026, 98 of 141 philosophers have no era. That isn't a bug. Many pages simply don't have that row. So the website has to work well when a fact is empty, and that is a design decision, not a data one.
+
+## Update: what I changed
+
+These lessons led me to rebuild the pipeline. Dates, schools and influences now come from Wikidata, which stores them as separate facts, so there are no labels to guess. The era is worked out from the dates.
+
+Before publishing, the pipeline counts what is missing. If too much is, the run stops and the site keeps the old data. Everything is then saved in one transaction, so it is all or nothing on purpose this time.
 
 ## What I take from this
 

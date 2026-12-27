@@ -229,7 +229,7 @@ export const DATA = {
       active: true,
       category: "Data Engineering",
       description:
-        "Scraped and structured data on 300+ philosophers from Wikipedia — Ancient Greece to modern day — across 25+ categories. A FastAPI + PostgreSQL backend serves the data, a Next.js frontend lets you browse and filter, and a GitHub Actions workflow re-scrapes every two days to keep it fresh.",
+        "A daily newspaper of philosophy covering 300+ thinkers. A Python pipeline collects text from Wikipedia and facts from Wikidata, checks the quality and publishes to PostgreSQL. FastAPI serves it, Next.js presents it, and GitHub Actions runs the pipeline every two days.",
       technologies: [
         "Python",
         "FastAPI",
@@ -250,7 +250,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/enlyghten.png",
+      image: "/shots/enlyghten.jpg",
       video: "",
       color: "#ffffff",
       portrait: false,
@@ -263,16 +263,14 @@ export const DATA = {
       active: true,
       category: "Web & ML",
       description:
-        "Search any movie and get instant content-based recommendations from 4,800+ films. Includes a Trending section, YouTube trailer previews, personal watchlist, and genre filters — all backed by a Python ML model served via FastAPI.",
+        "Pick up to five films you love and get matches from about 4,800 films, each with a reason why it fits. The recommendations come from a Python and scikit-learn model that compares films on six signals, worked out ahead of time so the site needs no Python server.",
       technologies: [
         "Next.js",
         "TypeScript",
         "Tailwind CSS",
-        "FastAPI",
         "Python",
         "Scikit-learn",
         "React Query",
-        "OMDb API",
         "TMDB API",
       ],
       links: [
@@ -283,11 +281,11 @@ export const DATA = {
         },
         {
           type: "Source",
-          href: "https://github.com/RohitManvar/Movie-Recommender-System",
+          href: "https://github.com/RohitManvar/PopcornS",
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/popcorns.png",
+      image: "/shots/popcorns.jpg",
       video: "",
       color: "#ffffff",
       portrait: false,

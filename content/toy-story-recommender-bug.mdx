@@ -5,7 +5,7 @@ summary: "A real mistake from my movie recommender, the one word that caused it,
 tags: ["Machine Learning", "Python", "scikit-learn"]
 ---
 
-I built a movie recommender called [PopcornS](https://github.com/RohitManvar/Movie-Recommender-System). You pick a film and it suggests similar ones. In the first version, asking for films like *Toy Story* gave this top three:
+I built a movie recommender called [PopcornS](https://github.com/RohitManvar/PopcornS). You pick a film and it suggests similar ones. In the first version, asking for films like *Toy Story* gave this top three:
 
 | Rank | Film | Similarity |
 |---|---|---|
@@ -66,7 +66,7 @@ With the last method, the films after the two sequels are *Small Soldiers*, *The
 
 While checking this, I searched for *Batman* and the first suggestion was *Batman*, with a similarity of 0.93.
 
-The dataset has two files, films and credits, and I joined them on the title. But three titles in it belong to two different films. There is a *Batman* from 1966 and another from 1989, so the join mixed them and made four rows. Joining on the film's ID fixes it, and both changes are now in [the notebook](https://github.com/RohitManvar/Movie-Recommender-System).
+The dataset has two files, films and credits, and I joined them on the title. But three titles in it belong to two different films. There is a *Batman* from 1966 and another from 1989, so the join mixed them and made four rows. Joining on the film's ID fixes it, and both changes went into [the notebook](https://github.com/RohitManvar/PopcornS).
 
 ## What I take from this
 
@@ -74,4 +74,10 @@ The dataset has two files, films and credits, and I joined them on the title. Bu
 - **Find the cause before choosing the fix.** TF-IDF sounded right and changed nothing.
 - **Join on IDs, not names.** Names repeat.
 
-The next step is to use embeddings, which compare meaning instead of matching words. I used them in another project, and [they have their own problems](/blog/ranking-beyond-semantic-search/).
+## Update: the new version
+
+I have since rebuilt the recommender. Keywords, plot, genres, title, director and cast are now compared separately, and each has its own weight. A shared first name in the plot can no longer decide the result.
+
+For *Toy Story*, the first four suggestions are now *Toy Story 2*, *Toy Story 3*, *Cars* and *Monsters, Inc.* You can [try it yourself](https://movie-recommender-system-chi-plum.vercel.app/).
+
+A later step could be embeddings, which compare meaning instead of matching words. I used them in another project, and [they have their own problems](/blog/ranking-beyond-semantic-search/).

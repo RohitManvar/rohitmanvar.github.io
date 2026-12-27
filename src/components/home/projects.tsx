@@ -53,8 +53,8 @@ export function Projects() {
               Enlyghten
             </h3>
             <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
-              A daily newspaper of philosophy, printed by a data pipeline. A Python scraper cleans up 300+ Wikipedia
-              pages into PostgreSQL, FastAPI serves them, and GitHub Actions runs it all again every two days.
+              A daily newspaper of philosophy, printed by a data pipeline. Python collects 300+ thinkers from Wikipedia
+              and Wikidata, checks the quality, and publishes to PostgreSQL. GitHub Actions runs it every two days.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", alignItems: "center", marginTop: 12 }}>
               <a
@@ -86,7 +86,7 @@ export function Projects() {
             <img
               className="lift"
               src="/shots/enlyghten.jpg"
-              alt="Enlyghten home page, laid out like a newspaper with Socrates as the lead story"
+              alt="Enlyghten home page, laid out like a newspaper with Sri Aurobindo as the philosopher of the day"
               style={{
                 display: "block",
                 width: "100%",
@@ -180,7 +180,7 @@ export function Projects() {
         <article
           className="night"
           style={{
-            background: "#241A0C",
+            background: "#161616",
             color: "#FFFFFF",
             borderRadius: 36,
             overflow: "hidden",
@@ -211,8 +211,8 @@ export function Projects() {
               PopcornS
             </h3>
             <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
-              Name a film you like and get similar ones from a catalog of 4,800+. I built the recommender, then added
-              what a real evening needs: trailers, genre filters, trending titles and a watchlist.
+              Fill a popcorn bucket with up to five films you love. PopcornS picks your next one from about 4,800 films,
+              and tells you why it fits.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", alignItems: "center", marginTop: 12 }}>
               <a
@@ -228,10 +228,7 @@ export function Projects() {
               >
                 Find a film
               </a>
-              <a
-                href="https://github.com/RohitManvar/Movie-Recommender-System"
-                style={{ padding: "10px 0", fontWeight: 600 }}
-              >
+              <a href="https://github.com/RohitManvar/PopcornS" style={{ padding: "10px 0", fontWeight: 600 }}>
                 PopcornS code
               </a>
               <Link href="/projects/popcorns/" style={{ padding: "10px 0", fontWeight: 600 }}>
@@ -243,7 +240,7 @@ export function Projects() {
             <img
               className="lift"
               src="/shots/popcorns.jpg"
-              alt="PopcornS home page, showing filters and a grid of trending films"
+              alt="PopcornS home page, with four favourite films in a popcorn bucket and matches below"
               style={{
                 display: "block",
                 width: "100%",
@@ -252,7 +249,7 @@ export function Projects() {
                 objectPosition: "left top",
                 borderRadius: "20px 0 0 0",
                 marginBottom: "-14px",
-                boxShadow: "0 0 0 1px #57452A",
+                boxShadow: "0 0 0 1px #3A3A3A",
               }}
             />
           </div>
