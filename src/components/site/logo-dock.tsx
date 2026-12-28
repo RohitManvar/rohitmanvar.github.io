@@ -5,7 +5,9 @@ import { useEffect, useRef, type RefObject } from "react";
 /** How far the page scrolls before the logo leaves the header. */
 const LEAVE_AT = 24;
 /** Milliseconds between one piece setting off and the next. */
-const GAP = 150;
+const GAP = 70;
+/** How quickly a piece travels. At 16 it takes about half a second, like the opening animation. */
+const PACE = 16;
 /** The mark is 54 units wide and drawn 19.8px wide, the same as in the header. */
 const UNITS_PER_PX = 54 / 19.8;
 
@@ -42,6 +44,8 @@ export function LogoDock({ brand }: { brand: RefObject<HTMLAnchorElement> }) {
     let last = 0;
     const pieces = Array.from(mark.querySelectorAll<SVGGElement>("g"), (el) => ({ el, at: goal, speed: 0 }));
 
+    const leg = mark.querySelector<SVGPathElement>(".dock-leg");
+
     const draw = () => {
       const away = pieces.some((piece) => piece.at !== 0);
       const from = home.getBoundingClientRect();
@@ -52,6 +56,8 @@ export function LogoDock({ brand }: { brand: RefObject<HTMLAnchorElement> }) {
         const left = (1 - at) * UNITS_PER_PX;
         el.style.transform = `translate(${x * left}px, ${y * left}px)`;
       });
+      // The orange piece rolls, as it does in the opening animation: one full turn, upright at both ends.
+      if (leg) leg.style.transform = `rotate(${(1 - pieces[2].at) * 360}deg)`;
       button.style.visibility = away ? "visible" : "hidden";
       home.style.visibility = away ? "hidden" : "";
     };
@@ -63,10 +69,12 @@ export function LogoDock({ brand }: { brand: RefObject<HTMLAnchorElement> }) {
       pieces.forEach((piece, i) => {
         if (piece.at === goal && piece.speed === 0) return;
         moving = true;
-        if (now - changed < i * GAP) return;
-        piece.speed += ((goal - piece.at) * 80 - piece.speed * 17.9) * dt;
+        // The piece in front leads, in both directions, so they never cross.
+        const turn = goal === 1 ? i : pieces.length - 1 - i;
+        if (now - changed < turn * GAP) return;
+        piece.speed += ((goal - piece.at) * PACE * PACE - piece.speed * 2 * PACE) * dt;
         piece.at += piece.speed * dt;
-        if (Math.abs(goal - piece.at) < 0.002 && Math.abs(piece.speed) < 0.02) {
+        if (Math.abs(goal - piece.at) < 0.002 && Math.abs(piece.speed) < 0.05) {
           piece.at = goal;
           piece.speed = 0;
         }
@@ -136,7 +144,7 @@ export function LogoDock({ brand }: { brand: RefObject<HTMLAnchorElement> }) {
           <path d="M50 12A23 23 0 0 1 50 58Z" strokeWidth="2" strokeLinejoin="round" />
         </g>
         <g fill="#C23A10" stroke="#C23A10">
-          <path d="M50 63A25 25 0 0 1 75 88H50Z" strokeWidth="2" strokeLinejoin="round" />
+          <path className="dock-leg" d="M50 63A25 25 0 0 1 75 88H50Z" strokeWidth="2" strokeLinejoin="round" />
         </g>
       </svg>
     </button>

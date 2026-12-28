@@ -1698,6 +1698,10 @@ a:where(.site *:hover) {
   cursor: pointer;
   visibility: hidden;
 }
+.dock-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
 .dock svg {
   display: block;
   overflow: visible;
