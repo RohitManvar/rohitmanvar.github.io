@@ -361,7 +361,7 @@ export const DATA = {
       active: true,
       category: "Web",
       description:
-        "A daily operations workspace. Plan projects with advanced Gantt charts, author rich documents, and manage sprints with a seamless, responsive UI. Built with React 19, Vite, and Supabase for real-time data sync and secure authentication.",
+        "A daily workspace that turns the tasks you finish into the update you send. It has daily notes, a drag-and-drop board, sprints, a project timeline and documents, plus a demo that needs no sign-up. Built with React 19, Vite and Supabase, with database rules that limit each table to its owner and reviewers.",
       technologies: [
         "React",
         "Vite",

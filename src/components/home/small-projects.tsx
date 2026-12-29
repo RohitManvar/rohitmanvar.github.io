@@ -39,12 +39,12 @@ const PROJECTS: SmallProject[] = [
   {
     id: "d-ops",
     name: "D.Ops",
-    line: "A daily workspace I built for projects and tools.",
-    picture: shot("d-ops", "D.Ops home screen with a list of projects and tools"),
-    text: "Plan work on a drag-and-drop timeline, write documents and share them with a link.",
+    line: "A daily workspace that writes your update for you.",
+    picture: shot("d-ops", "D.Ops home screen with a list of today’s tasks"),
+    text: "Tick off tasks as you go, and D.Ops turns them into the message you send your team. The demo needs no sign-up.",
     tools: "React, Vite, Supabase",
     links: [
-      ["Open D.Ops", "https://d-ops.vercel.app/"],
+      ["Try D.Ops", "https://d-ops.vercel.app/"],
       ["D.Ops code", "https://github.com/RohitManvar/D.Ops"],
     ],
   },
