@@ -51,10 +51,10 @@ const PROJECTS: SmallProject[] = [
   {
     id: "booknest",
     name: "BookNest",
-    line: "An Android library for reading and organizing e-books.",
-    picture: shot("booknest", "BookNest home screen with a row of book covers"),
-    text: "Find a book, read it on your phone, save your favourites and keep a reading diary.",
-    tools: "Flutter, Dart, Firebase",
+    line: "A reading app for classic books, with pages that turn.",
+    picture: shot("booknest", "BookNest home screen with the current book and a daily reading goal"),
+    text: "Save a line you like, and it comes back days later to see if you remember the book. It also tracks a daily reading goal.",
+    tools: "Flutter, Riverpod, Firebase",
     links: [["BookNest code", "https://github.com/RohitManvar/BookNestFlutter"]],
   },
   {

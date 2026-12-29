@@ -387,24 +387,19 @@ export const DATA = {
     },
     {
       title: "BookNest",
-      href: "https://drive.google.com/file/d/1YnKJn6uTOcQwPDmiJw1CnP1YSrEdlKIL/view?usp=drive_link",
+      href: "https://github.com/RohitManvar/BookNestFlutter",
       dates: "",
       active: true,
       category: "Mobile",
       description:
-        "A personal digital library app for Android. Browse, read, and organize e-books with a clean Material Design UI. Built with Flutter and Firebase for real-time sync and authentication.",
+        "A reading app for classic books, built with Flutter for phones and the web. Pages turn like a book, saved quotes return after 2, 7, 21, 60 and 180 days, and a daily goal tracks real reading time. Uses Firebase for accounts and sync, with a demo mode that needs no login.",
       technologies: [
         "Flutter",
         "Dart",
+        "Riverpod",
         "Firebase",
-        "Supabase",
       ],
       links: [
-        {
-          type: "Flutter Application",
-          href: "https://drive.google.com/file/d/19QJQ1gI8E0FNmOS9rRWkAVb1K7ZV_FDH/view?usp=drive_link",
-          icon: <Icons.globe className="size-3" />,
-        },
         {
           type: "Source",
           href: "https://github.com/RohitManvar/BookNestFlutter",
