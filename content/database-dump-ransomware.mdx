@@ -5,13 +5,25 @@ summary: "A vendor gave me server access instead of a database dump. What I foun
 tags: ["Data Engineering", "Security", "Backups"]
 ---
 
-A while ago, I was helping move an application from one platform to another. It was hosted by a vendor, and I needed a dump of the database to move it.
+A while ago, I was helping move an application from one platform to another. It was hosted by a vendor, and I needed a dump of the database to move it. A dump is one file with everything in the database, which you can load on another server.
 
 They didn't provide one. They gave me access to the virtual machine instead, so I logged in to look for myself.
 
 There I found files left by ransomware, the kind of attack that locks your files and asks for money to open them again.
 
 I secured some of the data that was still available and told the vendor what I had found.
+
+## How an attack like this works
+
+Ransomware doesn't need to steal your files to hurt you. It encrypts them where they are, so the names are still there but nothing can read what is inside. Then it leaves a note asking for money.
+
+This is the general idea, not a copy of the server I saw:
+
+[[ransomware]]
+
+The third step is the one people forget. A backup on the same server feels safe, because it protects you from a deleted table or a bad update. It doesn't protect you from someone who controls the whole server.
+
+A database makes it worse. Its tables are spread over many files that depend on each other, so a few locked files can be enough to stop all of it.
 
 ## What bothers me
 
@@ -24,6 +36,22 @@ We trust agencies and vendors with our systems, and most of the time we don't ch
 - **Can you send us a database dump today?** If the answer is slow or unclear, find out why.
 - **Where are the backups?** They shouldn't be only on the same server as the application.
 - **When did you last restore one?** Until someone has tested a backup, you don't know that it works.
+- **Who can log in to the server?** Ask for names, and ask when the passwords last changed.
 - **Who tells us when something goes wrong, and how fast?** Put it in the contract.
+
+## If you find something like this
+
+- **Stop what you came to do.** The migration can wait.
+- **Tell people straight away.** Call the vendor and your own security team, then put it in writing.
+- **Get the server off the network, but don't wipe it.** Locked files, notes and logs can show what happened.
+- **Don't restore onto the same server.** Whoever got in may still have a way back. Use a new, clean one.
+- **Check before you think about paying.** [No More Ransom](https://www.nomoreransom.org/) has free tools for some types of ransomware. Paying doesn't guarantee that you get your files back.
+- **Ask who has to report it.** In India, CERT-In expects many incidents to be reported within six hours of being noticed.
+
+## A simple rule for backups
+
+The usual advice is called 3-2-1: keep three copies of your data, on two kinds of storage, with one of them somewhere else.
+
+If that is too much for now, start with the last part. Once a week, take a dump and store it somewhere the vendor can't reach. Once in a while, load it on a test machine and see if it opens.
 
 Trust your vendor, but keep your own copy of the data somewhere they don't control.

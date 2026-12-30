@@ -1773,3 +1773,133 @@ path.dock-ink {
     display: none;
   }
 }
+
+/* The ransomware drawing in the blog post (components/blog/ransomware-show.tsx). */
+.rw {
+  margin: 2.2em 0;
+  padding: 18px;
+  border-radius: 28px;
+  background: #161616;
+  color: #ffffff;
+}
+.rw svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rw-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.rw button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  background: #2e2e2e;
+  color: #ffffff;
+  font-size: 15px;
+}
+.rw button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #171717;
+}
+.rw figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 5em;
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.rw-title,
+.rw-text {
+  fill: #ffffff;
+  font-size: 24px;
+}
+.rw-title {
+  font-weight: 600;
+}
+.rw-server {
+  fill: #242424;
+  stroke: #8f8f8f;
+  stroke-width: 2;
+}
+.rw-good {
+  fill: #8fd3c4;
+}
+.rw-bad {
+  fill: #ff8a5f;
+}
+.rw-file > rect {
+  fill: #1f7a4d;
+}
+.rw-file[data-locked="true"] > rect {
+  fill: #c23a10;
+}
+.rw-lines {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.rw-lock,
+.rw-file[data-locked="true"] .rw-lines {
+  opacity: 0;
+}
+.rw-file[data-locked="true"] .rw-lock {
+  opacity: 1;
+}
+.rw-copy > rect {
+  fill: #242424;
+  stroke: #8fd3c4;
+  stroke-width: 3;
+}
+.rw-copy path,
+.rw-copy ellipse {
+  fill: #1f7a4d;
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+.rw-copy {
+  opacity: 0;
+}
+.rw[data-step="3"] .rw-copy,
+.rw[data-step="4"] .rw-copy {
+  opacity: 1;
+}
+.rw-arrow {
+  fill: none;
+  stroke: #8fd3c4;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.rw[data-step="4"] .rw-arrow {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rw-file > rect {
+    transition: fill 0.4s ease var(--d);
+  }
+  .rw-file .rw-lock,
+  .rw-file .rw-lines {
+    transition: opacity 0.4s ease var(--d);
+  }
+  .rw-copy,
+  .rw-arrow {
+    transition: opacity 0.6s ease;
+  }
+  .rw[data-step="4"] .rw-arrow {
+    animation: rw-send 1.2s ease-in-out 3;
+  }
+}
+@keyframes rw-send {
+  50% {
+    transform: translateX(-10px);
+  }
+}
