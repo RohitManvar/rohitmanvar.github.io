@@ -5,7 +5,7 @@ summary: "Fetch your GitHub activity while the site builds, draw it as an SVG, a
 tags: ["GitHub", "Web Development", "API", "React", "Tutorial"]
 ---
 
-The home page of this site shows a year of GitHub activity, one square per day. The site is static, so there is no server to ask GitHub for that data when someone visits. This post explains how the graph works, and two mistakes that left it empty.
+The home page of this site shows a year of GitHub activity, one square per day. The site is static, so there is no server to ask GitHub for that data when someone visits. Here is how I got around that, and the two mistakes that left me with an empty graph first.
 
 ## The idea: fetch once, while the site builds
 
@@ -74,14 +74,15 @@ const cells = days.map((day, i) => {
 });
 ```
 
-The `offset` matters. Without it, the first day always lands in the top row, even when the year starts on a Friday. `max` is the busiest day, so the colours adjust to your own activity.
+The `offset` matters. Without it, the first day always lands in the top row, even when the year starts on a Friday. `max` is the count on your busiest day, so the colours adjust to your own activity.
 
 ## Step 4: Keep it readable on a phone
 
-A year is 53 columns wide. Squeezed onto a phone, the squares become dots. The graph keeps a minimum width and scrolls sideways inside its own box, so the rest of the page stays still.
+A year is about 53 columns wide. Squeezed onto a phone, the squares become dots. The graph keeps a minimum width and scrolls sideways inside its own box, so the rest of the page stays still.
 
 ```tsx
 <div tabIndex={0} role="group" aria-label="Contribution graph" style={{ overflowX: "auto" }}>
+  {/* width = number of weeks * STEP */}
   <svg viewBox={`0 0 ${width} 190`} style={{ width: "100%", minWidth: 860 }}>
     {/* squares */}
   </svg>
@@ -100,7 +101,7 @@ The `tabIndex` lets people who use a keyboard scroll it too.
 
 **The token was rejected.** Once the script ran, GitHub answered with `401 Unauthorized`, because the saved personal token no longer worked. Switching to the built-in `github.token` fixed it.
 
-Both problems were easy to miss because the script was designed not to break the build. That is still the right choice for a small part of a page, but it means you should read the build log after the first deploy instead of trusting the green tick.
+I made both problems easy to miss, because I had written the script so that it never breaks the build. I would still do that for a small part of a page. But read the build log after your first deploy, because the green tick won't tell you.
 
 ## Keep it up to date
 

@@ -7,7 +7,7 @@ tags: ["Data Engineering", "Python", "PostgreSQL", "ETL"]
 
 [Enlyghten](https://philo-data-pipeline.vercel.app/) is an encyclopedia of philosophers that I built. A Python pipeline reads Wikipedia pages, cleans the text and saves it to PostgreSQL. GitHub Actions runs it every two days.
 
-The code has three clear steps: extract, transform and load. The data is not so clear. These are three things it taught me.
+The code is tidy: extract, transform, load. The data is not. Here are three things that went wrong, or nearly did.
 
 ## 1. Three letters can break a column
 
@@ -18,7 +18,7 @@ if "era" in key:
     era = val
 ```
 
-It looks fine. Then I read the saved data:
+It looked fine to me. Then I read what it had saved:
 
 | Philosopher | Saved as their era |
 |---|---|
@@ -26,7 +26,7 @@ It looks fine. Then I read the saved data:
 | Augustine of Hippo | All Christian denominations which venerate saints |
 | Jean-Jacques Rousseau | Sentimentalism |
 
-The code is searching for three letters, not for a word. "Lit**era**l meaning" contains "era". So does "Ven**era**ted in", and so does "Lit**era**ry movement".
+I was searching for three letters, not for a word. "Lit**era**l meaning" contains "era". So does "Ven**era**ted in", and so does "Lit**era**ry movement".
 
 The fix is to ask for the exact label:
 
@@ -35,7 +35,7 @@ if key == "era":
     era = val
 ```
 
-Nothing crashed, and every row was saved. The pipeline was successful and wrong at the same time.
+What bothers me about this one is that nothing crashed. Every row was saved, the run was green, and Confucius was living in the era of himself. (Master Kong is what his name means.)
 
 ## 2. One bad row can throw away the good ones
 
@@ -55,7 +55,7 @@ conn.commit()
 
 The commit happens once, at the end. But a rollback cancels everything since the last commit. If row 200 fails, the 199 good rows before it are cancelled too, while the counter still reports them as loaded.
 
-I tested it with 141 good rows and one bad row in the middle. The log said "Loaded 141". The database had 81.
+I tested it with 141 good rows and one bad row partway through. The log said "Loaded 141". The database had 81. The bad row had taken the 60 before it down too.
 
 A savepoint limits the damage to one row. With this version, the same test saves all 141:
 
@@ -68,25 +68,24 @@ for record in records:
         success += 1
     except Exception:
         cur.execute("ROLLBACK TO SAVEPOINT one_record")
+
+conn.commit()
 ```
 
-The good part of this step is the upsert. `ON CONFLICT (slug) DO UPDATE` means a philosopher who is already saved gets updated, not added twice. The pipeline can run every two days without making copies.
+One part of this step was right from the start: the upsert. `ON CONFLICT (slug) DO UPDATE` means a philosopher who is already saved gets updated, not added twice. The pipeline can run every two days without making copies.
 
 ## 3. Keep what you collected, before you clean it
 
 Before cleaning anything, the pipeline saves the raw data to a file with the date in its name. That is how I could look at these problems at all. With only the cleaned table, I couldn't tell whether a mistake came from Wikipedia or from me.
 
-The raw files also show what is missing. In the one from 29 April 2026, 98 of 141 philosophers have no era. That isn't a bug. Many pages simply don't have that row. So the website has to work well when a fact is empty, and that is a design decision, not a data one.
+The raw files also show what is missing. In the one from 29 April 2026, 98 of 141 philosophers have no era. Most of that isn't a bug. Many pages simply don't have that row, so the website has to look right when a fact is empty.
 
-## Update: what I changed
+## What I changed
 
-These lessons led me to rebuild the pipeline. Dates, schools and influences now come from Wikidata, which stores them as separate facts, so there are no labels to guess. The era is worked out from the dates.
+I ended up rebuilding the pipeline. Dates, schools and influences now come from Wikidata, which stores them as separate facts, so there are no labels to guess. The era is worked out from the dates.
 
 Before publishing, the pipeline counts what is missing. If too much is, the run stops and the site keeps the old data. Everything is then saved in one transaction, so it is all or nothing on purpose this time.
 
-## What I take from this
+## Read ten rows
 
-- **A green tick means the code finished.** It doesn't mean the data is right.
-- **Read some real rows after every change.** Ten rows would have shown me "Master Kong".
-- **Count what is missing.** One line that prints empty values per column would catch most of this.
-- **Save the raw data.** You will want it later.
+If you build something like this, print ten real rows after every change and read them. It is boring, and it would have shown me "Master Kong" on the first day. Printing how many values are empty in each column would have caught most of the rest.

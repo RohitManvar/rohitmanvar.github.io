@@ -5,7 +5,7 @@ summary: "A look inside this website: a static Next.js site with its content in 
 tags: ["Next.js", "TypeScript", "React", "Portfolio", "Web Development"]
 ---
 
-This post explains how the website you are reading works. It began as a copy of Dillion Verma's open-source [portfolio template](https://github.com/dillionverma/portfolio), and has since been redesigned with its own pages, drawings and logo.
+This is how the website you are reading works. It began as a copy of Dillion Verma's open-source [portfolio template](https://github.com/dillionverma/portfolio), and I have since redesigned it with its own pages, drawings and logo.
 
 ## The foundation
 
@@ -21,18 +21,18 @@ One list can then feed several places. The 25 books appear as spines on the home
 
 ## Small interactive parts
 
-Most of the site is ordinary HTML. JavaScript is only used where a visitor can do something:
+Most of what you see is ordinary HTML, already built before you arrive. The interactive parts are small:
 
 - **The hero** changes its colour, text and link when you choose builder, reader or thinker.
 - **The sentence in About** swaps its coloured words when you tap them.
 - **The path slider** is a normal range input, so it also works with a keyboard.
-- **The tangle at the bottom** is one SVG path. It draws itself when you scroll to it, using only CSS and a small observer.
+- **The tangle at the bottom** is one SVG path. It draws itself when you scroll to it, using CSS and a small observer that notices when it is on screen.
 
 The drawings on the covers, cards and blog posts are SVG, so they stay sharp on any screen and add no image downloads.
 
 ## Made for every screen
 
-The layout was tested from a 280-pixel folding phone to a 2560-pixel monitor. Three details made the biggest difference:
+I tested the layout from a 280-pixel folding phone to a 2560-pixel monitor. Three details made the biggest difference:
 
 **Hover only where hover exists.** Touch screens can keep the hover style after a tap, which leaves things stuck in the wrong place. Movement is wrapped in a media query:
 
@@ -46,7 +46,7 @@ The layout was tested from a 280-pixel folding phone to a 2560-pixel monitor. Th
 
 **A menu that doesn't push the page.** On phones, the menu opens over the content. Nothing moves when it closes, so links to a section land exactly where they should.
 
-**A photo with a fixed shape.** The portrait first had a fixed height, which cropped it badly on tablets. Giving it an aspect ratio keeps the whole face visible at every width.
+**A photo with a fixed shape.** My portrait first had a fixed height, which cropped it badly on tablets. Giving it an aspect ratio keeps the whole face visible at every width.
 
 ## Motion is optional
 
@@ -54,4 +54,4 @@ The logo assembles itself when a page opens, and the tangle in the footer pulls 
 
 ## Fresh data without a server
 
-The GitHub graph on the home page uses real activity, fetched each time the site is built. There is a separate post about that: [How to Show Your GitHub Contribution Graph on a Static Site](/blog/github-contribution-graph-guide/).
+The GitHub graph on the home page uses real activity, fetched each time the site is built. I wrote a separate post about that, including how I got it wrong twice: [How to Show Your GitHub Contribution Graph on a Static Site](/blog/github-contribution-graph-guide/).

@@ -9,13 +9,13 @@ Imagine a brand that sells home decor. It types "affordable home decor for small
 
 A keyword search needs those exact words. Semantic search is better: it understands that "cozy studio makeover" is close. But it still answers only one question, "who talks about this?" The brand has a second question: "who can sell it?"
 
-[Vibe2Value](https://github.com/RohitManvar/Vibe2Value) is my attempt to answer both, for 685 creators.
+[Vibe2Value](https://vibe2-value-rho.vercel.app/) is my attempt to answer both. I started it at the RoCathon hackathon, with 685 sample creators. This post is about the first version, and the two places where its ranking let me down.
 
 ## Step one: find people who are relevant
 
-Each creator's text becomes a list of 384 numbers, made by a small model called all-MiniLM-L6-v2. Texts with similar meaning get similar numbers. The model runs locally, so there is no API key and no cost per search.
+Each creator's text became a list of 384 numbers, made by a small model called all-MiniLM-L6-v2. Texts with similar meaning get similar numbers. The model ran locally, so there was no API key and no cost per search.
 
-The numbers live in PostgreSQL with the pgvector extension, next to the normal columns. That lets one query search by meaning and filter by platform or region:
+The numbers lived in PostgreSQL with the pgvector extension, next to the normal columns. That let one query search by meaning and filter by platform or region:
 
 ```sql
 SELECT *, 1 - (embedding <=> $1::vector) AS cosine_similarity
@@ -25,11 +25,11 @@ ORDER BY embedding <=> $1::vector
 LIMIT $3;
 ```
 
-I ask for five times more creators than I need. For 20 results, I fetch 100 candidates and let the next step choose.
+I asked for five times more creators than I needed. For 20 results, I fetched 100 candidates and let the next step choose.
 
 ## Step two: rank them by what matters
 
-Every candidate gets a new score:
+Every candidate then got a new score:
 
 ```ts
 let final_score = 0.4 * semantic_score + 0.6 * projected_score + affinity;
@@ -46,17 +46,17 @@ Here is what that does to two made-up creators:
 | Creator A | 0.78 | 0.20 | 0.43 |
 | Creator B | 0.55 | 0.85 | 0.73 |
 
-Search by meaning alone picks A. The combined score picks B, who is still relevant and much more likely to sell.
+Search by meaning alone picks A. The combined score picks B, who still fits and is much more likely to sell.
 
 ## Step three: a rule for creators with no sales
 
-A creator with no sales in the last 30 days is a risk, so their score is multiplied by 0.25. If they sold less than $1,000, it is multiplied by 0.6.
+A creator with no sales in the last 30 days is a risk, so I multiplied their score by 0.25. If they had sold less than $1,000, I multiplied it by 0.6.
 
-I called this a hard constraint. When I checked the numbers again, I saw that it isn't one.
+I called this a hard constraint. Then I checked the numbers again, and it wasn't one.
 
-A creator with no sales but excellent other scores can still reach about 0.21. A creator with $5,000 in sales, a weak match and a low projected score gets 0.15. So the one with no sales can rank higher.
+A creator with no sales but excellent other scores could still reach about 0.21. A creator with $5,000 in sales, a weak match and a low projected score got 0.15. So the one with no sales could rank higher.
 
-A penalty makes something unlikely. It doesn't make it impossible. If the rule must never break, it belongs in the sort order, not in the score. So that is where it is now:
+A penalty makes something unlikely, but it can still happen. If a rule must never break, it belongs in the sort order. That is where it is now:
 
 ```ts
 const hasSales = (c) => (c.metrics.total_gmv_30d > 0 ? 1 : 0);
@@ -65,22 +65,20 @@ return hasSales(b) - hasSales(a)
   || b.scores.final_score - a.scores.final_score;
 ```
 
-## What my tests do and don't prove
+## What my tests don't prove
 
-The project has an evaluation script that runs five searches and checks that no creator without sales appears above one with sales. That is useful, but it only tests my rule on five searches. It doesn't tell me whether the results are good.
+I wrote an evaluation script that runs five searches and checks that no creator without sales appears above one with sales. That is useful, but it only tests my rule on five searches. It doesn't tell me whether the results are good.
 
-To know that, I would need people to mark which creators fit each search, and then compare the ranking with their answers. It would also tell me whether 0.4 and 0.6 are the right weights. Today they are my judgement, not a measurement.
+To know that, I would need people to mark which creators fit each search, and then compare the ranking with their answers. It would also tell me whether 0.4 and 0.6 are the right weights. For now they are my guess.
 
-## Update: the new version
+## The Elden Ring problem
 
-I have since rebuilt Vibe2Value, and testing it showed me another weak spot. A search for "calm and minimal" put an *Elden Ring* creator first, because the sales score was so high that the match hardly mattered.
+While rebuilding Vibe2Value, I found another weak spot. A search for "calm and minimal" put an *Elden Ring* creator first, because the sales score was so high that the match hardly mattered.
 
 So relevance is now a gate. A creator needs about 70% of the best match for that search, or they don't appear at all. The 40 and 60 are only a starting point too: a slider lets the brand choose the balance.
 
 I also removed the database from the main path. Comparing 685 creators in memory takes about a millisecond, so PostgreSQL is now optional, for much bigger lists.
 
-## What I take from this
+## If you are building something similar
 
-- **Similar and useful are different things.** Search by meaning first, then rank by the goal.
-- **Keep the parts of the score visible.** The API returns each score separately, so you can see why someone ranks first.
-- **If a rule can't be broken, don't write it as a number.**
+Return every part of the score, not only the total. Vibe2Value shows how much came from fit and how much from sales, and without that I would only have seen an odd name at the top of the list, with no idea why. The code is [on GitHub](https://github.com/RohitManvar/Vibe2Value).
