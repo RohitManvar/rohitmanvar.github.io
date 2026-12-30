@@ -1,0 +1,29 @@
+---
+title: "I Asked for a Database Dump and Found Ransomware"
+publishedAt: "2026-12-30"
+summary: "A vendor gave me server access instead of a database dump. What I found there, and the questions I would ask any vendor now."
+tags: ["Data Engineering", "Security", "Backups"]
+---
+
+A while ago, I was helping move an application from one platform to another. It was hosted by a vendor, and I needed a dump of the database to move it.
+
+They didn't provide one. They gave me access to the virtual machine instead, so I logged in to look for myself.
+
+There I found files left by ransomware, the kind of attack that locks your files and asks for money to open them again.
+
+I secured some of the data that was still available and told the vendor what I had found.
+
+## What bothers me
+
+I only found this because I went looking. If I hadn't checked, I don't know how long it would have gone on, or what would have happened to our application.
+
+We trust agencies and vendors with our systems, and most of the time we don't check. I understand why. Checking feels like doing the job you already paid them for. But when something goes wrong, it is our application that stops.
+
+## What I would ask any vendor now
+
+- **Can you send us a database dump today?** If the answer is slow or unclear, find out why.
+- **Where are the backups?** They shouldn't be only on the same server as the application.
+- **When did you last restore one?** Until someone has tested a backup, you don't know that it works.
+- **Who tells us when something goes wrong, and how fast?** Put it in the contract.
+
+Trust your vendor, but keep your own copy of the data somewhere they don't control.
