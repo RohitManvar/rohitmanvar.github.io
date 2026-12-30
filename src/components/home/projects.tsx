@@ -54,7 +54,7 @@ export function Projects() {
               Enlyghten
             </h3>
             <p style={{ margin: 0, maxWidth: "32em", textWrap: "pretty" }}>
-              A daily newspaper of philosophy, printed by a data pipeline. Python collects 300+ thinkers from Wikipedia
+              A daily newspaper of philosophy, printed by a data pipeline. Python collects nearly 600 thinkers from Wikipedia
               and Wikidata, checks the quality, and publishes to PostgreSQL. GitHub Actions runs it every two days.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", alignItems: "center", marginTop: 12 }}>

@@ -1,165 +1,388 @@
+import type { Screen } from "@/components/case-study/parts";
+
+type Pair = readonly [title: string, text: string];
+
 export type CaseStudy = {
   slug: string;
   title: string;
-  category: string;
+  /** One line for search results, llms.txt and the page description. */
   summary: string;
-  image: string;
-  liveUrl?: string;
-  repoUrl: string;
-  post: { href: string; title: string };
+  lead: string;
   role: string;
-  timeline: string;
-  overview: string;
-  challenge: string;
-  solution: string;
-  architecture: { name: string; detail: string }[];
-  outcomes: string[];
-  learnings: string[];
-  technologies: string[];
+  type: string;
+  liveUrl: string;
+  liveLabel: string;
+  repoUrl: string;
+  post: string;
+  problem: readonly string[];
+  steps: { nav: string; title: string; items: readonly Pair[]; closing: string };
+  /** Three boxes in a row, then two stacked. The highlighted one holds the main logic. */
+  flow: { boxes: readonly Pair[]; main: number; pair: readonly Pair[]; base: string };
+  built: readonly Pair[];
+  spotlight: {
+    nav: string;
+    title: string;
+    lead: string;
+    points: readonly Pair[];
+    chart: { title: string; note: string; bars: readonly { name: string; value: number; label: string }[] };
+    background: string;
+    ink: string;
+  };
+  screens: readonly Screen[];
+  screensNote: string;
+  result: { number: string; label: string; text: string; background: string };
+  learned: readonly Pair[];
+  stack: readonly Pair[];
 };
+
+const screen = (name: string, height: number, title: string, text: string, alt: string): Screen => ({
+  src: `/cases/${name}.webp`,
+  width: 1600,
+  height,
+  title,
+  text,
+  alt,
+});
 
 export const CASE_STUDIES: readonly CaseStudy[] = [
   {
     slug: "enlyghten",
     title: "Enlyghten",
-    category: "Data Engineering",
     summary: "A daily newspaper of philosophy, printed by a data pipeline that checks its own quality.",
-    image: "/shots/enlyghten.jpg",
+    lead: "A daily newspaper of philosophy, printed by a data pipeline that checks its own work.",
+    role: "Everything, from data to design",
+    type: "Personal project",
     liveUrl: "https://philo-data-pipeline.vercel.app/",
+    liveLabel: "philo-data-pipeline.vercel.app",
     repoUrl: "https://github.com/RohitManvar/Philo-data-pipeline",
-    post: {
-      href: "/blog/messy-data-pipeline-lessons/",
-      title: "My Pipeline Said Confucius Lived in the Era of “Master Kong”",
+    post: "/blog/messy-data-pipeline-lessons/",
+    problem: [
+      "Everything about the great thinkers is already online, but it is spread over hundreds of long pages. I wanted one place that gives you a new philosopher each morning, like a newspaper.",
+      "The hard part was the data. Wikipedia pages are all shaped differently, and my first version guessed dates, eras and schools from the page itself. It saved Confucius in the era of “Master Kong”.",
+    ],
+    steps: {
+      nav: "Pipeline",
+      title: "How the paper gets printed",
+      items: [
+        ["Pick", "A hand-made list says which thinkers must always be there."],
+        ["Collect", "Wikipedia gives the text and portraits. Wikidata gives dates, schools and influences."],
+        ["Clean", "Text is tidied, eras are worked out from real dates, and duplicate pages are hidden."],
+        ["Check", "If too much is missing, the run stops here."],
+        ["Publish", "Everything is saved in one go, so readers see the old data or the new, never a mix."],
+      ],
+      closing: "Each source has one job, so nothing has to be guessed any more.",
     },
-    role: "Full-stack data engineer",
-    timeline: "Personal project",
-    overview:
-      "Enlyghten presents 300+ thinkers as a daily newspaper, with a new philosopher leading the front page each day. Readers can search by name or idea, browse by era or school, and keep a reading list with their own notes. Behind it, a Python pipeline collects the text and facts and publishes them on a schedule.",
-    challenge:
-      "Wikipedia pages on philosophers are all shaped differently. The first version guessed dates, eras and schools from the page itself, so some were wrong and many were empty. A run could finish without errors and still publish bad data.",
-    solution:
-      "I rebuilt the pipeline around a hand-picked list of thinkers and gave each source one job. Wikipedia provides the text and portraits, and Wikidata provides dates, schools and influences. Eras are worked out from the dates. If too much is missing, the run stops before it publishes anything.",
-    architecture: [
-      {
-        name: "Extract",
-        detail: "Python collects pages in batches and waits when Wikipedia or Wikidata asks it to slow down.",
+    flow: {
+      boxes: [
+        ["Sources", "Wikipedia for words and portraits, Wikidata for facts."],
+        ["Python pipeline", "Collects, cleans and checks the data before anything is published."],
+        ["PostgreSQL", "Keeps every thinker, with an index for searching the full text."],
+      ],
+      main: 1,
+      pair: [
+        ["FastAPI", "Search, filters, the philosopher of the day and reading lists."],
+        ["Next.js", "The newspaper itself, in light and dark."],
+      ],
+      base: "GitHub Actions runs the pipeline every two days.",
+    },
+    built: [
+      [
+        "Data pipeline",
+        "Wrote the extract, transform and load steps in Python, with waits when a source asks to slow down.",
+      ],
+      ["Quality checks", "Added rules that stop a poor run before it reaches readers."],
+      ["Database", "Designed the PostgreSQL tables and the full-text search index."],
+      ["API", "Built the FastAPI service behind search, filters and the daily pick."],
+      ["Newspaper design", "Designed and built the front page, thinker pages and A to Z index."],
+      ["Reading lists", "Added Google sign-in, so readers can save thinkers with their own notes."],
+    ],
+    spotlight: {
+      nav: "Quality checks",
+      title: "It stops before it prints a mistake",
+      lead: "My first pipeline finished with a green tick and wrong data. Now every run has to pass four checks, or nothing is published.",
+      points: [
+        ["A tick is not enough", "Finished code only means nothing crashed. The checks look at the data itself."],
+        ["Old data stays up", "When a check fails, readers keep the last good version."],
+        [
+          "Addresses don’t change",
+          "A refresh updates a thinker’s page and keeps its link, so shared links still work.",
+        ],
+      ],
+      chart: {
+        title: "The least a run must have",
+        note: "Share of the hand-picked thinkers, from the pipeline code.",
+        bars: [
+          { name: "Found at all", value: 95, label: "95%" },
+          { name: "Have an era", value: 90, label: "90%" },
+          { name: "Have a portrait", value: 75, label: "75%" },
+          { name: "Have a school", value: 60, label: "60%" },
+        ],
       },
-      { name: "Transform", detail: "Text is cleaned, eras follow from real dates, and duplicate pages are hidden." },
-      { name: "Quality checks", detail: "The run stops if too many thinkers, eras, portraits or schools are missing." },
-      { name: "Load", detail: "One PostgreSQL transaction, so readers see the old data or the new, never a mix." },
-      { name: "API layer", detail: "FastAPI serves search, filters, the philosopher of the day and reading lists." },
-      {
-        name: "Delivery",
-        detail: "A Next.js newspaper with light and dark themes, search suggestions and Google sign-in.",
-      },
-      { name: "Automation", detail: "GitHub Actions runs the pipeline every two days." },
+      background: "#FFF1C9",
+      ink: "#C23A10",
+    },
+    screens: [
+      screen(
+        "enlyghten-front",
+        1000,
+        "Front page",
+        "A new philosopher leads the paper each day.",
+        "Enlyghten front page with Giambattista Vico as the philosopher of the day",
+      ),
+      screen(
+        "enlyghten-thinker",
+        1000,
+        "Thinker page",
+        "The key facts on the left, the story on the right, and a button to save it.",
+        "Enlyghten page about Socrates with his portrait, dates, era and school",
+      ),
+      screen(
+        "enlyghten-archive",
+        1000,
+        "All thinkers",
+        "Every name from A to Z, with a filter that works as you type.",
+        "Enlyghten index of 598 philosophers in alphabetical order",
+      ),
     ],
-    outcomes: [
-      "300+ thinkers, from the ancient world to today, in one searchable place.",
-      "Bad data stops the pipeline instead of reaching readers.",
-      "Pages keep their addresses when the data is refreshed, so shared links still work.",
+    screensNote: "Screens from the public site, taken in December 2026. Texts are adapted from Wikipedia.",
+    result: {
+      number: "598",
+      label: "thinkers in one newspaper",
+      text: "From the ancient world to today, searchable by name or idea, and refreshed without anyone pressing a button.",
+      background: "#8B35B8",
+    },
+    learned: [
+      ["Check the data, not the code", "A green tick means the code finished. It doesn’t mean the data is right."],
+      ["Don’t guess facts", "Facts are better taken from structured data than read out of a page."],
     ],
-    learnings: [
-      "A green tick means the code finished. It doesn’t mean the data is right.",
-      "Facts are better taken from structured data than guessed from a page.",
+    stack: [
+      ["Pipeline", "Python, Wikipedia and Wikidata"],
+      ["Data", "PostgreSQL"],
+      ["Backend", "FastAPI"],
+      ["Frontend", "Next.js, TypeScript"],
+      ["Automation", "GitHub Actions, Docker"],
     ],
-    technologies: ["Python", "PostgreSQL", "FastAPI", "Next.js", "TypeScript", "Docker", "GitHub Actions", "Wikidata"],
   },
   {
     slug: "popcorns",
     title: "PopcornS",
-    category: "Web and Machine Learning",
     summary: "Fill a bucket with films you love and get your next one, with the reason it fits.",
-    image: "/shots/popcorns.jpg",
+    lead: "Fill a bucket with films you love. Get your next one, and the reason it fits.",
+    role: "Everything, from model to design",
+    type: "Personal project",
     liveUrl: "https://movie-recommender-system-chi-plum.vercel.app/",
+    liveLabel: "movie-recommender-system-chi-plum.vercel.app",
     repoUrl: "https://github.com/RohitManvar/PopcornS",
-    post: { href: "/blog/toy-story-recommender-bug/", title: "How One Word Confused My Movie Recommender" },
-    role: "Machine learning and full-stack developer",
-    timeline: "Personal project",
-    overview:
-      "PopcornS takes up to five films you love and finds ones that match all of them. Every match comes with a reason, such as “Also directed by Pete Docter”. You can also browse about 4,800 films by genre, decade, language or rating, watch trailers, and keep a list of films to see.",
-    challenge:
-      "My first version put everything about a film into one bag of words. One shared first name could make two very different films look alike, and films almost nobody had seen kept appearing in the results.",
-    solution:
-      "I split the comparison into six signals: story keywords, plot, genres, title, director and cast. Each one has its own weight, and well-rated films get a small boost. The scores are worked out ahead of time, so the site needs no Python server.",
-    architecture: [
-      {
-        name: "Recommendation model",
-        detail: "Python and scikit-learn compare every pair of films on six weighted signals.",
-      },
-      {
-        name: "Data files",
-        detail: "The 40 best matches for each film are saved, so the site only has to look them up.",
-      },
-      { name: "Bucket", detail: "With several favourites, each film’s scores against all of them are added together." },
-      {
-        name: "Website",
-        detail: "Next.js and TypeScript, with filters kept in the address so any view can be shared.",
-      },
-      {
-        name: "Artwork",
-        detail: "Poster and trailer links from TMDB are saved in the project, so no API key is needed.",
-      },
+    post: "/blog/toy-story-recommender-bug/",
+    problem: [
+      "Choosing a film can take longer than watching one. Most lists show what is popular, not what is close to the films you already love, and they rarely say why.",
+      "My first version had its own problem. It put everything about a film into one bag of words, so one shared first name, Andy, was enough to recommend The 40 Year Old Virgin to Toy Story fans.",
     ],
-    outcomes: [
-      "Films from the same series appear in the top 10 93.5% of the time, up from 77.8%.",
-      "Films with fewer than 50 votes went from 30.5% of the picks to none.",
-      "The average rating of the picks rose from 5.99 to 6.75.",
+    steps: {
+      nav: "How it works",
+      title: "From bucket to film night",
+      items: [
+        ["Fill", "Add up to five films you love."],
+        ["Compare", "Each one already has its 40 closest films saved."],
+        ["Add up", "A film that is close to several of your picks rises to the top."],
+        ["Explain", "Every match says why, like “Also directed by Pete Docter”."],
+        ["Keep", "Save it to your list and tick it off after you watch it."],
+      ],
+      closing: "All the heavy maths is done ahead of time, so the answer appears straight away.",
+    },
+    flow: {
+      boxes: [
+        ["Film data", "About 4,800 films from the TMDB 5000 dataset."],
+        ["Python model", "scikit-learn compares every pair of films on six signals."],
+        ["Saved matches", "The 40 best matches for each film, kept in a data file."],
+      ],
+      main: 1,
+      pair: [
+        ["Next.js site", "Adds up the scores and writes the reason."],
+        ["Artwork", "Poster and trailer links, saved so no API key is needed."],
+      ],
+      base: "The website runs on Vercel and needs no Python server.",
+    },
+    built: [
+      ["Recommendation model", "Rebuilt the comparison in Python, with six signals in place of one bag of words."],
+      ["Measuring it", "Wrote a test that compares the old model and the new one on the same films."],
+      ["The bucket", "Designed the idea and the logic that joins several favourites."],
+      [
+        "Browse and search",
+        "Filters by genre, decade, language and rating, kept in the address so any view can be shared.",
+      ],
+      ["Film pages", "Trailer, cast, similar films and a preview when a link is shared."],
+      ["My list", "Saved films stay in the browser, so no account is needed."],
     ],
-    learnings: [
-      "Measure the model, don’t only look at it. A few numbers showed which changes really helped.",
-      "Every gain has a cost. Leaving out rarely seen films means fewer different films get recommended.",
+    spotlight: {
+      nav: "The model",
+      title: "Six reasons two films are alike",
+      lead: "One shared word can no longer decide the result. Each kind of information is compared on its own, then counts for a fixed share.",
+      points: [
+        ["Story first", "Keywords, plot and genres make up most of the score."],
+        ["Quality helps a little", "Well-rated films get a small boost on top."],
+        ["No unknowns", "Films with fewer than 50 votes are never recommended."],
+      ],
+      chart: {
+        title: "How much each signal counts",
+        note: "Share of the match score, before the small quality boost.",
+        bars: [
+          { name: "Story keywords", value: 30, label: "30%" },
+          { name: "Plot", value: 24, label: "24%" },
+          { name: "Genres", value: 24, label: "24%" },
+          { name: "Title", value: 8, label: "8%" },
+          { name: "Director", value: 7, label: "7%" },
+          { name: "Cast", value: 7, label: "7%" },
+        ],
+      },
+      background: "#FFE9DF",
+      ink: "#C23A10",
+    },
+    screens: [
+      screen(
+        "popcorns-bucket",
+        847,
+        "The bucket",
+        "Pick a few favourites and watch them drop in.",
+        "PopcornS bucket with Up and WALL·E picked, and more films to add below",
+      ),
+      screen(
+        "popcorns-matches",
+        941,
+        "Your matches",
+        "Each film shows the reason it was chosen.",
+        "PopcornS matches for Up and WALL·E, led by Inside Out and Monsters, Inc., each with a reason",
+      ),
+      screen(
+        "popcorns-browse",
+        1000,
+        "Browse",
+        "All the films, by genre, decade, rating or language.",
+        "PopcornS browse page with genre buttons and rows of film posters",
+      ),
     ],
-    technologies: ["Python", "Scikit-learn", "Pandas", "Next.js", "TypeScript", "React Query", "Tailwind CSS"],
+    screensNote:
+      "Screens from the public site. Film data and images come from TMDB. PopcornS is not endorsed or certified by TMDB.",
+    result: {
+      number: "93.5%",
+      label: "of films from the same series now found, up from 77.8%",
+      text: "Films with fewer than 50 votes went from 30.5% of the picks to none, and the average rating of the picks rose from 5.99 to 6.75.",
+      background: "#C23A10",
+    },
+    learned: [
+      ["Measure, don’t only look", "A few numbers showed which changes really helped."],
+      ["Every gain has a cost", "Leaving out rarely seen films means fewer different films get recommended."],
+    ],
+    stack: [
+      ["Model", "Python, scikit-learn, Pandas"],
+      ["Frontend", "Next.js, TypeScript, Tailwind CSS"],
+      ["Data", "TMDB 5000 dataset"],
+      ["Hosting", "Vercel"],
+    ],
   },
   {
     slug: "vibe2value",
     title: "Vibe2Value",
-    category: "Search and AI",
     summary: "Describe the creator you need in plain words, and see who fits and who sells.",
-    image: "/shots/vibe2value.jpg",
+    lead: "Describe the creator you need in plain words. See who fits, and who sells.",
+    role: "Everything, from search to design",
+    type: "Started at the RoCathon hackathon",
     liveUrl: "https://vibe2-value-rho.vercel.app/",
+    liveLabel: "vibe2-value-rho.vercel.app",
     repoUrl: "https://github.com/RohitManvar/Vibe2Value",
-    post: { href: "/blog/ranking-beyond-semantic-search/", title: "The Best Match Is Not Always the Best Answer" },
-    role: "Full-stack AI engineer",
-    timeline: "RoCathon project",
-    overview:
-      "A brand types what it needs in its own words, such as “affordable home decor for small apartments”. Vibe2Value searches 685 sample creators by meaning and ranks them by content fit and sales. A slider changes the balance between the two, and opening a creator shows how the score adds up.",
-    challenge:
-      "Keyword search needs the exact words, and creators rarely describe themselves the way a brand does. Searching by meaning solves that, but it brings a new problem. In an earlier version, “calm and minimal” put a video game creator first, only because the sales score was high.",
-    solution:
-      "I made relevance a gate and not only a number. A creator needs about 70% of the best match for that search, or they don’t appear. Those who pass are scored on fit and sales, 40 and 60 to start with. Creators with no sales always come last, because that is a sorting rule.",
-    architecture: [
-      {
-        name: "Embeddings",
-        detail: "A small model, MiniLM, turns each profile and search into 384 numbers. It runs inside the app.",
-      },
-      { name: "Search", detail: "All 685 creators are compared in memory, so the site needs no database to answer." },
-      {
-        name: "Ranking",
-        detail: "One file decides the order: a relevance gate, fit, sales and a small bonus for the right audience.",
-      },
-      {
-        name: "Larger catalogs",
-        detail: "An optional Express API uses PostgreSQL and pgvector, with the same ranking code.",
-      },
-      {
-        name: "Website",
-        detail:
-          "Next.js, with a chart of fit against sales, a shortlist to export, and links that keep the whole search.",
-      },
-      { name: "Tests", detail: "They cover the ranking rules and run real searches with the real model." },
+    post: "/blog/ranking-beyond-semantic-search/",
+    problem: [
+      "A brand looks for “calm and minimal”. No creator describes themselves that way, so a keyword search finds nobody.",
+      "Searching by meaning fixes that, then brings a new problem. In an earlier version, “calm and minimal” put a video game creator first, only because the sales score was so high.",
     ],
-    outcomes: [
-      "Top sellers from the wrong niche no longer appear in the results.",
-      "No AI API, no key and no usage bill.",
-      "One app to run. The first version needed three services, and when one closed, the demo stopped working.",
+    steps: {
+      nav: "How it works",
+      title: "From a feeling to a ranked list",
+      items: [
+        ["Describe", "Type the brief in your own words."],
+        ["Translate", "A small AI model turns it into 384 numbers that stand for its meaning."],
+        ["Compare", "Those numbers are compared with all 685 creators."],
+        ["Filter", "Anyone too far from the brief is dropped, however much they sell."],
+        ["Rank", "The rest are ordered by fit and sales, and a slider sets the balance."],
+      ],
+      closing: "Open any creator to see exactly how the score adds up.",
+    },
+    flow: {
+      boxes: [
+        ["Next.js site", "Takes the brief and shows the ranked list with a chart."],
+        ["MiniLM model", "Turns words into numbers. It runs inside the app."],
+        ["Ranking", "One file decides who appears and in what order."],
+      ],
+      main: 2,
+      pair: [
+        ["In memory", "All 685 creators, ready to compare. Used by default."],
+        ["pgvector", "An optional Express API with PostgreSQL, for much bigger lists."],
+      ],
+      base: "One app on Vercel. The first version needed three services, and when one closed, the demo stopped.",
+    },
+    built: [
+      ["Search by meaning", "Runs the language model inside the app, so no brief is sent to an AI company."],
+      ["Ranking rules", "Wrote the gate, the score and the rule for creators with no sales."],
+      ["Explained scores", "Every creator shows the parts that make up the score."],
+      ["Shortlist", "Save creators, compare them and export the list."],
+      ["Shared searches", "The address keeps the whole search, so a link opens the same result."],
+      ["Tests", "They cover the ranking rules and run real searches with the real model."],
     ],
-    learnings: [
-      "Similar and useful are different things. Search by meaning first, then rank by the goal.",
-      "Use the simplest setup that fits the size. 685 creators don’t need a database.",
+    spotlight: {
+      nav: "Ranking",
+      title: "Fit opens the door. Sales set the order.",
+      lead: "High sales can’t rescue a poor match any more. A creator has to be relevant before sales are even counted.",
+      points: [
+        ["First, a gate", "A creator needs at least 70% of the best match for that search, or they don’t appear."],
+        ["Then, a score", "Fit counts for 40% and sales for 60%, until the slider is moved."],
+        ["Last, a rule", "Creators with no sales always come after those with some."],
+      ],
+      chart: {
+        title: "How the first creator scored",
+        note: "Points out of 100 for “Affordable home decor for small apartments”.",
+        bars: [
+          { name: "Content fit", value: 39.9, label: "39.9" },
+          { name: "Sales record", value: 48, label: "48.0" },
+          { name: "Score", value: 87.9, label: "87.9" },
+        ],
+      },
+      background: "#E3F4EC",
+      ink: "#1F7A4D",
+    },
+    screens: [
+      screen(
+        "vibe2value-search",
+        1000,
+        "Search",
+        "29 of the 685 creators pass the gate for this brief.",
+        "Vibe2Value results for affordable home decor, with fit and sales bars and a chart",
+      ),
+      screen(
+        "vibe2value-score",
+        1000,
+        "Why this creator is number 1",
+        "The score is shown part by part, next to the sales and audience numbers.",
+        "Vibe2Value panel explaining a score of 87.9 from content fit and sales",
+      ),
     ],
-    technologies: ["TypeScript", "Next.js", "Transformers.js", "Node.js", "Express", "PostgreSQL", "pgvector", "Zod"],
+    screensNote:
+      "Screens from the public site. The creators are samples made for the hackathon and this project, not real people.",
+    result: {
+      number: "685",
+      label: "creators compared on every search",
+      text: "With no database, no AI API and no usage bill. Top sellers from the wrong niche no longer appear.",
+      background: "#1F7A4D",
+    },
+    learned: [
+      ["Similar is not the same as useful", "Search by meaning first, then rank by the goal."],
+      ["Fit the setup to the size", "685 creators don’t need a database."],
+    ],
+    stack: [
+      ["Frontend", "Next.js, TypeScript"],
+      ["AI", "MiniLM, Transformers.js"],
+      ["Optional API", "Node.js, Express, PostgreSQL, pgvector"],
+      ["Hosting", "Vercel"],
+    ],
   },
 ];
 

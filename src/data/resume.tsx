@@ -229,7 +229,7 @@ export const DATA = {
       active: true,
       category: "Data Engineering",
       description:
-        "A daily newspaper of philosophy covering 300+ thinkers. A Python pipeline collects text from Wikipedia and facts from Wikidata, checks the quality and publishes to PostgreSQL. FastAPI serves it, Next.js presents it, and GitHub Actions runs the pipeline every two days.",
+        "A daily newspaper of philosophy covering nearly 600 thinkers. A Python pipeline collects text from Wikipedia and facts from Wikidata, checks the quality and publishes to PostgreSQL. FastAPI serves it, Next.js presents it, and GitHub Actions runs the pipeline every two days.",
       technologies: [
         "Python",
         "FastAPI",

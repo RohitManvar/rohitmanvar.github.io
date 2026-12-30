@@ -88,7 +88,7 @@ export const SKILLS: Skill[] = [
     steps: [
       {
         title: "Extract",
-        text: "Python collects 300+ thinkers from Wikipedia and Wikidata. A page it can’t use is skipped.",
+        text: "Python collects nearly 600 thinkers from Wikipedia and Wikidata. A page it can’t use is skipped.",
       },
       { title: "Transform", text: "Text is cleaned, eras are worked out from real dates, and duplicates are hidden." },
       { title: "Load", text: "Quality checks run first. Then everything is published at once, or nothing is." },

@@ -15,11 +15,13 @@ export const cards = (min: number): CSSProperties => ({
 type Pairs = readonly (readonly [string, string])[];
 
 export function CaseHeader({
+  back = { href: "/#work", label: "Back to my work" },
   title,
   lead: text,
   facts,
   sections,
 }: {
+  back?: { href: string; label: string };
   title: string;
   lead: string;
   facts: readonly (readonly [string, ReactNode])[];
@@ -28,7 +30,7 @@ export function CaseHeader({
   return (
     <section style={{ ...wrap, paddingTop: "clamp(40px, 5vw, 72px)", paddingBottom: "clamp(32px, 4vw, 56px)" }}>
       <p style={{ margin: "0 0 28px" }}>
-        <Link href="/#work">Back to my work</Link>
+        <Link href={back.href}>{back.label}</Link>
       </p>
       <h1 style={h1}>{title}</h1>
       <p style={{ ...lead, fontSize: "clamp(1.4rem, 2.4vw, 2rem)", lineHeight: 1.3, maxWidth: "28em" }}>{text}</p>
@@ -99,14 +101,47 @@ export function Screens({ items }: { items: readonly Screen[] }) {
   ));
 }
 
-export function Result({ number, label, children }: { number: string; label: string; children: ReactNode }) {
+type Bar = { name: string; value: number; label: string };
+
+/** One series on a scale of 100. Every bar carries its own number, so it reads as a list too. */
+export function Bars({ title, note, bars }: { title: string; note: string; bars: readonly Bar[] }) {
   return (
-    <div className="case-result">
+    <figure className="case-bars">
+      <figcaption>
+        <h3 style={h3}>{title}</h3>
+        <p style={quiet}>{note}</p>
+      </figcaption>
+      <dl>
+        {bars.map((bar) => (
+          <div key={bar.name}>
+            <dt>{bar.name}</dt>
+            <dd>{bar.label}</dd>
+            <i aria-hidden="true" style={{ width: `${bar.value}%` }} />
+          </div>
+        ))}
+      </dl>
+    </figure>
+  );
+}
+
+export function Result({
+  number,
+  label,
+  background,
+  children,
+}: {
+  number: string;
+  label: string;
+  background?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="case-result" style={{ background }}>
       <p style={{ margin: 0, fontSize: 24, lineHeight: 1.35, fontWeight: 600 }}>
         <strong
           style={{
             display: "block",
-            fontSize: "clamp(6rem, 17vw, 15rem)",
+            fontSize: number.length > 4 ? "clamp(4.5rem, 12vw, 11rem)" : "clamp(6rem, 17vw, 15rem)",
             lineHeight: 0.95,
             fontWeight: 500,
             letterSpacing: "-0.05em",
@@ -134,7 +169,17 @@ export function Stack({ rows }: { rows: Pairs }) {
   );
 }
 
-export function Links({ live, name, other }: { live: string; name: string; other: { href: string; label: string } }) {
+export function Links({
+  live,
+  name,
+  other,
+  story,
+}: {
+  live: string;
+  name: string;
+  other: { href: string; label: string };
+  story?: string;
+}) {
   return (
     <p style={{ margin: 0, display: "flex", flexWrap: "wrap", gap: 12 }}>
       <a
@@ -146,6 +191,11 @@ export function Links({ live, name, other }: { live: string; name: string; other
       >
         Open {name}
       </a>
+      {story && (
+        <Link className="pill" href={story} style={pill}>
+          Read the story
+        </Link>
+      )}
       <Link className="pill" href={other.href} style={pill}>
         {other.label}
       </Link>
