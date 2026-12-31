@@ -49,7 +49,8 @@ export const siteGraph = {
       "@id": WEBSITE,
       url: pageUrl(),
       name: DATA.name,
-      alternateName: "Rohyt",
+      // Backup site names for Google, best first. The address is there so it never needs to fall back to "GitHub".
+      alternateName: ["Rohit", "Rohyt", new URL(DATA.url).host],
       inLanguage: "en",
       publisher: { "@id": PERSON },
     },
