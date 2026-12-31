@@ -1,4 +1,5 @@
 import { getBlogPosts, getPost } from "@/data/blog";
+import { RansomwareShow } from "@/components/blog/ransomware-show";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { JsonLd } from "@/components/site/json-ld";
@@ -7,7 +8,10 @@ import { blogPosting, pageUrl } from "@/lib/seo";
 import { shortDate } from "@/lib/typography";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Fragment, Suspense, type ReactNode } from "react";
+
+/** A paragraph holding only one of these markers, like [[ransomware]], becomes the drawing. */
+const DRAWINGS: Record<string, ReactNode> = { ransomware: <RansomwareShow /> };
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -67,10 +71,11 @@ export default async function Blog({
             <p className="text-base text-muted-foreground">{shortDate(String(post.metadata.publishedAt))}</p>
           </Suspense>
         </div>
-        <article
-          className="prose prose-neutral prose-lg max-w-none"
-          dangerouslySetInnerHTML={{ __html: post.source }}
-        ></article>
+        <article className="prose prose-neutral prose-lg max-w-none">
+          {post.source.split(/<p>\[\[([a-z-]+)\]\]<\/p>/).map((part, i) =>
+            i % 2 ? <Fragment key={i}>{DRAWINGS[part]}</Fragment> : <div key={i} dangerouslySetInnerHTML={{ __html: part }} />,
+          )}
+        </article>
       </main>
       <SiteFooter />
     </>

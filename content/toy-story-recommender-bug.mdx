@@ -13,11 +13,11 @@ I built a movie recommender called [PopcornS](https://github.com/RohitManvar/Pop
 | 2 | Toy Story 3 | 0.46 |
 | 3 | The 40 Year Old Virgin | 0.28 |
 
-The first two are perfect. The third is not a film for the same audience.
+The first two are perfect. The third is not one to put on for the kids.
 
 ## How it works
 
-The data is the TMDB 5000 dataset. For each film I join the plot, genres, keywords, top three actors and director into one block of text. Then I count the words and compare films by the angle between their counts:
+The data is the TMDB 5000 dataset. For each film I joined the plot, genres, keywords, top three actors and director into one block of text. Then I counted the words and compared films by the angle between their counts:
 
 ```python
 cv = CountVectorizer(max_features=5000, stop_words="english")
@@ -43,11 +43,11 @@ These are all the words the two films share, and how often each film uses them:
 
 The usual advice is to replace plain counts with TF-IDF, which gives rare words more weight and common words less. I tried it on the same data. *The 40 Year Old Virgin* stayed in third place, and its score went up from 0.28 to 0.30.
 
-That makes sense once you see the cause. "Andy" is a rare word, so TF-IDF treats it as important.
+So the advice made it slightly worse. That makes sense once you see the cause. "Andy" is a rare word, so TF-IDF treats it as important.
 
 ## What does work
 
-The real problem is repetition. A plot that says a name five times isn't five times more about that name. So I told the vectorizer to record only whether a word appears:
+The real problem is repetition. Saying "Andy" five times doesn't make a film five times more about Andy. So I told the vectorizer to record only whether a word appears:
 
 ```python
 TfidfVectorizer(max_features=5000, stop_words="english", binary=True)
@@ -62,22 +62,18 @@ TfidfVectorizer(max_features=5000, stop_words="english", binary=True)
 
 With the last method, the films after the two sequels are *Small Soldiers*, *The Indian in the Cupboard* and *Child's Play*. All three are about toys that come alive. The last one is a horror film, so the model still can't tell what a child should watch, but it has found the right idea.
 
-## A second problem, hiding in the join
+## Then Batman recommended Batman
 
 While checking this, I searched for *Batman* and the first suggestion was *Batman*, with a similarity of 0.93.
 
-The dataset has two files, films and credits, and I joined them on the title. But three titles in it belong to two different films. There is a *Batman* from 1966 and another from 1989, so the join mixed them and made four rows. Joining on the film's ID fixes it, and both changes went into [the notebook](https://github.com/RohitManvar/PopcornS).
+The dataset has two files, films and credits, and I had joined them on the title. But three of the titles belong to two different films each. There is a *Batman* from 1966 and another from 1989, so the join mixed them and made four rows. Names repeat, IDs don't. Joining on the film's ID fixed it, and both changes went into [the notebook](https://github.com/RohitManvar/PopcornS).
 
-## What I take from this
-
-- **Look at the actual results.** No error message told me about this. A list of films did.
-- **Find the cause before choosing the fix.** TF-IDF sounded right and changed nothing.
-- **Join on IDs, not names.** Names repeat.
-
-## Update: the new version
+## Where it is now
 
 I have since rebuilt the recommender. Keywords, plot, genres, title, director and cast are now compared separately, and each has its own weight. A shared first name in the plot can no longer decide the result.
 
 For *Toy Story*, the first four suggestions are now *Toy Story 2*, *Toy Story 3*, *Cars* and *Monsters, Inc.* You can [try it yourself](https://movie-recommender-system-chi-plum.vercel.app/).
 
-A later step could be embeddings, which compare meaning instead of matching words. I used them in another project, and [they have their own problems](/blog/ranking-beyond-semantic-search/).
+No error message told me about any of this. I found it by reading a list of films and thinking, wait, what is that doing there?
+
+Embeddings, which compare meaning instead of matching words, could be a later step. I used them in another project, and [they have their own problems](/blog/ranking-beyond-semantic-search/).

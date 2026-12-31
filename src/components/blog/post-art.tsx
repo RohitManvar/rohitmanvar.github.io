@@ -1,6 +1,17 @@
 import type { ReactNode } from "react";
 
 const ART: Record<string, ReactNode> = {
+  "database-dump-ransomware": (
+    <svg
+      viewBox="0 0 320 320"
+      aria-hidden="true"
+      style={{ display: "block", width: "100%", height: "auto", borderRadius: 28, background: "#FFE3D6" }}
+    >
+      <path d="M44 100Q44 84 60 84H124L148 108H260Q276 108 276 124V228Q276 244 260 244H60Q44 244 44 228Z" fill="#171717" />
+      <path d="M138 172V154A22 22 0 0 1 182 154V172" fill="none" stroke="#FF8A5F" strokeWidth="11" />
+      <rect x="122" y="168" width="76" height="54" rx="10" fill="#FF8A5F" />
+    </svg>
+  ),
   "toy-story-recommender-bug": (
     <svg
       viewBox="0 0 320 320"
